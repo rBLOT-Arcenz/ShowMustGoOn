@@ -5,3 +5,5 @@
 [node name="FmodListener2D" type="FmodListener2D" parent="." unique_id=1136718343]
 
 [node name="FmodEventEmitter2D" type="FmodEventEmitter2D" parent="." unique_id=716010355]
+event = Vector4i(-2093455786, 1130159528, 646499228, -1580399967)
+trigger_once = true
