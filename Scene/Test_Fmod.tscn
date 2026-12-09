@@ -1,9 +1,34 @@
 [gd_scene format=3 uid="uid://bhbfjpel50iyi"]
 
+[ext_resource type="Script" uid="uid://k4pw33dx8w1i" path="res://Script/Audio/MyFmodEventEmitter2D.gd" id="1_e8ibx"]
+[ext_resource type="FmodBank" uid="uid://cmddxojbehrdl" path="res://banks/Desktop/Master.bank" id="2_18e3e"]
+[ext_resource type="FmodBank" uid="uid://b78d1n8o83cg8" path="res://banks/Desktop/Master.strings.bank" id="3_f5jxf"]
+
 [node name="TestFmod" type="Node2D" unique_id=573767411]
+editor_description = "Scène de test FMOD.
+Sert d'exemple d'agencement à reproduire : BankLoader en premier, puis Listener, puis les Emitters.
+Rien ici n'est utilisé par le jeu."
+
+[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=856867286]
+banks = Array[FmodBank]([ExtResource("2_18e3e"), ExtResource("3_f5jxf")])
+preload_sample_data = true
+editor_description = "Charge les banks FMOD (Master + Master.strings).
+Doit rester le PREMIER enfant : les banks doivent être chargées avant que les emitters démarrent.
+Dans le jeu final, on le mettra plutôt en autoload (res://fmod_bank_loader.tscn)."
 
 [node name="FmodListener2D" type="FmodListener2D" parent="." unique_id=1136718343]
+editor_description = "Les oreilles du joueur : les sons sont entendus depuis cette position.
+Dans une vraie scène, le mettre sur la caméra ou sur le joueur."
+position = Vector2(576, 324)
 
-[node name="FmodEventEmitter2D" type="FmodEventEmitter2D" parent="." unique_id=716010355]
+[node name="Emitters" type="Node2D" parent="." unique_id=1402937561]
+editor_description = "Regroupe les sources sonores de la scène.
+Un MyFmodEventEmitter2D par son : Create New Node > MyFmodEventEmitter2D, puis choisir l'event dans l'inspecteur."
+
+[node name="TestEventEmitter" type="FmodEventEmitter2D" parent="Emitters" unique_id=51272519]
 event = Vector4i(-2093455786, 1130159528, 646499228, -1580399967)
-trigger_once = true
+editor_description = "Joue event:/Test.
+Autoplay coché = le son part au lancement de la scène.
+Le bouton « Rejouer le son » appelle start() sur ce nœud."
+position = Vector2(576, 324)
+script = ExtResource("1_e8ibx")
