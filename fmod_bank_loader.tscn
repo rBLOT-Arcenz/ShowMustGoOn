@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cj2olisbtxlf4"]
+
+[ext_resource type="FmodBank" uid="uid://cmddxojbehrdl" path="res://banks/Desktop/Master.bank" id="1_ao06a"]
+[ext_resource type="FmodBank" uid="uid://b78d1n8o83cg8" path="res://banks/Desktop/Master.strings.bank" id="2_4p4lk"]
+
+[node name="FmodBankLoader" type="FmodBankLoader" unique_id=2052559108]
+banks = Array[FmodBank]([ExtResource("1_ao06a"), ExtResource("2_4p4lk")])
+preload_sample_data = true
