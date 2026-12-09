@@ -1,3 +1,14 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+.idea/
+.vs/
+.vscode/
+*.user
+
+/bin/
+/obj/
+
+~*
+*.TMP
