@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://baqk05mltco40"]
+
+[ext_resource type="Script" uid="uid://by7u52ns5ctmr" path="res://Script/Economy/Fame.cs" id="1_ou18a"]
+[ext_resource type="Script" uid="uid://c646pgpefu6s8" path="res://Script/Economy/Money.cs" id="2_mopgc"]
+[ext_resource type="Script" uid="uid://c4qlpjq3tybva" path="res://Script/Debug/DebugEconomyLabel.cs" id="3_ivtx6"]
+[ext_resource type="Script" uid="uid://dep6v3vpana44" path="res://Script/Debug/DebugRhythmInput.cs" id="4_dbgin"]
+[ext_resource type="Texture2D" uid="uid://2ekjygek05rl" path="res://icon.svg" id="5_icon"]
+[ext_resource type="Script" uid="uid://bbtlyl0dw324y" path="res://Script/Rythm/RythmManager.cs" id="6_rythm"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_line"]
+diffuse_texture = ExtResource("5_icon")
+
+[node name="Game" type="Node2D" unique_id=818771416]
+
+[node name="Fame" type="Node" parent="." unique_id=1706539949]
+script = ExtResource("1_ou18a")
+
+[node name="Money" type="Node" parent="." unique_id=1238034997 node_paths=PackedStringArray("Fame")]
+script = ExtResource("2_mopgc")
+Fame = NodePath("../Fame")
+
+[node name="DebugEconomyLabel" type="Label" parent="." unique_id=923845387 node_paths=PackedStringArray("Fame", "Money")]
+offset_left = 16.0
+offset_top = 16.0
+script = ExtResource("3_ivtx6")
+Fame = NodePath("../Fame")
+Money = NodePath("../Money")
+
+[node name="DebugRhythmInput" type="Node" parent="." unique_id=1371530720]
+script = ExtResource("4_dbgin")
+
+[node name="Note Line" type="Sprite2D" parent="."]
+position = Vector2(67, 582)
+scale = Vector2(0.055, 1)
+texture = SubResource("CanvasTexture_line")
+
+[node name="Note Spawn Anchor" type="Node2D" parent="."]
+position = Vector2(1150, 582)
+rotation = 3.1415927
+
+[node name="RythmManager" type="Node" parent="." node_paths=PackedStringArray("noteSpawn", "noteLine")]
+script = ExtResource("6_rythm")
+noteSpawn = NodePath("../Note Spawn Anchor")
+noteLine = NodePath("../Note Line")
