@@ -29,16 +29,16 @@ Money = NodePath("../Money")
 [node name="DebugRhythmInput" type="Node" parent="." unique_id=1371530720]
 script = ExtResource("4_dbgin")
 
-[node name="Note Line" type="Sprite2D" parent="."]
+[node name="Note Line" type="Sprite2D" parent="." unique_id=286014471]
 position = Vector2(67, 582)
 scale = Vector2(0.055, 1)
 texture = SubResource("CanvasTexture_line")
 
-[node name="Note Spawn Anchor" type="Node2D" parent="."]
+[node name="Note Spawn Anchor" type="Node2D" parent="." unique_id=1387356701]
 position = Vector2(1150, 582)
 rotation = 3.1415927
 
-[node name="RythmManager" type="Node" parent="." node_paths=PackedStringArray("noteSpawn", "noteLine")]
+[node name="RythmManager" type="Node" parent="." unique_id=106617410 node_paths=PackedStringArray("noteSpawn", "noteLine")]
 script = ExtResource("6_rythm")
 noteSpawn = NodePath("../Note Spawn Anchor")
 noteLine = NodePath("../Note Line")

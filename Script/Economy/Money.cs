@@ -6,13 +6,13 @@ public partial class Money : Node
 {
     [Export] public Fame Fame { get; set; }
 
-    [Export] public float IncomePerSpectatorPerSecond { get; set; } = 0.1f;
+    [Export] public float IncomePerSpectatorPerSecond { get; set; } = 1f;
 
     public Stat Balance { get; private set; }
 
     public override void _Ready()
     {
-        Balance = new Stat();
+        Balance = new Stat(0f, 0f, 100_000_000f);
         if (Fame == null)
         {
             GD.PushError("Fame is null");
@@ -46,7 +46,7 @@ public partial class Money : Node
         return  true;
     }
 
-    //TODO : Multiplier
+    //TODO : Bar (upgrade) x Musiciens
     private float GetMultiplier()
     {
         return 1.0f;
