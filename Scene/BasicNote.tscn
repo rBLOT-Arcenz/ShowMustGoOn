@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6jjw6bj2ani0"]
 
-[ext_resource type="Script" uid="uid://d23n27v5am13w" path="res://Script/NoteMovement.cs" id="1_bn16h"]
+[ext_resource type="Script" uid="uid://bech6km3rjspo" path="res://Script/Rythm/NoteMovement.cs" id="1_bn16h"]
 [ext_resource type="Texture2D" uid="uid://2ekjygek05rl" path="res://icon.svg" id="1_cyq3y"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_t3pr0"]
