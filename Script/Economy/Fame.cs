@@ -6,7 +6,6 @@ namespace ShowMustGoOn.Economy;
 
 public partial class Fame : Node
 {
-	[Export] public Combo Combo { get; set; }
 	[Export] public float MissLoss { get; set; } = 0f;
 
 	[Export] public float DecayRatePerSecond { get; set; } = 0.1f;
@@ -16,18 +15,14 @@ public partial class Fame : Node
 	public override void _Ready()
 	{
 		Spectators = new Stat(0f, 0f, 1000f);
-		if (Combo == null)
-		{
-			GD.PushError("Fame: Combo is null");
-		}
 
 		if (GameEvents.Instance != null)
 		{
-			GameEvents.Instance.NoteJudged += OnNoteJudged;
+			GameEvents.Instance.NoteScored += OnNoteScored;
 		}
 		else
 		{
-			GD.PushError("Fame: GameEvents.Instance is null, NoteJudged not connected");
+			GD.PushError("Fame: GameEvents.Instance is null, NoteScored not connected");
 		}
 	}
 
@@ -35,7 +30,7 @@ public partial class Fame : Node
 	{
 		if (GameEvents.Instance != null)
 		{
-			GameEvents.Instance.NoteJudged -= OnNoteJudged;
+			GameEvents.Instance.NoteScored -= OnNoteScored;
 		}
 	}
 
@@ -45,28 +40,18 @@ public partial class Fame : Node
 		Spectators.Remove(Spectators.Value * DecayRatePerSecond * deltaFloat);
 	}
 
-	private void OnNoteJudged(Judgement judgement)
+	private void OnNoteScored(Judgement judgement, float comboMultiplier)
 	{
 		switch (judgement)
 		{
 			case Judgement.Perfect:
 			case Judgement.Good:
-				Spectators.Add(GetComboMultiplier() * GetPubMultiplier());
+				Spectators.Add(comboMultiplier * GetPubMultiplier());
 				break;
 			case Judgement.Miss:
 				Spectators.Remove(MissLoss);
 				break;
 		}
-	}
-
-	private float GetComboMultiplier()
-	{
-		if (Combo == null)
-		{
-			return 1f;
-		}
-
-		return Combo.Multiplier;
 	}
 
 	//TODO : Pub (upgrade)

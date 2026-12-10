@@ -6,11 +6,15 @@
 [ext_resource type="Script" uid="uid://dep6v3vpana44" path="res://Script/Debug/DebugRhythmInput.cs" id="4_dbgin"]
 [ext_resource type="Texture2D" uid="uid://2ekjygek05rl" path="res://icon.svg" id="5_icon"]
 [ext_resource type="Script" uid="uid://bbtlyl0dw324y" path="res://Script/Rythm/RythmManager.cs" id="6_rythm"]
+[ext_resource type="Script" uid="uid://do3fdcwdtucf4" path="res://Script/Economy/Combo.cs" id="7_combo"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_line"]
 diffuse_texture = ExtResource("5_icon")
 
 [node name="Game" type="Node2D" unique_id=818771416]
+
+[node name="Combo" type="Node" parent="."]
+script = ExtResource("7_combo")
 
 [node name="Fame" type="Node" parent="." unique_id=1706539949]
 script = ExtResource("1_ou18a")
@@ -19,12 +23,13 @@ script = ExtResource("1_ou18a")
 script = ExtResource("2_mopgc")
 Fame = NodePath("../Fame")
 
-[node name="DebugEconomyLabel" type="Label" parent="." unique_id=923845387 node_paths=PackedStringArray("Fame", "Money")]
+[node name="DebugEconomyLabel" type="Label" parent="." unique_id=923845387 node_paths=PackedStringArray("Fame", "Money", "Combo")]
 offset_left = 16.0
 offset_top = 16.0
 script = ExtResource("3_ivtx6")
 Fame = NodePath("../Fame")
 Money = NodePath("../Money")
+Combo = NodePath("../Combo")
 
 [node name="DebugRhythmInput" type="Node" parent="." unique_id=1371530720]
 script = ExtResource("4_dbgin")

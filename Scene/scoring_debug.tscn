@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://by7u52ns5ctmr" path="res://Script/Economy/Fame.cs" id="3_70bv2"]
 [ext_resource type="Script" uid="uid://c646pgpefu6s8" path="res://Script/Economy/Money.cs" id="4_0qoke"]
 [ext_resource type="Script" path="res://Script/Debug/DebugEconomyLabel.cs" id="5_econ"]
+[ext_resource type="Script" uid="uid://do3fdcwdtucf4" path="res://Script/Economy/Combo.cs" id="6_combo"]
 
 [node name="ScoringDebug" type="Node2D" unique_id=2060354073]
 
@@ -14,6 +15,9 @@ script = ExtResource("1_rybcc")
 [node name="DebugRhythmInput" type="Node" parent="." unique_id=1298901509]
 script = ExtResource("2_70bv2")
 
+[node name="Combo" type="Node" parent="."]
+script = ExtResource("6_combo")
+
 [node name="Fame" type="Node" parent="." unique_id=1088125220]
 script = ExtResource("3_70bv2")
 
@@ -21,9 +25,10 @@ script = ExtResource("3_70bv2")
 script = ExtResource("4_0qoke")
 Fame = NodePath("../Fame")
 
-[node name="DebugEconomyLabel" type="Label" parent="." node_paths=PackedStringArray("Fame", "Money")]
+[node name="DebugEconomyLabel" type="Label" parent="." node_paths=PackedStringArray("Fame", "Money", "Combo")]
 offset_left = 16.0
 offset_top = 16.0
 script = ExtResource("5_econ")
 Fame = NodePath("../Fame")
 Money = NodePath("../Money")
+Combo = NodePath("../Combo")
