@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dkmjr4fo0wj3p"]
 
 [ext_resource type="Texture2D" uid="uid://2ekjygek05rl" path="res://icon.svg" id="1_bqj7b"]
-[ext_resource type="Script" uid="uid://bpksv3ycboftb" path="res://Script/RythmManager.cs" id="2_5estc"]
+[ext_resource type="Script" uid="uid://bbtlyl0dw324y" path="res://Script/Rythm/RythmManager.cs" id="2_5estc"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_cq1gt"]
 diffuse_texture = ExtResource("1_bqj7b")

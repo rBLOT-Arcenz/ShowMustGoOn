@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="MetricsResource" format=3 uid="uid://ti68ou7efaik"]
+
+[ext_resource type="Script" uid="uid://3r1vuvpc5rdw" path="res://Script/Core/MetricsResource.cs" id="1_kupbi"]
+
+[resource]
+script = ExtResource("1_kupbi")
+metadata/_custom_type_script = "uid://3r1vuvpc5rdw"

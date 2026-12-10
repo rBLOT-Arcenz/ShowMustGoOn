@@ -1,4 +1,5 @@
 using Godot;
+using ShowMustGoOn.Core;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -18,12 +19,7 @@ public partial class RythmManager : Node
 	[Export] public Node2D noteSpawn;
 	[Export] public Node2D noteLine;
 	[Export] public string noteRessource = "res://Scene/BasicNote.tscn";
-	[Export] Godot.Collections.Dictionary<Judgement, float> judgementsTimings = new Godot.Collections.Dictionary<Judgement, float> {
-		{Judgement.Perfect, 0.1f},
-		{Judgement.Good, 0.2f},
-		{Judgement.Miss, 0.5f}
-	};
-
+	[Export] Godot.Collections.Dictionary<Judgement, float> judgementsTimings;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -33,6 +29,8 @@ public partial class RythmManager : Node
 		// Test
 		currentRythm = GD.Load<RythmSampleResource>("res://Sample/TestSample.tres");
 		//
+
+		judgementsTimings = MetricsResourceHolder.metrics.judgementsTimings;
 
 		currentTimer = -startTimer;
 		timeForNoteToReachJudgement = Mathf.Abs(noteSpawn.Position.X - noteLine.Position.X) / currentRythm.noteSpeed;
@@ -66,17 +64,17 @@ public partial class RythmManager : Node
 			{
 				if (Mathf.Abs(nm.perfectTiming) < judgementsTimings[Judgement.Perfect])
 				{
-					GD.Print("Perfect !");
+					GameEvents.Instance.EmitNoteJudged(Judgement.Perfect);
 					DestroyNoteZero();
 				}
 				else if (Mathf.Abs(nm.perfectTiming) < judgementsTimings[Judgement.Good])
 				{
-					GD.Print("Good !");
+					GameEvents.Instance.EmitNoteJudged(Judgement.Good);
 					DestroyNoteZero();
 				}
 				else if (Mathf.Abs(nm.perfectTiming) < judgementsTimings[Judgement.Miss])
 				{
-					GD.Print("Miss !");
+					GameEvents.Instance.EmitNoteJudged(Judgement.Miss);
 					DestroyNoteZero();
 				}
 
