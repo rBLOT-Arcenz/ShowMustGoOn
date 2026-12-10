@@ -20,6 +20,8 @@ public partial class RythmManager : Node
 	[Export] public Node2D noteLine;
 	[Export] public string noteRessource = "res://Scene/BasicNote.tscn";
 	[Export] Godot.Collections.Dictionary<Judgement, float> judgementsTimings;
+	[Export] public string debugSamplePath = "res://Sample/TestSample.tres";
+    [Export] public bool debugMode = true;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -27,7 +29,7 @@ public partial class RythmManager : Node
 		notePackedScene = GD.Load<PackedScene>(noteRessource);
 
 		// Test
-		currentRythm = GD.Load<RythmSampleResource>("res://Sample/TestSample.tres");
+		currentRythm = GD.Load<RythmSampleResource>(debugSamplePath);
 		//
 
 		judgementsTimings = MetricsResourceHolder.metrics.judgementsTimings;
@@ -57,7 +59,8 @@ public partial class RythmManager : Node
 
 			if (nm.perfectTiming < 0 - judgementsTimings[Judgement.Good])
 			{
-				DestroyNoteZero();
+                GameEvents.Instance.EmitNoteJudged(Judgement.Miss);
+                DestroyNoteZero();
 			}
 
 			else if (Input.IsActionJustPressed("rythmPress"))
