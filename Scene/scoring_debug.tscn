@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bpdhcm84t2iai"]
+
+[ext_resource type="Script" uid="uid://fxml1spy47rj" path="res://Script/Debug/DebugJudgementLogger.cs" id="1_rybcc"]
+[ext_resource type="Script" uid="uid://dep6v3vpana44" path="res://Script/Debug/DebugRhythmInput.cs" id="2_70bv2"]
+[ext_resource type="Script" uid="uid://by7u52ns5ctmr" path="res://Script/Economy/Fame.cs" id="3_70bv2"]
+[ext_resource type="Script" uid="uid://c646pgpefu6s8" path="res://Script/Economy/Money.cs" id="4_0qoke"]
+[ext_resource type="Script" path="res://Script/Debug/DebugEconomyLabel.cs" id="5_econ"]
+
+[node name="ScoringDebug" type="Node2D" unique_id=2060354073]
+
+[node name="DebugJudgementLogger" type="Node" parent="." unique_id=1888438787]
+script = ExtResource("1_rybcc")
+
+[node name="DebugRhythmInput" type="Node" parent="." unique_id=1298901509]
+script = ExtResource("2_70bv2")
+
+[node name="Fame" type="Node" parent="." unique_id=1088125220]
+script = ExtResource("3_70bv2")
+
+[node name="Money" type="Node" parent="." unique_id=290354397 node_paths=PackedStringArray("Fame")]
+script = ExtResource("4_0qoke")
+Fame = NodePath("../Fame")
+
+[node name="DebugEconomyLabel" type="Label" parent="." node_paths=PackedStringArray("Fame", "Money")]
+offset_left = 16.0
+offset_top = 16.0
+script = ExtResource("5_econ")
+Fame = NodePath("../Fame")
+Money = NodePath("../Money")

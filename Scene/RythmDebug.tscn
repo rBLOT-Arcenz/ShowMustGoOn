@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dkmjr4fo0wj3p"]
+
+[ext_resource type="Texture2D" uid="uid://2ekjygek05rl" path="res://icon.svg" id="1_bqj7b"]
+[ext_resource type="Script" uid="uid://bbtlyl0dw324y" path="res://Script/Rythm/RythmManager.cs" id="2_5estc"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_cq1gt"]
+diffuse_texture = ExtResource("1_bqj7b")
+
+[node name="Node2D" type="Node2D" unique_id=1150167781]
+metadata/_edit_horizontal_guides_ = [-233.0]
+
+[node name="Note Line" type="Sprite2D" parent="." unique_id=416523025]
+position = Vector2(67, 582)
+scale = Vector2(0.055, 1)
+texture = SubResource("CanvasTexture_cq1gt")
+
+[node name="Note Spawn Anchor" type="Node2D" parent="." unique_id=78743524]
+position = Vector2(1150, 582)
+rotation = 3.1415927
+
+[node name="RythmManager" type="Node" parent="." unique_id=383354472 node_paths=PackedStringArray("noteSpawn", "noteLine")]
+script = ExtResource("2_5estc")
+noteSpawn = NodePath("../Note Spawn Anchor")
+noteLine = NodePath("../Note Line")
