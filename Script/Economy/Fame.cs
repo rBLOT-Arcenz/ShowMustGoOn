@@ -43,10 +43,6 @@ public partial class Fame : Node
 	{
 		float deltaFloat = (float)delta;
 		Spectators.Remove(Spectators.Value * DecayRatePerSecond * deltaFloat);
-		if (Spectators.Value < 1)
-		{
-			Spectators.Set(0);
-		}
 	}
 
 	private void OnNoteJudged(Judgement judgement)
