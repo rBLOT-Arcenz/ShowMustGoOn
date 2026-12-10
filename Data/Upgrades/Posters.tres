@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3]
+
+[ext_resource type="Script" path="res://Script/Upgrades/UpgradeLevel.cs" id="1_qrjy0"]
+[ext_resource type="Script" path="res://Script/Upgrades/Upgrade.cs" id="2_7n0g7"]
+
+[sub_resource type="Resource" id="Resource_px0jn"]
+script = ExtResource("1_qrjy0")
+Cost = 30.0
+Multiplier = 1.5
+
+[sub_resource type="Resource" id="Resource_f4sgm"]
+script = ExtResource("1_qrjy0")
+Cost = 60.0
+Multiplier = 2.0
+
+[sub_resource type="Resource" id="Resource_ic8pb"]
+script = ExtResource("1_qrjy0")
+Cost = 120.0
+Multiplier = 2.5
+
+[sub_resource type="Resource" id="Resource_xb0db"]
+script = ExtResource("1_qrjy0")
+Cost = 240.0
+Multiplier = 3.0
+
+[sub_resource type="Resource" id="Resource_fbatc"]
+script = ExtResource("1_qrjy0")
+Cost = 480.0
+Multiplier = 3.5
+
+[resource]
+script = ExtResource("2_7n0g7")
+DisplayName = "Affiches"
+Target = 1
+Levels = Array[ExtResource("1_qrjy0")]([SubResource("Resource_px0jn"), SubResource("Resource_f4sgm"), SubResource("Resource_ic8pb"), SubResource("Resource_xb0db"), SubResource("Resource_fbatc")])

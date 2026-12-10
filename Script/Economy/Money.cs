@@ -1,10 +1,12 @@
 using Godot;
+using ShowMustGoOn.Upgrades;
 
 namespace ShowMustGoOn.Economy;
 
 public partial class Money : Node
 {
     [Export] public Fame Fame { get; set; }
+    [Export] public Shop Shop { get; set; }
 
     [Export] public float IncomePerSpectatorPerSecond { get; set; } = 1f;
 
@@ -46,9 +48,13 @@ public partial class Money : Node
         return  true;
     }
 
-    //TODO : Bar (upgrade) x Musiciens
     private float GetMultiplier()
     {
-        return 1.0f;
+        if (Shop == null)
+        {
+            return 1f;
+        }
+
+        return Shop.GetStat(UpgradeStat.MoneyGain);
     }
 }

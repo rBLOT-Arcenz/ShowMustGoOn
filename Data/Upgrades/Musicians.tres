@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3]
+
+[ext_resource type="Script" path="res://Script/Upgrades/UpgradeLevel.cs" id="1_bq50q"]
+[ext_resource type="Script" path="res://Script/Upgrades/Upgrade.cs" id="2_xs4hp"]
+
+[sub_resource type="Resource" id="Resource_buows"]
+script = ExtResource("1_bq50q")
+Cost = 200.0
+Multiplier = 2.0
+
+[sub_resource type="Resource" id="Resource_3o0pn"]
+script = ExtResource("1_bq50q")
+Cost = 800.0
+Multiplier = 3.0
+
+[sub_resource type="Resource" id="Resource_mtk1j"]
+script = ExtResource("1_bq50q")
+Cost = 3200.0
+Multiplier = 4.0
+
+[resource]
+script = ExtResource("2_xs4hp")
+DisplayName = "Musiciens"
+Target = 2
+Levels = Array[ExtResource("1_bq50q")]([SubResource("Resource_buows"), SubResource("Resource_3o0pn"), SubResource("Resource_mtk1j")])

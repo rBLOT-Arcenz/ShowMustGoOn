@@ -1,4 +1,5 @@
 using Godot;
+using ShowMustGoOn.Upgrades;
 
 namespace ShowMustGoOn.Core;
 
@@ -11,6 +12,9 @@ public partial class GameEvents : Node
 	
 	[Signal] 
 	public delegate void NoteScoredEventHandler(Judgement judgement, float comboMultiplier);
+
+	[Signal]
+	public delegate void UpgradePurchasedEventHandler(Upgrade upgrade, int level);
 
 	public override void _EnterTree()
 	{
@@ -31,5 +35,10 @@ public partial class GameEvents : Node
 	public void EmitNoteScored(Judgement judgement, float comboMultiplier)
 	{
 		EmitSignal(SignalName.NoteScored, Variant.From(judgement), comboMultiplier);
+	}
+
+	public void EmitUpgradePurchased(Upgrade upgrade, int level)
+	{
+		EmitSignal(SignalName.UpgradePurchased, upgrade, level);
 	}
 }

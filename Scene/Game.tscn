@@ -7,32 +7,50 @@
 [ext_resource type="Texture2D" uid="uid://2ekjygek05rl" path="res://icon.svg" id="5_icon"]
 [ext_resource type="Script" uid="uid://bbtlyl0dw324y" path="res://Script/Rythm/RythmManager.cs" id="6_rythm"]
 [ext_resource type="Script" uid="uid://do3fdcwdtucf4" path="res://Script/Economy/Combo.cs" id="7_combo"]
+[ext_resource type="Script" uid="uid://biwc4poghbpsj" path="res://Script/Upgrades/Shop.cs" id="8_shop"]
+[ext_resource type="Script" uid="uid://bi6j3qfhcfpow" path="res://Script/Upgrades/Upgrade.cs" id="9_upgrade"]
+[ext_resource type="Script" uid="uid://c4rswv533hdv8" path="res://Script/Debug/DebugShopInput.cs" id="10_dbgshop"]
+[ext_resource type="Resource" path="res://Data/Upgrades/Posters.tres" id="11_posters"]
+[ext_resource type="Resource" path="res://Data/Upgrades/Counter.tres" id="12_counter"]
+[ext_resource type="Resource" path="res://Data/Upgrades/Musicians.tres" id="13_musicians"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_line"]
 diffuse_texture = ExtResource("5_icon")
 
 [node name="Game" type="Node2D" unique_id=818771416]
 
-[node name="Combo" type="Node" parent="."]
+[node name="Combo" type="Node" parent="." unique_id=350403554]
 script = ExtResource("7_combo")
 
-[node name="Fame" type="Node" parent="." unique_id=1706539949]
+[node name="Fame" type="Node" parent="." unique_id=1706539949 node_paths=PackedStringArray("Shop")]
 script = ExtResource("1_ou18a")
+Shop = NodePath("../Shop")
 
-[node name="Money" type="Node" parent="." unique_id=1238034997 node_paths=PackedStringArray("Fame")]
+[node name="Money" type="Node" parent="." unique_id=1238034997 node_paths=PackedStringArray("Fame", "Shop")]
 script = ExtResource("2_mopgc")
 Fame = NodePath("../Fame")
+Shop = NodePath("../Shop")
 
-[node name="DebugEconomyLabel" type="Label" parent="." unique_id=923845387 node_paths=PackedStringArray("Fame", "Money", "Combo")]
+[node name="Shop" type="Node" parent="." node_paths=PackedStringArray("Money")]
+script = ExtResource("8_shop")
+Money = NodePath("../Money")
+Upgrades = Array[ExtResource("9_upgrade")]([ExtResource("11_posters"), ExtResource("12_counter"), ExtResource("13_musicians")])
+
+[node name="DebugEconomyLabel" type="Label" parent="." unique_id=923845387 node_paths=PackedStringArray("Fame", "Money", "Combo", "Shop")]
 offset_left = 16.0
 offset_top = 16.0
 script = ExtResource("3_ivtx6")
 Fame = NodePath("../Fame")
 Money = NodePath("../Money")
 Combo = NodePath("../Combo")
+Shop = NodePath("../Shop")
 
 [node name="DebugRhythmInput" type="Node" parent="." unique_id=1371530720]
 script = ExtResource("4_dbgin")
+
+[node name="DebugShopInput" type="Node" parent="." node_paths=PackedStringArray("Shop")]
+script = ExtResource("10_dbgshop")
+Shop = NodePath("../Shop")
 
 [node name="Note Line" type="Sprite2D" parent="." unique_id=2087852978]
 position = Vector2(67, 582)

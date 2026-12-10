@@ -6,6 +6,12 @@
 [ext_resource type="Script" uid="uid://c646pgpefu6s8" path="res://Script/Economy/Money.cs" id="4_0qoke"]
 [ext_resource type="Script" path="res://Script/Debug/DebugEconomyLabel.cs" id="5_econ"]
 [ext_resource type="Script" uid="uid://do3fdcwdtucf4" path="res://Script/Economy/Combo.cs" id="6_combo"]
+[ext_resource type="Script" uid="uid://biwc4poghbpsj" path="res://Script/Upgrades/Shop.cs" id="7_shop"]
+[ext_resource type="Script" uid="uid://bi6j3qfhcfpow" path="res://Script/Upgrades/Upgrade.cs" id="8_upgrade"]
+[ext_resource type="Script" uid="uid://c4rswv533hdv8" path="res://Script/Debug/DebugShopInput.cs" id="9_dbgshop"]
+[ext_resource type="Resource" path="res://Data/Upgrades/Posters.tres" id="10_posters"]
+[ext_resource type="Resource" path="res://Data/Upgrades/Counter.tres" id="11_counter"]
+[ext_resource type="Resource" path="res://Data/Upgrades/Musicians.tres" id="12_musicians"]
 
 [node name="ScoringDebug" type="Node2D" unique_id=2060354073]
 
@@ -15,20 +21,32 @@ script = ExtResource("1_rybcc")
 [node name="DebugRhythmInput" type="Node" parent="." unique_id=1298901509]
 script = ExtResource("2_70bv2")
 
+[node name="DebugShopInput" type="Node" parent="." node_paths=PackedStringArray("Shop")]
+script = ExtResource("9_dbgshop")
+Shop = NodePath("../Shop")
+
 [node name="Combo" type="Node" parent="."]
 script = ExtResource("6_combo")
 
-[node name="Fame" type="Node" parent="." unique_id=1088125220]
+[node name="Fame" type="Node" parent="." unique_id=1088125220 node_paths=PackedStringArray("Shop")]
 script = ExtResource("3_70bv2")
+Shop = NodePath("../Shop")
 
-[node name="Money" type="Node" parent="." unique_id=290354397 node_paths=PackedStringArray("Fame")]
+[node name="Money" type="Node" parent="." unique_id=290354397 node_paths=PackedStringArray("Fame", "Shop")]
 script = ExtResource("4_0qoke")
 Fame = NodePath("../Fame")
+Shop = NodePath("../Shop")
 
-[node name="DebugEconomyLabel" type="Label" parent="." node_paths=PackedStringArray("Fame", "Money", "Combo")]
+[node name="Shop" type="Node" parent="." node_paths=PackedStringArray("Money")]
+script = ExtResource("7_shop")
+Money = NodePath("../Money")
+Upgrades = Array[ExtResource("8_upgrade")]([ExtResource("10_posters"), ExtResource("11_counter"), ExtResource("12_musicians")])
+
+[node name="DebugEconomyLabel" type="Label" parent="." node_paths=PackedStringArray("Fame", "Money", "Combo", "Shop")]
 offset_left = 16.0
 offset_top = 16.0
 script = ExtResource("5_econ")
 Fame = NodePath("../Fame")
 Money = NodePath("../Money")
 Combo = NodePath("../Combo")
+Shop = NodePath("../Shop")

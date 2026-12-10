@@ -1,5 +1,6 @@
 using Godot;
 using ShowMustGoOn.Economy;
+using ShowMustGoOn.Upgrades;
 
 namespace ShowMustGoOn.Debug;
 
@@ -8,6 +9,7 @@ public partial class DebugEconomyLabel : Label
 	[Export] public Fame Fame { get; set; }
 	[Export] public Money Money { get; set; }
 	[Export] public Combo Combo { get; set; }
+	[Export] public Shop Shop { get; set; }
 
 	public override void _Process(double delta)
 	{
@@ -18,5 +20,8 @@ public partial class DebugEconomyLabel : Label
 
 		if (Combo?.Streak != null)
 			Text += $"\nCombo: {Combo.Streak.Value:F0} {Combo.Label} x{Combo.Multiplier}";
+
+		if (Shop != null)
+			Text += $"\nSpectators x{Shop.GetStat(UpgradeStat.SpectatorGain)}  Money x{Shop.GetStat(UpgradeStat.MoneyGain)}";
 	}
 }

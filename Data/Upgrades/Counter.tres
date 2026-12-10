@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3]
+
+[ext_resource type="Script" path="res://Script/Upgrades/UpgradeLevel.cs" id="1_fj1p3"]
+[ext_resource type="Script" path="res://Script/Upgrades/Upgrade.cs" id="2_7ui7l"]
+
+[sub_resource type="Resource" id="Resource_6xncq"]
+script = ExtResource("1_fj1p3")
+Cost = 50.0
+Multiplier = 2.0
+
+[sub_resource type="Resource" id="Resource_1amfw"]
+script = ExtResource("1_fj1p3")
+Cost = 150.0
+Multiplier = 3.0
+
+[sub_resource type="Resource" id="Resource_p364g"]
+script = ExtResource("1_fj1p3")
+Cost = 450.0
+Multiplier = 4.0
+
+[resource]
+script = ExtResource("2_7ui7l")
+DisplayName = "Comptoir"
+Target = 2
+Levels = Array[ExtResource("1_fj1p3")]([SubResource("Resource_6xncq"), SubResource("Resource_1amfw"), SubResource("Resource_p364g")])

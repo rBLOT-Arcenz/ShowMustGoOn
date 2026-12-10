@@ -1,11 +1,13 @@
 using System;
 using Godot;
 using ShowMustGoOn.Core;
+using ShowMustGoOn.Upgrades;
 
 namespace ShowMustGoOn.Economy;
 
 public partial class Fame : Node
 {
+	[Export] public Shop Shop { get; set; }
 	[Export] public float MissLoss { get; set; } = 0f;
 
 	[Export] public float DecayRatePerSecond { get; set; } = 0.1f;
@@ -46,7 +48,7 @@ public partial class Fame : Node
 		{
 			case Judgement.Perfect:
 			case Judgement.Good:
-				Spectators.Add(comboMultiplier * GetPubMultiplier());
+				Spectators.Add(comboMultiplier * GetSpectatorMultiplier());
 				break;
 			case Judgement.Miss:
 				Spectators.Remove(MissLoss);
@@ -54,9 +56,13 @@ public partial class Fame : Node
 		}
 	}
 
-	//TODO : Pub (upgrade)
-	private float GetPubMultiplier()
+	private float GetSpectatorMultiplier()
 	{
-		return 1f;
+		if (Shop == null)
+		{
+			return 1f;
+		}
+
+		return Shop.GetStat(UpgradeStat.SpectatorGain);
 	}
 }
