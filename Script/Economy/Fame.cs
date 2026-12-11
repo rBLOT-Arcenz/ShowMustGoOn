@@ -41,7 +41,6 @@ public partial class Fame : Node
 
 	public override void _Process(double delta)
 	{
-		float deltaFloat = (float)delta;
 		Spectators.Set(Spectators.Value * Mathf.Pow(Tuning.RetentionPerSecond, (float)delta));
 	}
 

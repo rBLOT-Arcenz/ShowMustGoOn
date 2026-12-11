@@ -1,25 +1,26 @@
 [gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://bho2meiutt1ke"]
 
-[ext_resource type="Script" uid="uid://bkf386tk7lhb4" path="res://Script/Upgrades/UpgradeLevel.cs" id="1_bq50q"]
-[ext_resource type="Script" uid="uid://bi6j3qfhcfpow" path="res://Script/Upgrades/Upgrade.cs" id="2_xs4hp"]
+[ext_resource type="Script" uid="uid://bkf386tk7lhb4" path="res://Script/Upgrades/UpgradeLevel.cs" id="1_level"]
+[ext_resource type="Script" uid="uid://bi6j3qfhcfpow" path="res://Script/Upgrades/Upgrade.cs" id="2_upgrade"]
 
-[sub_resource type="Resource" id="Resource_buows"]
-script = ExtResource("1_bq50q")
-Cost = 200.0
+[sub_resource type="Resource" id="Resource_lvl01"]
+script = ExtResource("1_level")
+Cost = 1800.0
 Multiplier = 2.0
 
-[sub_resource type="Resource" id="Resource_3o0pn"]
-script = ExtResource("1_bq50q")
-Cost = 800.0
+[sub_resource type="Resource" id="Resource_lvl02"]
+script = ExtResource("1_level")
+Cost = 9000.0
 Multiplier = 3.0
 
-[sub_resource type="Resource" id="Resource_mtk1j"]
-script = ExtResource("1_bq50q")
-Cost = 3200.0
+[sub_resource type="Resource" id="Resource_lvl03"]
+script = ExtResource("1_level")
+Cost = 45000.0
 Multiplier = 4.0
 
 [resource]
-script = ExtResource("2_xs4hp")
+script = ExtResource("2_upgrade")
 DisplayName = "Musiciens"
-Target = 2
-Levels = Array[ExtResource("1_bq50q")]([SubResource("Resource_buows"), SubResource("Resource_3o0pn"), SubResource("Resource_mtk1j")])
+Description = "Un nouveau musicien rejoint le groupe sur scène."
+Target = 1
+Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03")])

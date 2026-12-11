@@ -74,8 +74,6 @@ public partial class ShopCard : Button
 		
 		switch (_upgrade.Target)
 		{
-			case UpgradeStat.MoneyGain:
-				return ("Cash x" + multiplier.ToString("0.##"));
 			case UpgradeStat.SpectatorGain:
 				return ("Public x" + multiplier.ToString("0.##"));
 			case UpgradeStat.PerfectGain:
