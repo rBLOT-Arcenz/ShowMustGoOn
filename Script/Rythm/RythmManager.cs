@@ -4,12 +4,14 @@ using System.Collections.Generic;
 
 public partial class RythmManager : Node
 {
+	MusicResource currentMusic;
 	RythmSampleResource currentRythm;
 	double currentTimer = 0;
 	float timeForNoteToReachJudgement;
 	int currentSpawnedIndex = 0;
 	PackedScene notePackedScene;
 	List<NoteMovement> notesToArrive = new List<NoteMovement>();
+	Instruments currentlyPlayerInstrument = Instruments.Guitar;
 	
 	
 	[Export] public Node2D fmodManager;
@@ -20,7 +22,7 @@ public partial class RythmManager : Node
 	[Export] public Node2D noteLine;
 	[Export] public string noteRessource = "res://Scene/BasicNote.tscn";
 	[Export] Godot.Collections.Dictionary<Judgement, float> judgementsTimings;
-	[Export] public string debugSamplePath = "res://Sample/TestSample.tres";
+	[Export] public string debugMusicPath = "res://Sample/TestSample.tres";
 	[Export] public bool debugMode = true;
 	[Export] public bool useTwoInputs = false;
 
@@ -30,19 +32,24 @@ public partial class RythmManager : Node
 		notePackedScene = GD.Load<PackedScene>(noteRessource);
 
 		// Test
-		currentRythm = GD.Load<RythmSampleResource>(debugSamplePath);
+
+		if (debugMode)
+		{
+            currentMusic = GD.Load<MusicResource>(debugMusicPath);
+			fmodManager.Call("ChangeInstrumentLevel", 3);
+        }
+
 		//
 
 		judgementsTimings = MetricsResourceHolder.metrics.judgementsTimings;
 
 		currentTimer = -startTimer;
-		timeForNoteToReachJudgement = Mathf.Abs(noteSpawn.Position.X - noteLine.Position.X) / currentRythm.noteSpeed;
+		timeForNoteToReachJudgement = Mathf.Abs(noteSpawn.Position.X - noteLine.Position.X) / currentMusic.noteSpeed;
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
+	public void ChangeRythm(Instruments instru)
 	{
-		
+
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -109,7 +116,6 @@ public partial class RythmManager : Node
 	bool IsGoodTiming(NoteMovement nm, Judgement judgement, bool isRightInput)
 	{
 		return (Mathf.Abs(nm.perfectTiming) < judgementsTimings[judgement]) && (!useTwoInputs || (useTwoInputs && (isRightInput == nm.isRightNote)));
-
 	}
 
 	void DestroyNote(NoteMovement nm)
@@ -129,7 +135,7 @@ public partial class RythmManager : Node
 		NoteMovement noteInstance = notePackedScene.Instantiate() as NoteMovement;
 		noteSpawn.AddChild(noteInstance);
 		notesToArrive.Add(noteInstance);
-		noteInstance.Init(currentRythm.noteSpeed, timeForNoteToReachJudgement, useTwoInputs);
+		noteInstance.Init(currentMusic.noteSpeed, timeForNoteToReachJudgement, useTwoInputs);
 	}
 }
 
