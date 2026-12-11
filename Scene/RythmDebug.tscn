@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://2ekjygek05rl" path="res://icon.svg" id="1_bqj7b"]
 [ext_resource type="Script" uid="uid://bbtlyl0dw324y" path="res://Script/Rythm/RythmManager.cs" id="2_5estc"]
+[ext_resource type="PackedScene" uid="uid://cik7ffc2jtp7h" path="res://Scene/FmodManager.tscn" id="3_g1u7i"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_cq1gt"]
 diffuse_texture = ExtResource("1_bqj7b")
@@ -18,7 +19,10 @@ texture = SubResource("CanvasTexture_cq1gt")
 position = Vector2(1150, 582)
 rotation = 3.1415927
 
-[node name="RythmManager" type="Node" parent="." unique_id=383354472 node_paths=PackedStringArray("noteSpawn", "noteLine")]
+[node name="RythmManager" type="Node" parent="." unique_id=383354472 node_paths=PackedStringArray("fmodManager", "noteSpawn", "noteLine")]
 script = ExtResource("2_5estc")
+fmodManager = NodePath("../FmodManager")
 noteSpawn = NodePath("../Note Spawn Anchor")
 noteLine = NodePath("../Note Line")
+
+[node name="FmodManager" parent="." unique_id=477925380 instance=ExtResource("3_g1u7i")]

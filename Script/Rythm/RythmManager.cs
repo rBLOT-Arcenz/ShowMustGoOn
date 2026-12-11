@@ -1,11 +1,6 @@
 using Godot;
 using ShowMustGoOn.Core;
-using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Diagnostics;
-using System.Linq;
-using System.Runtime.InteropServices.JavaScript;
 
 public partial class RythmManager : Node
 {
@@ -15,6 +10,10 @@ public partial class RythmManager : Node
 	int currentSpawnedIndex = 0;
 	PackedScene notePackedScene;
 	List<NoteMovement> notesToArrive = new List<NoteMovement>();
+	
+	
+	[Export] public Node2D fmodManager;
+
 
 	[Export] float startTimer = 1f;
 	[Export] public Node2D noteSpawn;
@@ -23,7 +22,7 @@ public partial class RythmManager : Node
 	[Export] Godot.Collections.Dictionary<Judgement, float> judgementsTimings;
 	[Export] public string debugSamplePath = "res://Sample/TestSample.tres";
 	[Export] public bool debugMode = true;
-	[Export] public bool useTwoInputs = true;
+	[Export] public bool useTwoInputs = false;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -72,7 +71,9 @@ public partial class RythmManager : Node
 
 				if (IsGoodTiming(nm, Judgement.Perfect, rightInput))
 				{
-					GameEvents.Instance.EmitNoteJudged(Judgement.Perfect);
+					fmodManager.Call("PlayPerfectSound");
+
+                    GameEvents.Instance.EmitNoteJudged(Judgement.Perfect);
 					DestroyNoteZero();
 				}
 				else if (IsGoodTiming(nm, Judgement.Good, rightInput))
@@ -128,7 +129,7 @@ public partial class RythmManager : Node
 		NoteMovement noteInstance = notePackedScene.Instantiate() as NoteMovement;
 		noteSpawn.AddChild(noteInstance);
 		notesToArrive.Add(noteInstance);
-		noteInstance.Init(currentRythm.noteSpeed, timeForNoteToReachJudgement);
+		noteInstance.Init(currentRythm.noteSpeed, timeForNoteToReachJudgement, useTwoInputs);
 	}
 }
 
