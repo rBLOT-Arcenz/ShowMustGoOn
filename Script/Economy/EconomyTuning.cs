@@ -6,15 +6,15 @@ namespace ShowMustGoOn.Economy;
 public partial class EconomyTuning : Resource
 {
 	[ExportGroup("Combo")]
-	[Export] public Godot.Collections.Array<ComboTier> ComboTiers { get; set; } = new();
-	[Export] public int TiersLostOnMiss { get; set; } = 1;
+	[Export] public Godot.Collections.Array<ComboTier> ComboTiers { get; private set; } = new();
+	[Export] public int TiersLostOnMiss { get; private set; } = 1;
 
 	[ExportGroup("Public")]
-	[Export] public float MaxSpectators { get; set; } = 5000f;
-	[Export(PropertyHint.Range, "0,1,0.01")] public float RetentionPerSecond { get; set; } = 0.75f;
-	[Export] public float SpectatorsLostOnMiss { get; set; } = 0f;
+	[Export] public float MaxSpectators { get; private set; } = 5000f;
+	[Export(PropertyHint.Range, "0,1,0.01")] public float RetentionPerSecond { get; private set; } = 0.75f;
+	[Export] public float SpectatorsLostOnMiss { get; private set; } = 0f;
 
 	[ExportGroup("Money")]
-	[Export] public float MaxMoney { get; set; } = 1_000_000f;
-	[Export] public float IncomePerSpectatorPerSecond { get; set; } = 1f;
+	[Export] public float MaxMoney { get; private set; } = 1_000_000f;
+	[Export] public float IncomePerSpectatorPerSecond { get; private set; } = 1f;
 }

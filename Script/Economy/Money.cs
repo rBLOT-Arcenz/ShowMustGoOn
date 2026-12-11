@@ -4,59 +4,61 @@ namespace ShowMustGoOn.Economy;
 
 public partial class Money : Node
 {
-    [Export] public EconomyTuning Tuning { get; set; }
-    [Export] public Fame Fame { get; set; }
+	[Export] public EconomyTuning Tuning { get; private set; }
+	[Export] public Fame Fame { get; private set; }
 
-    public Stat Balance { get; private set; }
+	private Stat _balance;
 
-    public override void _Ready()
-    {
-        if (Tuning == null)
-        {
-            GD.PushError("Tuning is null, creating one...");
-            Tuning = new EconomyTuning();
-        }
-        
-        Balance = new Stat(0f, 0f, Tuning.MaxMoney);
-        if (Fame == null)
-        {
-            GD.PushError("Fame is null");
-        }
-    }
+	public IReadOnlyStat Balance { get { return _balance; } }
 
-    public override void _Process(double delta)
-    {
-        if (Fame == null)
-        {
-            return;
-        }
+	public override void _Ready()
+	{
+		if (Tuning == null)
+		{
+			GD.PushError("Tuning is null, creating one...");
+			Tuning = new EconomyTuning();
+		}
 
-        Balance.Add(GetIncomePerSecond() * (float)delta);
-    }
+		_balance = new Stat(0f, 0f, Tuning.MaxMoney);
+		if (Fame == null)
+		{
+			GD.PushError("Fame is null");
+		}
+	}
 
-    public bool TrySpend(float amount)
-    {
-        if (amount < 0)
-        {
-            return false;
-        }
+	public override void _Process(double delta)
+	{
+		if (Fame == null)
+		{
+			return;
+		}
 
-        if (Balance.Value < amount)
-        {
-            return false;
-        }
+		_balance.Add(GetIncomePerSecond() * (float)delta);
+	}
 
-        Balance.Remove(amount);
-        return  true;
-    }
+	public bool TrySpend(float amount)
+	{
+		if (amount < 0)
+		{
+			return false;
+		}
 
-    public float GetIncomePerSecond()
-    {
-        if (Fame == null)
-        {
-            return 0f;
-        }
-        
-        return Fame.Spectators.Value * Tuning.IncomePerSpectatorPerSecond;
-    }
+		if (_balance.Value < amount)
+		{
+			return false;
+		}
+
+		_balance.Remove(amount);
+		return true;
+	}
+
+	public float GetIncomePerSecond()
+	{
+		if (Fame == null)
+		{
+			return 0f;
+		}
+
+		return Fame.Spectators.Value * Tuning.IncomePerSpectatorPerSecond;
+	}
 }

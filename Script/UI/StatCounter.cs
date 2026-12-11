@@ -4,13 +4,13 @@ namespace ShowMustGoOn.UI;
 
 public partial class StatCounter : PanelContainer
 {
-	[Export] public string Title { get; set; } = "";
-	[Export] public Texture2D Icon { get; set; }
+	[Export] public string Title { get; private set; } = "";
+	[Export] public Texture2D Icon { get; private set; }
 
-	[Export] public TextureRect IconRect { get; set; }
-	[Export] public Label TitleLabel { get; set; }
-	[Export] public Label ValueLabel { get; set; }
-	[Export] public Label RateLabel { get; set; }
+	[Export] public TextureRect IconRect { get; private set; }
+	[Export] public Label TitleLabel { get; private set; }
+	[Export] public Label ValueLabel { get; private set; }
+	[Export] public Label RateLabel { get; private set; }
 	
 	public override void _Ready()
 	{

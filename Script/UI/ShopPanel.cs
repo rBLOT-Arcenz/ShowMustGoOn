@@ -6,7 +6,7 @@ namespace ShowMustGoOn.UI;
 
 public partial class ShopPanel : VBoxContainer
 {
-	[Export] public PackedScene CardScene { get; set; }
+	[Export] public PackedScene CardScene { get; private set; }
 
 	public void Build(Shop shop, UpgradeInventory inventory)
 	{

@@ -2,7 +2,7 @@ using System;
 
 namespace ShowMustGoOn.Economy;
 
-public class Stat
+public class Stat : IReadOnlyStat
 {
     public float Value { get; private set; }
     public float Min { get; }

@@ -6,10 +6,10 @@ namespace ShowMustGoOn.Debug;
 
 public partial class DebugEconomyLabel : Label
 {
-	[Export] public Fame Fame { get; set; }
-	[Export] public Money Money { get; set; }
-	[Export] public Combo Combo { get; set; }
-	[Export] public UpgradeInventory Inventory { get; set; }
+	[Export] public Fame Fame { get; private set; }
+	[Export] public Money Money { get; private set; }
+	[Export] public Combo Combo { get; private set; }
+	[Export] public UpgradeInventory Inventory { get; private set; }
 
 	public override void _Process(double delta)
 	{

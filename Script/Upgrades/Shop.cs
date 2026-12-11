@@ -6,9 +6,9 @@ namespace ShowMustGoOn.Upgrades;
 
 public partial class Shop : Node
 {
-	[Export] public Money Money { get; set; }
-	[Export] public UpgradeInventory Inventory { get; set; }
-	[Export] public Godot.Collections.Array<Upgrade> Upgrades { get; set; } = new();
+	[Export] public Money Money { get; private set; }
+	[Export] public UpgradeInventory Inventory { get; private set; }
+	[Export] public Godot.Collections.Array<Upgrade> Upgrades { get; private set; } = new();
 
 	public override void _Ready()
 	{

@@ -6,16 +6,16 @@ namespace ShowMustGoOn.UI;
 
 public partial class ShopCard : Button
 {
-	[Export] public TextureRect IconRect { get; set; }
-	[Export] public Label TitleLabel { get; set; }
-	[Export] public Label EffectLabel { get; set; }
-	[Export] public Label DescriptionLabel { get; set; }
-	[Export] public Label CostLabel { get; set; }
-	[Export] public Label RankLabel { get; set; }
+	[Export] public TextureRect IconRect { get; private set; }
+	[Export] public Label TitleLabel { get; private set; }
+	[Export] public Label EffectLabel { get; private set; }
+	[Export] public Label DescriptionLabel { get; private set; }
+	[Export] public Label CostLabel { get; private set; }
+	[Export] public Label RankLabel { get; private set; }
 
-	[Export] public Color AffordableColor { get; set; } = new Color(0.4f, 1f, 0.4f);
-	[Export] public Color UnaffordableColor { get; set; } = new Color(1f, 0.35f, 0.35f);
-	[Export(PropertyHint.Range, "0,1,0.05")] public float UnaffordableAlpha { get; set; } = 0.45f;
+	[Export] public Color AffordableColor { get; private set; } = new Color(0.4f, 1f, 0.4f);
+	[Export] public Color UnaffordableColor { get; private set; } = new Color(1f, 0.35f, 0.35f);
+	[Export(PropertyHint.Range, "0,1,0.05")] public float UnaffordableAlpha { get; private set; } = 0.45f;
 
 	private enum CardState
 	{
@@ -84,9 +84,12 @@ public partial class ShopCard : Button
 	}
 
 	public override void _Ready()
-	{ 
+	{
 		Pressed += OnPressed;
+	}
 
+	public override void _EnterTree()
+	{
 		if (GameEvents.Instance != null)
 		{
 			GameEvents.Instance.UpgradePurchased += OnUpgradePurchased;

@@ -5,8 +5,8 @@ namespace ShowMustGoOn.Debug;
 
 public partial class DebugShopInput : Node
 {
-	[Export] public Shop Shop { get; set; }
-	[Export] public UpgradeInventory Inventory { get; set; }
+	[Export] public Shop Shop { get; private set; }
+	[Export] public UpgradeInventory Inventory { get; private set; }
 
 	public override void _Ready()
 	{
