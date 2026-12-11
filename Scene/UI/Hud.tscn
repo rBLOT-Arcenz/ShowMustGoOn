@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://bywte57aq6arf"]
 
 [ext_resource type="Texture2D" uid="uid://4bvbarnsbeo2" path="res://Art/Reference/HudMockup.png" id="1_fdlei"]
+[ext_resource type="Script" uid="uid://duyiufok1knir" path="res://Script/UI/Hud.cs" id="1_kg3yh"]
+[ext_resource type="PackedScene" uid="uid://c22d0uuw61ej0" path="res://Scene/UI/StatCounter.tscn" id="2_8kb8o"]
 
-[node name="Hud" type="CanvasLayer" unique_id=1947284837]
+[node name="Hud" type="CanvasLayer" unique_id=1947284837 node_paths=PackedStringArray("CashCounter", "PublicCounter")]
+script = ExtResource("1_kg3yh")
+CashCounter = NodePath("Root/StatsBar/CashCounter")
+PublicCounter = NodePath("Root/StatsBar/PublicCounter")
 
 [node name="Root" type="Control" parent="." unique_id=912365908]
 layout_mode = 3
@@ -33,13 +38,15 @@ offset_bottom = 65.0
 mouse_filter = 2
 theme_override_constants/separation = 20
 
-[node name="CashCounter" type="PanelContainer" parent="Root/StatsBar" unique_id=651139479]
+[node name="CashCounter" parent="Root/StatsBar" unique_id=201502471 instance=ExtResource("2_8kb8o")]
 custom_minimum_size = Vector2(290, 90)
 layout_mode = 2
+Title = "CASH"
 
-[node name="PublicCounter" type="PanelContainer" parent="Root/StatsBar" unique_id=873487256]
+[node name="PublicCounter" parent="Root/StatsBar" unique_id=831950353 instance=ExtResource("2_8kb8o")]
 custom_minimum_size = Vector2(300, 90)
 layout_mode = 2
+Title = "PUBLIC"
 
 [node name="ShopPanel" type="VBoxContainer" parent="Root" unique_id=1560840109]
 layout_mode = 0

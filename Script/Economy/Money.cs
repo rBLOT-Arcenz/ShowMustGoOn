@@ -28,8 +28,7 @@ public partial class Money : Node
             return;
         }
 
-        float deltaFloat = (float)delta;
-        Balance.Add(Fame.Spectators.Value * IncomePerSpectatorPerSecond * GetMultiplier() * deltaFloat);
+        Balance.Add(GetIncomePerSecond() * (float)delta);
     }
 
     public bool TrySpend(float amount)
@@ -56,5 +55,15 @@ public partial class Money : Node
         }
 
         return Shop.GetStat(UpgradeStat.MoneyGain);
+    }
+
+    public float GetIncomePerSecond()
+    {
+        if (Fame == null)
+        {
+            return 0f;
+        }
+        
+        return Fame.Spectators.Value * IncomePerSpectatorPerSecond * GetMultiplier();
     }
 }

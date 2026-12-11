@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://c22d0uuw61ej0"]
+
+[ext_resource type="Script" uid="uid://c8dr7oljfj3g" path="res://Script/UI/StatCounter.cs" id="1_wrgrk"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_wrgrk"]
+size = Vector2(64, 64)
+
+[node name="StatCounter" type="PanelContainer" unique_id=201502471 node_paths=PackedStringArray("IconRect", "TitleLabel", "ValueLabel", "RateLabel")]
+script = ExtResource("1_wrgrk")
+IconRect = NodePath("Margin/Layout/IconRect")
+TitleLabel = NodePath("Margin/Layout/Texts/TopRow/TitleLabel")
+ValueLabel = NodePath("Margin/Layout/Texts/ValueLabel")
+RateLabel = NodePath("Margin/Layout/Texts/TopRow/RateLabel")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=171100138]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="Layout" type="HBoxContainer" parent="Margin" unique_id=444377795]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="IconRect" type="TextureRect" parent="Margin/Layout" unique_id=650611283]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_wrgrk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texts" type="VBoxContainer" parent="Margin/Layout" unique_id=2059205966]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TopRow" type="HBoxContainer" parent="Margin/Layout/Texts" unique_id=295684567]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Margin/Layout/Texts/TopRow" unique_id=881474200]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "CASH"
+
+[node name="RateLabel" type="Label" parent="Margin/Layout/Texts/TopRow" unique_id=1571542666]
+layout_mode = 2
+text = "+0/s"
+
+[node name="ValueLabel" type="Label" parent="Margin/Layout/Texts" unique_id=1921886858]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "0"
