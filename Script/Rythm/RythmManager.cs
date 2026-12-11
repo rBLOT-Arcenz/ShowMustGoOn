@@ -1,6 +1,8 @@
 using Godot;
 using ShowMustGoOn.Core;
+using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 public partial class RythmManager : Node
 {
@@ -12,6 +14,7 @@ public partial class RythmManager : Node
 	PackedScene notePackedScene;
 	List<NoteMovement> notesToArrive = new List<NoteMovement>();
 	Instruments currentlyPlayerInstrument = Instruments.Guitar;
+	double elapsedTimeInCurrentMusic = 0;
 	
 	
 	[Export] public Node2D fmodManager;
@@ -21,7 +24,7 @@ public partial class RythmManager : Node
 	[Export] public Node2D noteSpawn;
 	[Export] public Node2D noteLine;
 	[Export] public string noteRessource = "res://Scene/BasicNote.tscn";
-	[Export] Godot.Collections.Dictionary<Judgement, float> judgementsTimings;
+	Godot.Collections.Dictionary<Judgement, float> judgementsTimings;
 	[Export] public string debugMusicPath = "res://Sample/TestSample.tres";
 	[Export] public bool debugMode = true;
 	[Export] public bool useTwoInputs = false;
@@ -35,26 +38,49 @@ public partial class RythmManager : Node
 
 		if (debugMode)
 		{
-            currentMusic = GD.Load<MusicResource>(debugMusicPath);
-			fmodManager.Call("ChangeInstrumentLevel", 3);
-        }
+			currentMusic = GD.Load<MusicResource>(debugMusicPath);
+			fmodManager.Call("ChangeUnlockInstrumentLevel", 3);
+			fmodManager.Call("ChangeGuitarLevel", 2);
+			fmodManager.Call("ChangeBassLevel", 2);
+			fmodManager.Call("ChangeSynthLevel", 2);
+			fmodManager.Call("ChangeDrumsLevel", 2);
+		}
 
 		//
 
 		judgementsTimings = MetricsResourceHolder.metrics.judgementsTimings;
 
-		currentTimer = -startTimer;
 		timeForNoteToReachJudgement = Mathf.Abs(noteSpawn.Position.X - noteLine.Position.X) / currentMusic.noteSpeed;
+		ChangeRythm(Instruments.Guitar, true);
 	}
 
-	public void ChangeRythm(Instruments instru)
+	public async void ChangeRythm(Instruments instru, bool start)
 	{
+		currentlyPlayerInstrument = instru;
+		currentRythm = currentMusic.instrumentsSample[instru];
+		if (!start)
+		{
+			currentTimer = elapsedTimeInCurrentMusic % currentRythm.duration;
+			currentSpawnedIndex = currentRythm.findNextNoteId(currentTimer);
+		}
+		else
+		{
+			currentTimer = -timeForNoteToReachJudgement;
+			LaunchMusic();
+		}
+	}
 
+	async void LaunchMusic()
+	{
+		await Task.Delay((int)(timeForNoteToReachJudgement * (1000 * 1.8)));
+		GD.Print("SAUCISSE");
+		fmodManager.Call("PlayMusic");
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
 		currentTimer += delta;
+		elapsedTimeInCurrentMusic += delta;
 
 		foreach (NoteMovement nm in notesToArrive)
 		{
@@ -80,7 +106,7 @@ public partial class RythmManager : Node
 				{
 					fmodManager.Call("PlayPerfectSound");
 
-                    GameEvents.Instance.EmitNoteJudged(Judgement.Perfect);
+					GameEvents.Instance.EmitNoteJudged(Judgement.Perfect);
 					DestroyNoteZero();
 				}
 				else if (IsGoodTiming(nm, Judgement.Good, rightInput))
@@ -110,7 +136,16 @@ public partial class RythmManager : Node
 				currentSpawnedIndex++;
 			}
 		}
-		
+
+
+		// Test
+		if (debugMode)
+		{
+			if (Input.IsActionJustPressed("debug_next_musician")) { ChangeRythm(currentlyPlayerInstrument + 1, false); }
+			if (Input.IsActionJustPressed("debug_previous_musician")) { ChangeRythm(currentlyPlayerInstrument - 1, false); }
+		}
+		//
+
 	}
 
 	bool IsGoodTiming(NoteMovement nm, Judgement judgement, bool isRightInput)

@@ -4,8 +4,8 @@ using System;
 [GlobalClass]
 public partial class MusicResource : Resource
 {
-    [Export] int musicNbId = 0;
-    [Export] Godot.Collections.Dictionary<Instruments, RythmSampleResource> instrumentsSample;
+    [Export] public int musicNbId = 0;
+    [Export] public Godot.Collections.Dictionary<Instruments, RythmSampleResource> instrumentsSample;
     [Export] public float noteSpeed = 1;
 
     public MusicResource() : this(0, null, 0) { }

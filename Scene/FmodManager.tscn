@@ -3,11 +3,10 @@
 [ext_resource type="FmodBank" uid="uid://b78d1n8o83cg8" path="res://banks/Desktop/Master.strings.bank" id="1_f58fe"]
 [ext_resource type="Script" uid="uid://bk2wgcpq3bqvv" path="res://FmodManager.gd" id="1_p7yxd"]
 [ext_resource type="FmodBank" uid="uid://cmddxojbehrdl" path="res://banks/Desktop/Master.bank" id="2_p7yxd"]
-[ext_resource type="Script" uid="uid://k4pw33dx8w1i" path="res://Script/Audio/MyFmodEventEmitter2D.gd" id="3_mne68"]
 
 [node name="FmodManager" type="Node2D" unique_id=477925380 node_paths=PackedStringArray("musicPlayerFmodEmitter")]
 script = ExtResource("1_p7yxd")
-musicPlayerFmodEmitter = NodePath("MusicEmitter")
+musicPlayerFmodEmitter = NodePath("FmodEventEmitter2D")
 
 [node name="FmodListener2D" type="FmodListener2D" parent="." unique_id=1635994401]
 
@@ -15,7 +14,7 @@ musicPlayerFmodEmitter = NodePath("MusicEmitter")
 banks = Array[FmodBank]([ExtResource("1_f58fe"), ExtResource("2_p7yxd")])
 preload_sample_data = true
 
-[node name="MusicEmitter" type="FmodEventEmitter2D" parent="." unique_id=1948274452]
+[node name="FmodEventEmitter2D" type="FmodEventEmitter2D" parent="." unique_id=1554490357]
 event = Vector4i(-999996435, 1177305107, 590928826, 2140776056)
 parameters/Music = 0.0
 parameters/Synth_Level = 1.0
@@ -24,5 +23,4 @@ parameters/Synchronicity = 0.0
 "parameters/Drums Level" = 1.0
 "parameters/Enable Players" = 0.0
 parameters/Bass_Level = 1.0
-script = ExtResource("3_mne68")
-metadata/_custom_type_script = "uid://k4pw33dx8w1i"
+parameters/Select_Player = 3.0

@@ -36,4 +36,21 @@ public partial class RythmSampleResource : Resource
 
 		return result;
 	}
+
+	public int findNextNoteId(double timing) 
+	{
+		GD.Print(timing + "  " + duration);
+        if (timing > duration)
+        {
+            timing = timing % duration;
+        }
+
+        for (int i = 0; i < notesTimings.Length; i++)
+        {
+            if (notesTimings[i] > timing) 
+				return i;
+        }
+
+		return 0;
+    }
 }
