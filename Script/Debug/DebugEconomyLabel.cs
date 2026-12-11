@@ -22,6 +22,6 @@ public partial class DebugEconomyLabel : Label
 			Text += $"\nCombo: {Combo.Streak.Value:F0} {Combo.Label} x{Combo.Multiplier}";
 
 		if (Inventory != null)
-			Text += $"\nSpectators x{Inventory.GetStat(UpgradeStat.SpectatorGain)}  Money x{Inventory.GetStat(UpgradeStat.MoneyGain)}";
+			Text += $"\nSpectators x{Inventory.GetStat(UpgradeStat.SpectatorGain)}  Money x{Inventory.GetStat(UpgradeStat.MoneyGain)}  Perfect x{Inventory.GetStat(UpgradeStat.PerfectGain)}";
 	}
 }

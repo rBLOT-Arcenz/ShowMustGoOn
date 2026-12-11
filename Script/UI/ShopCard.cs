@@ -78,6 +78,8 @@ public partial class ShopCard : Button
 				return ("Cash x" + multiplier.ToString("0.##"));
 			case UpgradeStat.SpectatorGain:
 				return ("Public x" + multiplier.ToString("0.##"));
+			case UpgradeStat.PerfectGain:
+				return ("Perfect x" + multiplier.ToString("0.##"));
 			default:
 				return "";
 		}

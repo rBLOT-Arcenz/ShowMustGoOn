@@ -4,5 +4,6 @@ public enum UpgradeStat
 {
 	None,
 	SpectatorGain,
-	MoneyGain
+	MoneyGain,
+	PerfectGain
 }

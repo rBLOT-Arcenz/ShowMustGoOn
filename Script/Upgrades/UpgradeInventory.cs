@@ -37,7 +37,7 @@ public partial class UpgradeInventory : Node
 		int level = GetLevel(upgrade);
 		if (level == 0)
 		{
-			return 1f;
+			return upgrade.BaseMultiplier;
 		}
 
 		return upgrade.Levels[level - 1].Multiplier;
