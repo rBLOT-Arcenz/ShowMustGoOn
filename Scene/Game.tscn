@@ -13,6 +13,7 @@
 [ext_resource type="Resource" path="res://Data/Upgrades/Posters.tres" id="11_posters"]
 [ext_resource type="Resource" path="res://Data/Upgrades/Counter.tres" id="12_counter"]
 [ext_resource type="Resource" path="res://Data/Upgrades/Musicians.tres" id="13_musicians"]
+[ext_resource type="PackedScene" uid="uid://bywte57aq6arf" path="res://Scene/UI/Hud.tscn" id="14_hud"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_line"]
 diffuse_texture = ExtResource("5_icon")
@@ -37,8 +38,10 @@ Money = NodePath("../Money")
 Upgrades = Array[ExtResource("9_upgrade")]([ExtResource("11_posters"), ExtResource("12_counter"), ExtResource("13_musicians")])
 
 [node name="DebugEconomyLabel" type="Label" parent="." unique_id=923845387 node_paths=PackedStringArray("Fame", "Money", "Combo", "Shop")]
-offset_left = 16.0
-offset_top = 16.0
+offset_left = 1480.0
+offset_top = 20.0
+offset_right = 1900.0
+offset_bottom = 140.0
 script = ExtResource("3_ivtx6")
 Fame = NodePath("../Fame")
 Money = NodePath("../Money")
@@ -65,3 +68,5 @@ rotation = 3.1415927
 script = ExtResource("6_rythm")
 noteSpawn = NodePath("../Note Spawn Anchor")
 noteLine = NodePath("../Note Line")
+
+[node name="Hud" parent="." instance=ExtResource("14_hud")]

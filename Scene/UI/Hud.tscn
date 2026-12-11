@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bywte57aq6arf"]
+
+[ext_resource type="Texture2D" uid="uid://4bvbarnsbeo2" path="res://Art/Reference/HudMockup.png" id="1_fdlei"]
+
+[node name="Hud" type="CanvasLayer" unique_id=1947284837]
+
+[node name="Root" type="Control" parent="." unique_id=912365908]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MockupOverlay" type="TextureRect" parent="Root" unique_id=505249779]
+modulate = Color(1, 1, 1, 0.09803922)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_fdlei")
+
+[node name="StatsBar" type="HBoxContainer" parent="Root" unique_id=2131555067]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 25.0
+offset_right = 90.0
+offset_bottom = 65.0
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="CashCounter" type="PanelContainer" parent="Root/StatsBar" unique_id=651139479]
+custom_minimum_size = Vector2(290, 90)
+layout_mode = 2
+
+[node name="PublicCounter" type="PanelContainer" parent="Root/StatsBar" unique_id=873487256]
+custom_minimum_size = Vector2(300, 90)
+layout_mode = 2
+
+[node name="ShopPanel" type="VBoxContainer" parent="Root" unique_id=1560840109]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 160.0
+offset_right = 150.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme_override_constants/separation = 30
+
+[node name="Card_1" type="PanelContainer" parent="Root/ShopPanel" unique_id=1540376623]
+custom_minimum_size = Vector2(480, 105)
+layout_mode = 2
+
+[node name="Card_2" type="PanelContainer" parent="Root/ShopPanel" unique_id=1895134184]
+custom_minimum_size = Vector2(480, 105)
+layout_mode = 2
+
+[node name="Card_3" type="PanelContainer" parent="Root/ShopPanel" unique_id=897223094]
+custom_minimum_size = Vector2(480, 105)
+layout_mode = 2
+
+[node name="Card_4" type="PanelContainer" parent="Root/ShopPanel" unique_id=89589933]
+custom_minimum_size = Vector2(480, 105)
+layout_mode = 2
+
+[node name="RhythmBarZone" type="ReferenceRect" parent="Root" unique_id=1081414899]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 840.0
+offset_right = 1790.0
+offset_bottom = 1020.0

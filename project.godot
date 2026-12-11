@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Show Must Go On"
-run/main_scene="uid://bhbfjpel50iyi"
+run/main_scene="uid://baqk05mltco40"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -22,8 +22,9 @@ MetricsResourceHolder="*uid://bs2dw0f61ssm7"
 
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [dotnet]
 

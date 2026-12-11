@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="Upgrade" format=3]
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://47nlc25bdajr"]
 
-[ext_resource type="Script" path="res://Script/Upgrades/UpgradeLevel.cs" id="1_qrjy0"]
-[ext_resource type="Script" path="res://Script/Upgrades/Upgrade.cs" id="2_7n0g7"]
+[ext_resource type="Script" uid="uid://bkf386tk7lhb4" path="res://Script/Upgrades/UpgradeLevel.cs" id="1_qrjy0"]
+[ext_resource type="Script" uid="uid://bi6j3qfhcfpow" path="res://Script/Upgrades/Upgrade.cs" id="2_7n0g7"]
 
 [sub_resource type="Resource" id="Resource_px0jn"]
 script = ExtResource("1_qrjy0")
