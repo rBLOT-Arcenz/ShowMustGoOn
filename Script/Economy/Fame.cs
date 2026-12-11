@@ -7,16 +7,21 @@ namespace ShowMustGoOn.Economy;
 
 public partial class Fame : Node
 {
+	[Export] public EconomyTuning Tuning { get; set; }
 	[Export] public UpgradeInventory Inventory { get; set; }
-	[Export] public float MissLoss { get; set; } = 0f;
-
 	[Export] public float DecayRatePerSecond { get; set; } = 0.1f;
 
 	public Stat Spectators { get; private set; }
 
 	public override void _Ready()
 	{
-		Spectators = new Stat(0f, 0f, 1000f);
+		if (Tuning == null)
+		{
+			GD.PushError("Tuning is null, creating one...");
+			Tuning = new EconomyTuning();
+		}
+		
+		Spectators = new Stat(0f, 0f, Tuning.MaxSpectators);
 
 		if (GameEvents.Instance != null)
 		{
@@ -51,7 +56,7 @@ public partial class Fame : Node
 				Spectators.Add(comboMultiplier * GetSpectatorMultiplier());
 				break;
 			case Judgement.Miss:
-				Spectators.Remove(MissLoss);
+				Spectators.Remove(Tuning.SpectatorsLostOnMiss);
 				break;
 		}
 	}

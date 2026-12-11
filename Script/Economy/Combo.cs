@@ -6,11 +6,8 @@ namespace ShowMustGoOn.Economy;
 
 public partial class Combo : Node
 {
-	[Export] public int[] Thresholds { get; set; } = { 0, 5, 15, 30 };
-	[Export] public float[] Multipliers { get; set; } = { 1f, 2f, 3f, 5f };
-	[Export] public string[] Labels { get; set; } = { "", "WOW !", "IT ROCKS !", "LOVE YOU !" };
-	[Export] public int TiersLostOnMiss { get; set; } = 1;
-
+	[Export] public EconomyTuning Tuning { get; set; }
+	
 	public Stat Streak { get; private set; }
 	public int Tier { get; private set; }
 	public float Multiplier { get; private set; } = 1f;
@@ -18,13 +15,14 @@ public partial class Combo : Node
 
 	public override void _Ready()
 	{
+		if (Tuning == null)
+		{
+			GD.PushError("Tuning is null, creating one...");
+			Tuning = new EconomyTuning();
+		}
+		
 		Streak = new Stat();
 		GameEvents.Instance.NoteJudged += OnNoteJudged;
-
-		if (Thresholds.Length != Multipliers.Length || Thresholds.Length != Labels.Length)
-		{
-			GD.PushError("Invalid number of thresholds, Multipliers and labels");
-		}
 	}
 
 	private void OnNoteJudged(Judgement judgement)
@@ -38,7 +36,7 @@ public partial class Combo : Node
 				Streak.Add(1);
 				break;
 			case Judgement.Miss:
-				DropTiers(TiersLostOnMiss);
+				DropTiers(Tuning.TiersLostOnMiss);
 				break;
 		}
 		UpdateTier();
@@ -47,19 +45,24 @@ public partial class Combo : Node
 
 	private void DropTiers(int count)
 	{
+		if (Tuning.ComboTiers.Count == 0)
+		{
+			Streak.Set(0);
+			return;
+		} 
 		Tier = Math.Max(Tier-count, 0);
-		Streak.Set(Thresholds[Tier]);
+		Streak.Set(Tuning.ComboTiers[Tier].Threshold);
 	}
 
 	private void UpdateTier()
 	{
-		for (int i = Thresholds.Length - 1; i >= 0; i--)
+		for (int i = Tuning.ComboTiers.Count - 1; i >= 0; i--)
 		{
-			if (Streak.Value >= Thresholds[i])
+			if (Streak.Value >= Tuning.ComboTiers[i].Threshold)
 			{
 				Tier = i;
-				Multiplier = Multipliers[i];
-				Label = Labels[i];
+				Multiplier = Tuning.ComboTiers[i].Multiplier;
+				Label = Tuning.ComboTiers[i].Label;
 				return;
 			}
 		}

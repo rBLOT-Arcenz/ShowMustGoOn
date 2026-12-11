@@ -15,6 +15,7 @@
 [ext_resource type="Resource" uid="uid://bho2meiutt1ke" path="res://Data/Upgrades/Musicians.tres" id="13_musicians"]
 [ext_resource type="PackedScene" uid="uid://bywte57aq6arf" path="res://Scene/UI/Hud.tscn" id="14_hud"]
 [ext_resource type="Script" uid="uid://ceygigthhal30" path="res://Script/Upgrades/UpgradeInventory.cs" id="15_inventory"]
+[ext_resource type="Resource" uid="uid://buimbts8v6xy7" path="res://Data/Economy/EconomyTuning.tres" id="16_tuning"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_line"]
 diffuse_texture = ExtResource("5_icon")
@@ -23,16 +24,19 @@ diffuse_texture = ExtResource("5_icon")
 
 [node name="Combo" type="Node" parent="." unique_id=350403554]
 script = ExtResource("7_combo")
+Tuning = ExtResource("16_tuning")
 
-[node name="UpgradeInventory" type="Node" parent="."]
+[node name="UpgradeInventory" type="Node" parent="." unique_id=953812610]
 script = ExtResource("15_inventory")
 
 [node name="Fame" type="Node" parent="." unique_id=1706539949 node_paths=PackedStringArray("Inventory")]
 script = ExtResource("1_ou18a")
+Tuning = ExtResource("16_tuning")
 Inventory = NodePath("../UpgradeInventory")
 
 [node name="Money" type="Node" parent="." unique_id=1238034997 node_paths=PackedStringArray("Fame", "Inventory")]
 script = ExtResource("2_mopgc")
+Tuning = ExtResource("16_tuning")
 Fame = NodePath("../Fame")
 Inventory = NodePath("../UpgradeInventory")
 

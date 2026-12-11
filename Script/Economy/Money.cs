@@ -5,16 +5,21 @@ namespace ShowMustGoOn.Economy;
 
 public partial class Money : Node
 {
+    [Export] public EconomyTuning Tuning { get; set; }
     [Export] public Fame Fame { get; set; }
     [Export] public UpgradeInventory Inventory { get; set; }
-
-    [Export] public float IncomePerSpectatorPerSecond { get; set; } = 1f;
 
     public Stat Balance { get; private set; }
 
     public override void _Ready()
     {
-        Balance = new Stat(0f, 0f, 100_000_000f);
+        if (Tuning == null)
+        {
+            GD.PushError("Tuning is null, creating one...");
+            Tuning = new EconomyTuning();
+        }
+        
+        Balance = new Stat(0f, 0f, Tuning.MaxMoney);
         if (Fame == null)
         {
             GD.PushError("Fame is null");
@@ -64,6 +69,6 @@ public partial class Money : Node
             return 0f;
         }
         
-        return Fame.Spectators.Value * IncomePerSpectatorPerSecond * GetMultiplier();
+        return Fame.Spectators.Value * Tuning.IncomePerSpectatorPerSecond * GetMultiplier();
     }
 }
