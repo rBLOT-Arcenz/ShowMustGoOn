@@ -34,11 +34,10 @@ script = ExtResource("1_ou18a")
 Tuning = ExtResource("16_tuning")
 Inventory = NodePath("../UpgradeInventory")
 
-[node name="Money" type="Node" parent="." unique_id=1238034997 node_paths=PackedStringArray("Fame", "Inventory")]
+[node name="Money" type="Node" parent="." unique_id=1238034997 node_paths=PackedStringArray("Fame")]
 script = ExtResource("2_mopgc")
 Tuning = ExtResource("16_tuning")
 Fame = NodePath("../Fame")
-Inventory = NodePath("../UpgradeInventory")
 
 [node name="Shop" type="Node" parent="." unique_id=731549256 node_paths=PackedStringArray("Money", "Inventory")]
 script = ExtResource("8_shop")

@@ -1,5 +1,4 @@
 using Godot;
-using ShowMustGoOn.Upgrades;
 
 namespace ShowMustGoOn.Economy;
 
@@ -7,7 +6,6 @@ public partial class Money : Node
 {
     [Export] public EconomyTuning Tuning { get; set; }
     [Export] public Fame Fame { get; set; }
-    [Export] public UpgradeInventory Inventory { get; set; }
 
     public Stat Balance { get; private set; }
 
@@ -52,16 +50,6 @@ public partial class Money : Node
         return  true;
     }
 
-    private float GetMultiplier()
-    {
-        if (Inventory == null)
-        {
-            return 1f;
-        }
-
-        return Inventory.GetStat(UpgradeStat.MoneyGain);
-    }
-
     public float GetIncomePerSecond()
     {
         if (Fame == null)
@@ -69,6 +57,6 @@ public partial class Money : Node
             return 0f;
         }
         
-        return Fame.Spectators.Value * Tuning.IncomePerSpectatorPerSecond * GetMultiplier();
+        return Fame.Spectators.Value * Tuning.IncomePerSpectatorPerSecond;
     }
 }

@@ -9,8 +9,6 @@ public partial class Fame : Node
 {
 	[Export] public EconomyTuning Tuning { get; set; }
 	[Export] public UpgradeInventory Inventory { get; set; }
-	[Export] public float DecayRatePerSecond { get; set; } = 0.1f;
-
 	public Stat Spectators { get; private set; }
 
 	public override void _Ready()
@@ -44,7 +42,7 @@ public partial class Fame : Node
 	public override void _Process(double delta)
 	{
 		float deltaFloat = (float)delta;
-		Spectators.Remove(Spectators.Value * DecayRatePerSecond * deltaFloat);
+		Spectators.Set(Spectators.Value * Mathf.Pow(Tuning.RetentionPerSecond, (float)delta));
 	}
 
 	private void OnNoteScored(Judgement judgement, float comboMultiplier)
@@ -53,7 +51,7 @@ public partial class Fame : Node
 		{
 			case Judgement.Perfect:
 			case Judgement.Good:
-				Spectators.Add(comboMultiplier * GetSpectatorMultiplier());
+				Spectators.Add(comboMultiplier * GetSpectatorMultiplier() * GetPerfectMultiplier(judgement));
 				break;
 			case Judgement.Miss:
 				Spectators.Remove(Tuning.SpectatorsLostOnMiss);
@@ -69,5 +67,15 @@ public partial class Fame : Node
 		}
 
 		return Inventory.GetStat(UpgradeStat.SpectatorGain);
+	}
+
+	private float GetPerfectMultiplier(Judgement judgement)
+	{
+		if (Inventory == null || judgement != Judgement.Perfect)
+		{
+			return 1f;
+		}
+		
+		return Inventory.GetStat(UpgradeStat.PerfectGain);
 	}
 }
