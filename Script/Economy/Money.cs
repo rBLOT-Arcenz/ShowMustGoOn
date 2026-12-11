@@ -6,7 +6,7 @@ namespace ShowMustGoOn.Economy;
 public partial class Money : Node
 {
     [Export] public Fame Fame { get; set; }
-    [Export] public Shop Shop { get; set; }
+    [Export] public UpgradeInventory Inventory { get; set; }
 
     [Export] public float IncomePerSpectatorPerSecond { get; set; } = 1f;
 
@@ -49,12 +49,12 @@ public partial class Money : Node
 
     private float GetMultiplier()
     {
-        if (Shop == null)
+        if (Inventory == null)
         {
             return 1f;
         }
 
-        return Shop.GetStat(UpgradeStat.MoneyGain);
+        return Inventory.GetStat(UpgradeStat.MoneyGain);
     }
 
     public float GetIncomePerSecond()

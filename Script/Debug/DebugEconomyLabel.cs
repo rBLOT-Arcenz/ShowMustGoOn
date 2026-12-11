@@ -9,7 +9,7 @@ public partial class DebugEconomyLabel : Label
 	[Export] public Fame Fame { get; set; }
 	[Export] public Money Money { get; set; }
 	[Export] public Combo Combo { get; set; }
-	[Export] public Shop Shop { get; set; }
+	[Export] public UpgradeInventory Inventory { get; set; }
 
 	public override void _Process(double delta)
 	{
@@ -21,7 +21,7 @@ public partial class DebugEconomyLabel : Label
 		if (Combo?.Streak != null)
 			Text += $"\nCombo: {Combo.Streak.Value:F0} {Combo.Label} x{Combo.Multiplier}";
 
-		if (Shop != null)
-			Text += $"\nSpectators x{Shop.GetStat(UpgradeStat.SpectatorGain)}  Money x{Shop.GetStat(UpgradeStat.MoneyGain)}";
+		if (Inventory != null)
+			Text += $"\nSpectators x{Inventory.GetStat(UpgradeStat.SpectatorGain)}  Money x{Inventory.GetStat(UpgradeStat.MoneyGain)}";
 	}
 }

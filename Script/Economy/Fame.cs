@@ -7,7 +7,7 @@ namespace ShowMustGoOn.Economy;
 
 public partial class Fame : Node
 {
-	[Export] public Shop Shop { get; set; }
+	[Export] public UpgradeInventory Inventory { get; set; }
 	[Export] public float MissLoss { get; set; } = 0f;
 
 	[Export] public float DecayRatePerSecond { get; set; } = 0.1f;
@@ -58,11 +58,11 @@ public partial class Fame : Node
 
 	private float GetSpectatorMultiplier()
 	{
-		if (Shop == null)
+		if (Inventory == null)
 		{
 			return 1f;
 		}
 
-		return Shop.GetStat(UpgradeStat.SpectatorGain);
+		return Inventory.GetStat(UpgradeStat.SpectatorGain);
 	}
 }

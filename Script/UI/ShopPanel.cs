@@ -8,7 +8,7 @@ public partial class ShopPanel : VBoxContainer
 {
 	[Export] public PackedScene CardScene { get; set; }
 
-	public void Build(Shop shop)
+	public void Build(Shop shop, UpgradeInventory inventory)
 	{
 		Array<Node> children = GetChildren();
 		foreach (Node child in children)
@@ -21,7 +21,7 @@ public partial class ShopPanel : VBoxContainer
 			ShopCard card = CardScene.Instantiate<ShopCard>();
 			card.Name = upgrade.DisplayName;
 			AddChild(card);
-			card.Setup(shop, upgrade);
+			card.Setup(shop, inventory, upgrade);
 		}
 	}
 }

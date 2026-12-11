@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://bkhkk37f5nvoa" path="res://Data/Upgrades/Counter.tres" id="12_counter"]
 [ext_resource type="Resource" uid="uid://bho2meiutt1ke" path="res://Data/Upgrades/Musicians.tres" id="13_musicians"]
 [ext_resource type="PackedScene" uid="uid://bywte57aq6arf" path="res://Scene/UI/Hud.tscn" id="14_hud"]
+[ext_resource type="Script" uid="uid://ceygigthhal30" path="res://Script/Upgrades/UpgradeInventory.cs" id="15_inventory"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_line"]
 diffuse_texture = ExtResource("5_icon")
@@ -23,21 +24,25 @@ diffuse_texture = ExtResource("5_icon")
 [node name="Combo" type="Node" parent="." unique_id=350403554]
 script = ExtResource("7_combo")
 
-[node name="Fame" type="Node" parent="." unique_id=1706539949 node_paths=PackedStringArray("Shop")]
-script = ExtResource("1_ou18a")
-Shop = NodePath("../Shop")
+[node name="UpgradeInventory" type="Node" parent="."]
+script = ExtResource("15_inventory")
 
-[node name="Money" type="Node" parent="." unique_id=1238034997 node_paths=PackedStringArray("Fame", "Shop")]
+[node name="Fame" type="Node" parent="." unique_id=1706539949 node_paths=PackedStringArray("Inventory")]
+script = ExtResource("1_ou18a")
+Inventory = NodePath("../UpgradeInventory")
+
+[node name="Money" type="Node" parent="." unique_id=1238034997 node_paths=PackedStringArray("Fame", "Inventory")]
 script = ExtResource("2_mopgc")
 Fame = NodePath("../Fame")
-Shop = NodePath("../Shop")
+Inventory = NodePath("../UpgradeInventory")
 
-[node name="Shop" type="Node" parent="." unique_id=731549256 node_paths=PackedStringArray("Money")]
+[node name="Shop" type="Node" parent="." unique_id=731549256 node_paths=PackedStringArray("Money", "Inventory")]
 script = ExtResource("8_shop")
 Money = NodePath("../Money")
+Inventory = NodePath("../UpgradeInventory")
 Upgrades = Array[ExtResource("9_upgrade")]([ExtResource("11_posters"), ExtResource("12_counter"), ExtResource("13_musicians")])
 
-[node name="DebugEconomyLabel" type="Label" parent="." unique_id=923845387 node_paths=PackedStringArray("Fame", "Money", "Combo", "Shop")]
+[node name="DebugEconomyLabel" type="Label" parent="." unique_id=923845387 node_paths=PackedStringArray("Fame", "Money", "Combo", "Inventory")]
 offset_left = 1480.0
 offset_top = 20.0
 offset_right = 1900.0
@@ -46,14 +51,15 @@ script = ExtResource("3_ivtx6")
 Fame = NodePath("../Fame")
 Money = NodePath("../Money")
 Combo = NodePath("../Combo")
-Shop = NodePath("../Shop")
+Inventory = NodePath("../UpgradeInventory")
 
 [node name="DebugRhythmInput" type="Node" parent="." unique_id=1371530720]
 script = ExtResource("4_dbgin")
 
-[node name="DebugShopInput" type="Node" parent="." unique_id=36244547 node_paths=PackedStringArray("Shop")]
+[node name="DebugShopInput" type="Node" parent="." unique_id=36244547 node_paths=PackedStringArray("Shop", "Inventory")]
 script = ExtResource("10_dbgshop")
 Shop = NodePath("../Shop")
+Inventory = NodePath("../UpgradeInventory")
 
 [node name="Note Line" type="Sprite2D" parent="." unique_id=2087852978]
 position = Vector2(67, 582)
@@ -69,7 +75,8 @@ script = ExtResource("6_rythm")
 noteSpawn = NodePath("../Note Spawn Anchor")
 noteLine = NodePath("../Note Line")
 
-[node name="Hud" parent="." unique_id=398687034 node_paths=PackedStringArray("Money", "Fame", "Shop") instance=ExtResource("14_hud")]
+[node name="Hud" parent="." unique_id=398687034 node_paths=PackedStringArray("Money", "Fame", "Shop", "Inventory") instance=ExtResource("14_hud")]
 Money = NodePath("../Money")
 Fame = NodePath("../Fame")
 Shop = NodePath("../Shop")
+Inventory = NodePath("../UpgradeInventory")

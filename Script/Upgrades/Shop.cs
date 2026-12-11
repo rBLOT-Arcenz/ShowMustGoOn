@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Godot;
 using ShowMustGoOn.Core;
 using ShowMustGoOn.Economy;
@@ -8,38 +7,34 @@ namespace ShowMustGoOn.Upgrades;
 public partial class Shop : Node
 {
 	[Export] public Money Money { get; set; }
+	[Export] public UpgradeInventory Inventory { get; set; }
 	[Export] public Godot.Collections.Array<Upgrade> Upgrades { get; set; } = new();
 
-	private readonly Dictionary<Upgrade, int> _ownedLevels = new();
-
-	public int GetLevel(Upgrade upgrade)
+	public override void _Ready()
 	{
-		return _ownedLevels.GetValueOrDefault(upgrade);
-	}
-
-	public bool IsMaxed(Upgrade upgrade)
-	{
-		return GetLevel(upgrade) >= upgrade.Levels.Count;
-	}
-
-	public UpgradeLevel GetNextLevel(Upgrade upgrade)
-	{
-		if (IsMaxed(upgrade))
+		if (Inventory == null)
 		{
-			return null;
+			GD.PushError("Inventory is null");
+			return;
 		}
 
-		return upgrade.Levels[GetLevel(upgrade)];
+		foreach (Upgrade upgrade in Upgrades)
+		{
+			if (upgrade != null)
+			{
+				Inventory.Register(upgrade);
+			}
+		}
 	}
 
 	public bool CanBuy(Upgrade upgrade)
 	{
-		if (IsMaxed(upgrade) || Money == null)
+		if (Money == null || Inventory == null || Inventory.IsMaxed(upgrade))
 		{
 			return false;
 		}
 
-		return Money.Balance.Value >= GetNextLevel(upgrade).Cost;
+		return Money.Balance.Value >= Inventory.GetNextLevel(upgrade).Cost;
 	}
 
 	public bool TryBuy(Upgrade upgrade)
@@ -49,39 +44,13 @@ public partial class Shop : Node
 			return false;
 		}
 
-		if (!Money.TrySpend(GetNextLevel(upgrade).Cost))
+		if (!Money.TrySpend(Inventory.GetNextLevel(upgrade).Cost))
 		{
 			return false;
 		}
 
-		int newLevel = GetLevel(upgrade) + 1;
-		_ownedLevels[upgrade] = newLevel;
-		GameEvents.Instance?.EmitUpgradePurchased(upgrade, newLevel);
+		Inventory.AddLevel(upgrade);
+		GameEvents.Instance?.EmitUpgradePurchased(upgrade, Inventory.GetLevel(upgrade));
 		return true;
-	}
-
-	public float GetMultiplier(Upgrade upgrade)
-	{
-		int level = GetLevel(upgrade);
-		if (level == 0)
-		{
-			return 1f;
-		}
-
-		return upgrade.Levels[level - 1].Multiplier;
-	}
-
-	public float GetStat(UpgradeStat stat)
-	{
-		float value = 1f;
-		foreach (Upgrade upgrade in Upgrades)
-		{
-			if (upgrade != null && upgrade.Target == stat)
-			{
-				value *= GetMultiplier(upgrade);
-			}
-		}
-
-		return value;
 	}
 }

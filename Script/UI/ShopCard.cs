@@ -25,12 +25,14 @@ public partial class ShopCard : Button
 	}
 
 	private Shop _shop;
+	private UpgradeInventory _inventory;
 	private Upgrade _upgrade;
 	private CardState? _state;
 
-	public void Setup(Shop shop, Upgrade upgrade)
+	public void Setup(Shop shop, UpgradeInventory inventory, Upgrade upgrade)
 	{
 		_shop = shop;
+		_inventory = inventory;
 		_upgrade = upgrade;
 		
 		TitleLabel.SetText(upgrade.DisplayName);
@@ -45,14 +47,14 @@ public partial class ShopCard : Button
 
 	private void Refresh()
 	{
-		RankLabel.SetText("lvl " + _shop.GetLevel(_upgrade));
-		if (_shop.IsMaxed(_upgrade))
+		RankLabel.SetText("lvl " + _inventory.GetLevel(_upgrade));
+		if (_inventory.IsMaxed(_upgrade))
 		{
 			CostLabel.SetText("MAX");
 		}
 		else
 		{
-			CostLabel.SetText(NumberFormat.Format(_shop.GetNextLevel(_upgrade).Cost) + " €");
+			CostLabel.SetText(NumberFormat.Format(_inventory.GetNextLevel(_upgrade).Cost) + " €");
 		}
 		EffectLabel.SetText(FormatEffect());
 	}
@@ -61,13 +63,13 @@ public partial class ShopCard : Button
 	{
 		float multiplier;
 		
-		if (_shop.IsMaxed(_upgrade))
+		if (_inventory.IsMaxed(_upgrade))
 		{
-			multiplier = _shop.GetMultiplier(_upgrade);
+			multiplier = _inventory.GetMultiplier(_upgrade);
 		}
 		else
 		{
-			multiplier = _shop.GetNextLevel(_upgrade).Multiplier;
+			multiplier = _inventory.GetNextLevel(_upgrade).Multiplier;
 		}
 		
 		switch (_upgrade.Target)
@@ -101,11 +103,11 @@ public partial class ShopCard : Button
 	
 	public override void _Process(double delta)
 	{
-		if (_shop == null)
+		if (_shop == null || _inventory == null)
 		{
 			return;
 		}
-		
+
 		CardState state = ComputeState();
 		if (state == _state)
 		{
@@ -118,7 +120,7 @@ public partial class ShopCard : Button
 
 	private CardState ComputeState()
 	{
-		if (_shop.IsMaxed(_upgrade))
+		if (_inventory.IsMaxed(_upgrade))
 		{
 			return CardState.Maxed;
 		}

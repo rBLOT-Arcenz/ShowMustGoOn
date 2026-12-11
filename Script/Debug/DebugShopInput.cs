@@ -6,6 +6,7 @@ namespace ShowMustGoOn.Debug;
 public partial class DebugShopInput : Node
 {
 	[Export] public Shop Shop { get; set; }
+	[Export] public UpgradeInventory Inventory { get; set; }
 
 	public override void _Ready()
 	{
@@ -33,22 +34,22 @@ public partial class DebugShopInput : Node
 
 	private void Buy(int index)
 	{
-		if (Shop == null || index >= Shop.Upgrades.Count)
+		if (Shop == null || Inventory == null || index >= Shop.Upgrades.Count)
 		{
 			return;
 		}
 
 		Upgrade upgrade = Shop.Upgrades[index];
-		if (Shop.IsMaxed(upgrade))
+		if (Inventory.IsMaxed(upgrade))
 		{
 			GD.Print($"{upgrade.DisplayName}: MAX");
 			return;
 		}
 
-		float cost = Shop.GetNextLevel(upgrade).Cost;
+		float cost = Inventory.GetNextLevel(upgrade).Cost;
 		if (Shop.TryBuy(upgrade))
 		{
-			GD.Print($"{upgrade.DisplayName}: level {Shop.GetLevel(upgrade)} x{Shop.GetMultiplier(upgrade)} (-{cost})");
+			GD.Print($"{upgrade.DisplayName}: level {Inventory.GetLevel(upgrade)} x{Inventory.GetMultiplier(upgrade)} (-{cost})");
 		}
 		else
 		{

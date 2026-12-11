@@ -11,13 +11,14 @@ public partial class Hud : CanvasLayer
 	[Export] public StatCounter CashCounter { get; set; }
 	[Export] public StatCounter PublicCounter { get; set; }
 	[Export] public Shop Shop { get; set; }
+	[Export] public UpgradeInventory Inventory { get; set; }
 	[Export] public ShopPanel ShopPanel { get; set; }
 
 	public override void _Ready()
 	{
-		if (Shop != null && ShopPanel != null)
+		if (Shop != null && Inventory != null && ShopPanel != null)
 		{
-			ShopPanel.Build(Shop);
+			ShopPanel.Build(Shop, Inventory);
 		}
 	}
 
