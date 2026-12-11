@@ -1,0 +1,162 @@
+using Godot;
+using ShowMustGoOn.Core;
+using ShowMustGoOn.Upgrades;
+
+namespace ShowMustGoOn.UI;
+
+public partial class ShopCard : Button
+{
+	[Export] public TextureRect IconRect { get; set; }
+	[Export] public Label TitleLabel { get; set; }
+	[Export] public Label EffectLabel { get; set; }
+	[Export] public Label DescriptionLabel { get; set; }
+	[Export] public Label CostLabel { get; set; }
+	[Export] public Label RankLabel { get; set; }
+
+	[Export] public Color AffordableColor { get; set; } = new Color(0.4f, 1f, 0.4f);
+	[Export] public Color UnaffordableColor { get; set; } = new Color(1f, 0.35f, 0.35f);
+	[Export(PropertyHint.Range, "0,1,0.05")] public float UnaffordableAlpha { get; set; } = 0.45f;
+
+	private enum CardState
+	{
+		Affordable,
+		Unaffordable,
+		Maxed
+	}
+
+	private Shop _shop;
+	private Upgrade _upgrade;
+	private CardState? _state;
+
+	public void Setup(Shop shop, Upgrade upgrade)
+	{
+		_shop = shop;
+		_upgrade = upgrade;
+		
+		TitleLabel.SetText(upgrade.DisplayName);
+		DescriptionLabel.SetText(upgrade.Description);
+		if (upgrade.Icon != null)
+		{
+			IconRect.Texture = upgrade.Icon;    
+		}
+		
+		Refresh();
+	}
+
+	private void Refresh()
+	{
+		RankLabel.SetText("lvl " + _shop.GetLevel(_upgrade));
+		if (_shop.IsMaxed(_upgrade))
+		{
+			CostLabel.SetText("MAX");
+		}
+		else
+		{
+			CostLabel.SetText(NumberFormat.Format(_shop.GetNextLevel(_upgrade).Cost) + " €");
+		}
+		EffectLabel.SetText(FormatEffect());
+	}
+
+	private string FormatEffect()
+	{
+		float multiplier;
+		
+		if (_shop.IsMaxed(_upgrade))
+		{
+			multiplier = _shop.GetMultiplier(_upgrade);
+		}
+		else
+		{
+			multiplier = _shop.GetNextLevel(_upgrade).Multiplier;
+		}
+		
+		switch (_upgrade.Target)
+		{
+			case UpgradeStat.MoneyGain:
+				return ("Cash x" + multiplier.ToString("0.##"));
+			case UpgradeStat.SpectatorGain:
+				return ("Public x" + multiplier.ToString("0.##"));
+			default:
+				return "";
+		}
+	}
+
+	public override void _Ready()
+	{ 
+		Pressed += OnPressed;
+
+		if (GameEvents.Instance != null)
+		{
+			GameEvents.Instance.UpgradePurchased += OnUpgradePurchased;
+		}
+	}
+
+	public override void _ExitTree()
+	{
+		if (GameEvents.Instance != null)
+		{
+			GameEvents.Instance.UpgradePurchased -= OnUpgradePurchased;
+		}
+	}
+	
+	public override void _Process(double delta)
+	{
+		if (_shop == null)
+		{
+			return;
+		}
+		
+		CardState state = ComputeState();
+		if (state == _state)
+		{
+			return;
+		}
+
+		_state = state;
+		ApplyState(state);
+	}
+
+	private CardState ComputeState()
+	{
+		if (_shop.IsMaxed(_upgrade))
+		{
+			return CardState.Maxed;
+		}
+
+		return _shop.CanBuy(_upgrade) ? CardState.Affordable : CardState.Unaffordable;
+	}
+
+	private void ApplyState(CardState state)
+	{
+		Disabled = state != CardState.Affordable;
+
+		switch (state)
+		{
+			case CardState.Affordable:
+				Modulate = Colors.White;
+				CostLabel.AddThemeColorOverride("font_color", AffordableColor);
+				break;
+			case CardState.Unaffordable:
+				Modulate = new Color(1f, 1f, 1f, UnaffordableAlpha);
+				CostLabel.AddThemeColorOverride("font_color", UnaffordableColor);
+				break;
+			case CardState.Maxed:
+				Modulate = Colors.White;
+				CostLabel.RemoveThemeColorOverride("font_color");
+				break;
+		}
+	}
+
+	private void OnPressed()
+	{
+		_shop.TryBuy(_upgrade);
+	}
+	
+	private void OnUpgradePurchased(Upgrade upgrade, int level)
+	{
+		if (_upgrade == upgrade)
+		{
+			Refresh();
+		}
+	}
+}

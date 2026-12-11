@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://xlne1jscqa3p"]
+
+[ext_resource type="Script" uid="uid://bt0a12pfrlmpx" path="res://Script/UI/ShopCard.cs" id="1_lhiwn"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_xwm1g"]
+size = Vector2(80, 80)
+
+[node name="ShopCard" type="Button" unique_id=921589660 node_paths=PackedStringArray("IconRect", "TitleLabel", "EffectLabel", "DescriptionLabel", "CostLabel", "RankLabel")]
+custom_minimum_size = Vector2(480, 105)
+focus_mode = 0
+script = ExtResource("1_lhiwn")
+IconRect = NodePath("Margin/Layout/IconRect")
+TitleLabel = NodePath("Margin/Layout/Texts/TitleLabel")
+EffectLabel = NodePath("Margin/Layout/Texts/EffectLabel")
+DescriptionLabel = NodePath("Margin/Layout/Texts/DescriptionLabel")
+CostLabel = NodePath("Margin/Layout/Side/CostLabel")
+RankLabel = NodePath("Margin/Layout/Side/RankLabel")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1365399525]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="Layout" type="HBoxContainer" parent="Margin" unique_id=499198677]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="IconRect" type="TextureRect" parent="Margin/Layout" unique_id=1441045076]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("PlaceholderTexture2D_xwm1g")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texts" type="VBoxContainer" parent="Margin/Layout" unique_id=1773833293]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="TitleLabel" type="Label" parent="Margin/Layout/Texts" unique_id=2003416116]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Lumières"
+
+[node name="EffectLabel" type="Label" parent="Margin/Layout/Texts" unique_id=709791045]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Public x2"
+
+[node name="DescriptionLabel" type="Label" parent="Margin/Layout/Texts" unique_id=805815373]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Description"
+text_overrun_behavior = 5
+
+[node name="Side" type="VBoxContainer" parent="Margin/Layout" unique_id=645317837]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CostLabel" type="Label" parent="Margin/Layout/Side" unique_id=1594288125]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "400 €"
+horizontal_alignment = 2
+
+[node name="RankLabel" type="Label" parent="Margin/Layout/Side" unique_id=1140272376]
+layout_mode = 2
+text = "lvl 0"
+horizontal_alignment = 2

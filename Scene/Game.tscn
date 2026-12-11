@@ -69,6 +69,7 @@ script = ExtResource("6_rythm")
 noteSpawn = NodePath("../Note Spawn Anchor")
 noteLine = NodePath("../Note Line")
 
-[node name="Hud" parent="." unique_id=398687034 node_paths=PackedStringArray("Money", "Fame") instance=ExtResource("14_hud")]
+[node name="Hud" parent="." unique_id=398687034 node_paths=PackedStringArray("Money", "Fame", "Shop") instance=ExtResource("14_hud")]
 Money = NodePath("../Money")
 Fame = NodePath("../Fame")
+Shop = NodePath("../Shop")

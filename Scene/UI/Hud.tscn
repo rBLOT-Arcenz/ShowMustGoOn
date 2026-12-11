@@ -3,11 +3,14 @@
 [ext_resource type="Texture2D" uid="uid://4bvbarnsbeo2" path="res://Art/Reference/HudMockup.png" id="1_fdlei"]
 [ext_resource type="Script" uid="uid://duyiufok1knir" path="res://Script/UI/Hud.cs" id="1_kg3yh"]
 [ext_resource type="PackedScene" uid="uid://c22d0uuw61ej0" path="res://Scene/UI/StatCounter.tscn" id="2_8kb8o"]
+[ext_resource type="PackedScene" uid="uid://xlne1jscqa3p" path="res://Scene/UI/ShopCard.tscn" id="4_nfik8"]
+[ext_resource type="Script" uid="uid://cb40ruqgge2lw" path="res://Script/UI/ShopPanel.cs" id="4_ry1yr"]
 
-[node name="Hud" type="CanvasLayer" unique_id=1947284837 node_paths=PackedStringArray("CashCounter", "PublicCounter")]
+[node name="Hud" type="CanvasLayer" unique_id=1947284837 node_paths=PackedStringArray("CashCounter", "PublicCounter", "ShopPanel")]
 script = ExtResource("1_kg3yh")
 CashCounter = NodePath("Root/StatsBar/CashCounter")
 PublicCounter = NodePath("Root/StatsBar/PublicCounter")
+ShopPanel = NodePath("Root/ShopPanel")
 
 [node name="Root" type="Control" parent="." unique_id=912365908]
 layout_mode = 3
@@ -19,7 +22,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="MockupOverlay" type="TextureRect" parent="Root" unique_id=505249779]
-modulate = Color(1, 1, 1, 0.09803922)
+modulate = Color(1, 1, 1, 0.09019608)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,22 +59,8 @@ offset_right = 150.0
 offset_bottom = 200.0
 mouse_filter = 2
 theme_override_constants/separation = 30
-
-[node name="Card_1" type="PanelContainer" parent="Root/ShopPanel" unique_id=1540376623]
-custom_minimum_size = Vector2(480, 105)
-layout_mode = 2
-
-[node name="Card_2" type="PanelContainer" parent="Root/ShopPanel" unique_id=1895134184]
-custom_minimum_size = Vector2(480, 105)
-layout_mode = 2
-
-[node name="Card_3" type="PanelContainer" parent="Root/ShopPanel" unique_id=897223094]
-custom_minimum_size = Vector2(480, 105)
-layout_mode = 2
-
-[node name="Card_4" type="PanelContainer" parent="Root/ShopPanel" unique_id=89589933]
-custom_minimum_size = Vector2(480, 105)
-layout_mode = 2
+script = ExtResource("4_ry1yr")
+CardScene = ExtResource("4_nfik8")
 
 [node name="RhythmBarZone" type="ReferenceRect" parent="Root" unique_id=1081414899]
 layout_mode = 0
