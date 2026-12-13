@@ -3,8 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://4bvbarnsbeo2" path="res://Art/Reference/HudMockup.png" id="1_fdlei"]
 [ext_resource type="Script" uid="uid://duyiufok1knir" path="res://Script/UI/Hud.cs" id="1_kg3yh"]
 [ext_resource type="PackedScene" uid="uid://c22d0uuw61ej0" path="res://Scene/UI/StatCounter.tscn" id="2_8kb8o"]
+[ext_resource type="Texture2D" uid="uid://5b04ldglw3ro" path="res://Art/UI/UI_counter_cash_icon.png" id="4_fifv7"]
 [ext_resource type="PackedScene" uid="uid://xlne1jscqa3p" path="res://Scene/UI/ShopCard.tscn" id="4_nfik8"]
 [ext_resource type="Script" uid="uid://cb40ruqgge2lw" path="res://Script/UI/ShopPanel.cs" id="4_ry1yr"]
+[ext_resource type="Texture2D" uid="uid://bidlg63j7mocv" path="res://Art/UI/UI_counter_public_icon.png" id="5_rvtg1"]
 
 [node name="Hud" type="CanvasLayer" unique_id=1947284837 node_paths=PackedStringArray("CashCounter", "PublicCounter", "ShopPanel")]
 script = ExtResource("1_kg3yh")
@@ -21,7 +23,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="MockupOverlay" type="TextureRect" parent="Root" unique_id=505249779]
+[node name="UIMockupOverlay" type="TextureRect" parent="Root" unique_id=505249779]
+visible = false
 modulate = Color(1, 1, 1, 0.09019608)
 layout_mode = 1
 anchors_preset = 15
@@ -31,36 +34,79 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("1_fdlei")
+expand_mode = 2
 
-[node name="StatsBar" type="HBoxContainer" parent="Root" unique_id=2131555067]
-layout_mode = 0
-offset_left = 50.0
-offset_top = 25.0
-offset_right = 90.0
-offset_bottom = 65.0
+[node name="StatsBar" type="Control" parent="Root" unique_id=1097471773]
+anchors_preset = 0
+offset_right = 610.0
+offset_bottom = 90.0
 mouse_filter = 2
-theme_override_constants/separation = 20
 
 [node name="CashCounter" parent="Root/StatsBar" unique_id=201502471 instance=ExtResource("2_8kb8o")]
 custom_minimum_size = Vector2(290, 90)
-layout_mode = 2
+layout_mode = 0
+offset_left = 60.0
+offset_top = 30.0
+offset_right = 350.0
+offset_bottom = 120.0
 Title = "CASH"
+Icon = ExtResource("4_fifv7")
 
 [node name="PublicCounter" parent="Root/StatsBar" unique_id=831950353 instance=ExtResource("2_8kb8o")]
 custom_minimum_size = Vector2(300, 90)
-layout_mode = 2
-Title = "PUBLIC"
-
-[node name="ShopPanel" type="VBoxContainer" parent="Root" unique_id=1560840109]
 layout_mode = 0
-offset_left = 110.0
-offset_top = 160.0
-offset_right = 150.0
-offset_bottom = 200.0
+offset_left = 370.0
+offset_top = 40.0
+offset_right = 670.0
+offset_bottom = 130.0
+Title = "PUBLIC"
+Icon = ExtResource("5_rvtg1")
+
+[node name="IconRect" parent="Root/StatsBar/PublicCounter" index="1" unique_id=650611283]
+offset_left = -33.0
+offset_top = -5.0
+offset_right = 66.0
+offset_bottom = 94.0
+
+[node name="TitleTag" parent="Root/StatsBar/PublicCounter" index="2" unique_id=328672653]
+offset_left = 63.0
+offset_top = -5.0
+offset_right = 149.0
+offset_bottom = 17.0
+color = Color(0.9529412, 0.12941177, 0.4862745, 1)
+
+[node name="ValueLabel" parent="Root/StatsBar/PublicCounter" index="3" unique_id=1921886858]
+offset_left = 56.0
+offset_top = 17.0
+offset_right = 256.0
+offset_bottom = 70.0
+
+[node name="ShopPanel" type="Control" parent="Root" unique_id=1560840109 node_paths=PackedStringArray("StatCards", "GameplayCards")]
+anchors_preset = 0
+offset_left = 114.0
+offset_top = 171.0
+offset_right = 587.0
+offset_bottom = 772.0
 mouse_filter = 2
-theme_override_constants/separation = 30
 script = ExtResource("4_ry1yr")
 CardScene = ExtResource("4_nfik8")
+StatCards = NodePath("StatCards")
+GameplayCards = NodePath("GameplayCards")
+
+[node name="StatCards" type="VBoxContainer" parent="Root/ShopPanel" unique_id=1204477311]
+layout_mode = 0
+offset_right = 473.0
+offset_bottom = 233.0
+mouse_filter = 2
+theme_override_constants/separation = 33
+
+[node name="GameplayCards" type="VBoxContainer" parent="Root/ShopPanel" unique_id=1204477312]
+layout_mode = 0
+offset_top = 343.0
+offset_right = 473.0
+offset_bottom = 600.0
+mouse_filter = 2
+theme_override_constants/separation = 57
 
 [node name="RhythmBarZone" type="ReferenceRect" parent="Root" unique_id=1081414899]
 layout_mode = 0
@@ -68,3 +114,5 @@ offset_left = 150.0
 offset_top = 840.0
 offset_right = 1790.0
 offset_bottom = 1020.0
+
+[editable path="Root/StatsBar/PublicCounter"]

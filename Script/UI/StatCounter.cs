@@ -2,11 +2,11 @@ using Godot;
 
 namespace ShowMustGoOn.UI;
 
-public partial class StatCounter : PanelContainer
+public partial class StatCounter : Control
 {
 	[Export] public string Title { get; private set; } = "";
 	[Export] public Texture2D Icon { get; private set; }
-
+	[Export] public Control RateBubble { get; private set; }
 	[Export] public TextureRect IconRect { get; private set; }
 	[Export] public Label TitleLabel { get; private set; }
 	[Export] public Label ValueLabel { get; private set; }
@@ -30,10 +30,10 @@ public partial class StatCounter : PanelContainer
 	{
 		if (text == "")
 		{
-			RateLabel.SetVisible(false);
+			RateBubble.SetVisible(false);
 			return;
 		}
-		RateLabel.SetVisible(true);
+		RateBubble.SetVisible(true);
 		RateLabel.Text = text;
 	}
 	

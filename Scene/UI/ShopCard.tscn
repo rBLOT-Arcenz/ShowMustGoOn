@@ -2,79 +2,154 @@
 
 [ext_resource type="Script" uid="uid://bt0a12pfrlmpx" path="res://Script/UI/ShopCard.cs" id="1_lhiwn"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_xwm1g"]
-size = Vector2(80, 80)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
+bg_color = Color(0.9647059, 0.92941177, 0.019607844, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.078431375, 0, 0.043137256, 1)
+shadow_color = Color(0.9529412, 0.12941177, 0.4862745, 1)
+shadow_size = 1
+shadow_offset = Vector2(10, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+bg_color = Color(0.8, 0.77254903, 0.015686275, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.9529412, 0.12941177, 0.4862745, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+bg_color = Color(1, 0.99215686, 0.5882353, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.9529412, 0.12941177, 0.4862745, 1)
+shadow_color = Color(0.078431375, 0, 0.043137256, 1)
+shadow_size = 1
+shadow_offset = Vector2(10, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_disabled"]
+bg_color = Color(0.8117647, 0.8117647, 0.8117647, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.29, 0.29, 0.29, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0.078431375, 0, 0.043137256, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.9529412, 0.12941177, 0.4862745, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+content_margin_left = 12.0
+content_margin_right = 12.0
+bg_color = Color(0, 0, 0, 1)
 
 [node name="ShopCard" type="Button" unique_id=921589660 node_paths=PackedStringArray("IconRect", "TitleLabel", "EffectLabel", "DescriptionLabel", "CostLabel", "RankLabel")]
-custom_minimum_size = Vector2(480, 105)
+custom_minimum_size = Vector2(473, 100)
+offset_right = 473.0
+offset_bottom = 100.0
 focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_disabled")
 script = ExtResource("1_lhiwn")
-IconRect = NodePath("Margin/Layout/IconRect")
-TitleLabel = NodePath("Margin/Layout/Texts/TitleLabel")
-EffectLabel = NodePath("Margin/Layout/Texts/EffectLabel")
-DescriptionLabel = NodePath("Margin/Layout/Texts/DescriptionLabel")
-CostLabel = NodePath("Margin/Layout/Side/CostLabel")
-RankLabel = NodePath("Margin/Layout/Side/RankLabel")
+IconRect = NodePath("IconRect")
+TitleLabel = NodePath("TitleLabel")
+EffectLabel = NodePath("EffectLabel")
+DescriptionLabel = NodePath("DescriptionLabel")
+CostLabel = NodePath("CostBadge/CostLabel")
+RankLabel = NodePath("RankLabel")
+AffordableColor = Color(0.6313726, 1, 0, 1)
+UnaffordableAlpha = 0.85
 
-[node name="Margin" type="MarginContainer" parent="." unique_id=1365399525]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="IconFrame" type="Panel" parent="." unique_id=1365399525]
+layout_mode = 0
+offset_left = -2.5
+offset_top = -3.5
+offset_right = 104.5
+offset_bottom = 103.5
+rotation = 0.7853982
+pivot_offset = Vector2(53.5, 53.5)
 mouse_filter = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 10
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
 
-[node name="Layout" type="HBoxContainer" parent="Margin" unique_id=499198677]
-layout_mode = 2
+[node name="IconRect" type="TextureRect" parent="." unique_id=1441045076]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 10.0
+offset_right = 91.0
+offset_bottom = 90.0
 mouse_filter = 2
-theme_override_constants/separation = 12
-
-[node name="IconRect" type="TextureRect" parent="Margin/Layout" unique_id=1441045076]
-custom_minimum_size = Vector2(80, 80)
-layout_mode = 2
-mouse_filter = 2
-texture = SubResource("PlaceholderTexture2D_xwm1g")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Texts" type="VBoxContainer" parent="Margin/Layout" unique_id=1773833293]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-theme_override_constants/separation = 0
-
-[node name="TitleLabel" type="Label" parent="Margin/Layout/Texts" unique_id=2003416116]
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
+[node name="TitleLabel" type="Label" parent="." unique_id=2003416116]
+layout_mode = 0
+offset_left = 142.0
+offset_top = -2.0
+offset_right = 372.0
+offset_bottom = 37.0
+theme_type_variation = &"CardTitle"
 text = "Lumières"
 
-[node name="EffectLabel" type="Label" parent="Margin/Layout/Texts" unique_id=709791045]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
+[node name="EffectLabel" type="Label" parent="." unique_id=709791045]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 31.0
+offset_right = 372.0
+offset_bottom = 62.0
+theme_type_variation = &"CardEffect"
 text = "Public x2"
 
-[node name="DescriptionLabel" type="Label" parent="Margin/Layout/Texts" unique_id=805815373]
-layout_mode = 2
-theme_override_font_sizes/font_size = 14
+[node name="DescriptionLabel" type="Label" parent="." unique_id=805815373]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 56.0
+offset_right = 462.0
+offset_bottom = 98.0
+theme_type_variation = &"CardDescription"
+theme_override_constants/line_spacing = -5
 text = "Description"
-text_overrun_behavior = 5
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 2
 
-[node name="Side" type="VBoxContainer" parent="Margin/Layout" unique_id=645317837]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="CostLabel" type="Label" parent="Margin/Layout/Side" unique_id=1594288125]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "400 €"
-horizontal_alignment = 2
-
-[node name="RankLabel" type="Label" parent="Margin/Layout/Side" unique_id=1140272376]
-layout_mode = 2
+[node name="RankLabel" type="Label" parent="." unique_id=1140272376]
+layout_mode = 0
+offset_left = 365.0
+offset_top = 20.0
+offset_right = 461.0
+offset_bottom = 48.0
+theme_type_variation = &"CardRank"
 text = "lvl 0"
 horizontal_alignment = 2
+
+[node name="CostBadge" type="PanelContainer" parent="." unique_id=645317837]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_top = -24.0
+offset_right = 10.0
+offset_bottom = 15.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="CostLabel" type="Label" parent="CostBadge" unique_id=1594288125]
+layout_mode = 2
+theme_type_variation = &"CardCost"
+text = "400 €"
+horizontal_alignment = 1
+vertical_alignment = 1

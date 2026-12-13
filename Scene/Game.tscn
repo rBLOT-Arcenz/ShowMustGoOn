@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://baqk05mltco40"]
 
 [ext_resource type="PackedScene" uid="uid://cik7ffc2jtp7h" path="res://Scene/FmodManager.tscn" id="1_bxrg2"]
+[ext_resource type="Texture2D" uid="uid://63en5un52s16" path="res://Art/Reference/BakcgroundMockup.png" id="1_ilbig"]
 [ext_resource type="Script" uid="uid://by7u52ns5ctmr" path="res://Script/Economy/Fame.cs" id="1_ou18a"]
 [ext_resource type="Script" uid="uid://c646pgpefu6s8" path="res://Script/Economy/Money.cs" id="2_mopgc"]
 [ext_resource type="Script" uid="uid://c4qlpjq3tybva" path="res://Script/Debug/DebugEconomyLabel.cs" id="3_ivtx6"]
@@ -22,6 +23,10 @@
 diffuse_texture = ExtResource("5_icon")
 
 [node name="Game" type="Node2D" unique_id=818771416]
+
+[node name="BakcgroundMockup" type="Sprite2D" parent="." unique_id=488247957]
+texture = ExtResource("1_ilbig")
+centered = false
 
 [node name="FmodManager" parent="." unique_id=477925380 instance=ExtResource("1_bxrg2")]
 
