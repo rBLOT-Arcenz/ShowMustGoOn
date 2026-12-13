@@ -131,8 +131,21 @@ public partial class ShopCard : Button
 
 	private void ApplyState(CardState state)
 	{
-		Disabled = state != CardState.Affordable;
-		Material = state == CardState.Unaffordable ? UnaffordableMaterial : null;
+		switch (state)
+		{
+			case CardState.Affordable:
+				Disabled = false;
+				Material = null;
+				break;
+			case CardState.Unaffordable:
+				Disabled = true;
+				Material = UnaffordableMaterial;
+				break;
+			case CardState.Maxed:
+				Disabled = true;
+				Material = null;
+				break;
+		}
 	}
 
 	private void OnPressed()

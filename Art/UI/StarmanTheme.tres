@@ -1,27 +1,31 @@
 [gd_resource type="Theme" format=3 uid="uid://3hnral4xyc3p"]
 
+[ext_resource type="FontFile" uid="uid://ctou4jfvky0en" path="res://Art/UI/Fonts/Inter_Bold.ttf" id="1_inter"]
+[ext_resource type="FontFile" uid="uid://dbbbiedxoravu" path="res://Art/UI/Fonts/Phonk_Regular_DEMO.otf" id="2_phonk"]
+
 [resource]
+default_font = ExtResource("1_inter")
 CardCost/base_type = &"Label"
 CardCost/colors/font_color = Color(0.6313726, 1, 0, 1)
-CardCost/font_sizes/font_size = 28
+CardCost/font_sizes/font_size = 22
+CardCost/fonts/font = ExtResource("2_phonk")
 CardDescription/base_type = &"Label"
-CardDescription/colors/font_color = Color(0.2901961, 0.2901961, 0.2901961, 1)
+CardDescription/colors/font_color = Color(0.5529412, 0.5529412, 0.5529412, 1)
 CardDescription/font_sizes/font_size = 15
 CardEffect/base_type = &"Label"
 CardEffect/colors/font_color = Color(0.9529412, 0.12941177, 0.4862745, 1)
-CardEffect/font_sizes/font_size = 22
+CardEffect/font_sizes/font_size = 24
 CardRank/base_type = &"Label"
 CardRank/colors/font_color = Color(0.9529412, 0.12941177, 0.4862745, 1)
 CardRank/font_sizes/font_size = 20
+CardRank/fonts/font = ExtResource("2_phonk")
 CardTitle/base_type = &"Label"
-CardTitle/colors/font_color = Color(0.078431375, 0, 0.043137256, 1)
+CardTitle/colors/font_color = Color(0.9372549, 0.90588236, 0.12156863, 1)
 CardTitle/font_sizes/font_size = 28
+CardTitle/fonts/font = ExtResource("2_phonk")
 CounterRate/base_type = &"Label"
 CounterRate/colors/font_color = Color(0, 0, 0, 1)
-CounterRate/font_sizes/font_size = 14
-CounterTitle/base_type = &"Label"
-CounterTitle/colors/font_color = Color(0, 0, 0, 1)
-CounterTitle/font_sizes/font_size = 16
+CounterRate/font_sizes/font_size = 13
 CounterValue/base_type = &"Label"
 CounterValue/colors/font_color = Color(1, 1, 1, 1)
-CounterValue/font_sizes/font_size = 38
+CounterValue/font_sizes/font_size = 36

@@ -1,26 +1,40 @@
 [gd_scene format=3 uid="uid://c22d0uuw61ej0"]
 
 [ext_resource type="Script" uid="uid://c8dr7oljfj3g" path="res://Script/UI/StatCounter.cs" id="1_wrgrk"]
+[ext_resource type="Texture2D" uid="uid://cywemislmspd" path="res://Art/UI/UI_Cash_Bakckground.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://bitv4q4shmbkt" path="res://Art/UI/UI_Cash_Title.png" id="3_title"]
+[ext_resource type="Texture2D" uid="uid://d3iix5nrkfk3s" path="res://Art/UI/UI_Cash_Bubble.png" id="4_bubble"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_wrgrk"]
-size = Vector2(64, 64)
-
-[node name="StatCounter" type="Control" unique_id=271843752 node_paths=PackedStringArray("RateBubble", "IconRect", "TitleLabel", "ValueLabel", "RateLabel")]
+[node name="StatCounter" type="Control" unique_id=271843752 node_paths=PackedStringArray("RateBubble", "IconRect", "ValueLabel", "RateLabel")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 290.0
 offset_bottom = 90.0
+mouse_filter = 2
 script = ExtResource("1_wrgrk")
 RateBubble = NodePath("RateBubble")
 IconRect = NodePath("IconRect")
-TitleLabel = NodePath("TitleTag/TitleLabel")
 ValueLabel = NodePath("ValueLabel")
 RateLabel = NodePath("RateBubble/RateLabel")
 
-[node name="Background" type="ColorRect" parent="." unique_id=66297290]
+[node name="Background" type="TextureRect" parent="." unique_id=66297290]
 layout_mode = 0
-offset_right = 290.0
-offset_bottom = 90.0
+offset_right = 291.0
+offset_bottom = 89.0
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+
+[node name="IconFrame" type="ColorRect" parent="." unique_id=1730218841]
+visible = false
+layout_mode = 0
+offset_left = -18.5
+offset_top = 9.5
+offset_right = 51.5
+offset_bottom = 79.5
+rotation = 0.7853982
+pivot_offset = Vector2(35, 35)
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="IconRect" type="TextureRect" parent="." unique_id=650611283]
@@ -29,28 +43,18 @@ offset_left = -23.0
 offset_top = -10.0
 offset_right = 39.0
 offset_bottom = 52.0
-texture = SubResource("PlaceholderTexture2D_wrgrk")
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TitleTag" type="ColorRect" parent="." unique_id=328672653]
+[node name="TitleTag" type="TextureRect" parent="." unique_id=328672653]
 layout_mode = 0
 offset_left = 45.0
 offset_right = 120.0
-offset_bottom = 22.0
-color = Color(0.6313726, 1, 0, 1)
-
-[node name="TitleLabel" type="Label" parent="TitleTag" unique_id=881474200]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_type_variation = &"CounterTitle"
-text = "CASH"
-horizontal_alignment = 1
-vertical_alignment = 1
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("3_title")
+expand_mode = 1
 
 [node name="ValueLabel" type="Label" parent="." unique_id=1921886858]
 layout_mode = 0
@@ -58,25 +62,29 @@ offset_left = 40.0
 offset_top = 21.0
 offset_right = 258.0
 offset_bottom = 74.0
+rotation = -0.02617994
+pivot_offset = Vector2(109, 26.5)
 theme_type_variation = &"CounterValue"
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RateBubble" type="ColorRect" parent="." unique_id=522227837]
+[node name="RateBubble" type="TextureRect" parent="." unique_id=522227837]
 layout_mode = 0
-offset_left = 192.0
-offset_top = -10.0
-offset_right = 273.0
-offset_bottom = 11.0
+offset_left = 190.0
+offset_top = -16.0
+offset_right = 275.0
+offset_bottom = 35.0
+mouse_filter = 2
+texture = ExtResource("4_bubble")
+expand_mode = 1
 
 [node name="RateLabel" type="Label" parent="RateBubble" unique_id=1571542666]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_left = 2.0
+offset_top = 6.0
+offset_right = 82.0
+offset_bottom = 26.0
 theme_type_variation = &"CounterRate"
 text = "+0/s"
 horizontal_alignment = 1
