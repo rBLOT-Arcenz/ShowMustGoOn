@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://baqk05mltco40"]
 
+[ext_resource type="PackedScene" uid="uid://cik7ffc2jtp7h" path="res://Scene/FmodManager.tscn" id="1_bxrg2"]
 [ext_resource type="Script" uid="uid://by7u52ns5ctmr" path="res://Script/Economy/Fame.cs" id="1_ou18a"]
 [ext_resource type="Script" uid="uid://c646pgpefu6s8" path="res://Script/Economy/Money.cs" id="2_mopgc"]
 [ext_resource type="Script" uid="uid://c4qlpjq3tybva" path="res://Script/Debug/DebugEconomyLabel.cs" id="3_ivtx6"]
@@ -21,6 +22,8 @@
 diffuse_texture = ExtResource("5_icon")
 
 [node name="Game" type="Node2D" unique_id=818771416]
+
+[node name="FmodManager" parent="." unique_id=477925380 instance=ExtResource("1_bxrg2")]
 
 [node name="Combo" type="Node" parent="." unique_id=350403554]
 script = ExtResource("7_combo")
@@ -73,10 +76,12 @@ texture = SubResource("CanvasTexture_line")
 position = Vector2(1150, 582)
 rotation = 3.1415927
 
-[node name="RythmManager" type="Node" parent="." unique_id=1041691751 node_paths=PackedStringArray("noteSpawn", "noteLine")]
+[node name="RythmManager" type="Node" parent="." unique_id=1041691751 node_paths=PackedStringArray("fmodManager", "noteSpawn", "noteLine")]
 script = ExtResource("6_rythm")
+fmodManager = NodePath("../FmodManager")
 noteSpawn = NodePath("../Note Spawn Anchor")
 noteLine = NodePath("../Note Line")
+debugMusicPath = "res://Sample/Music1/MSC1_RESOURCE.tres"
 
 [node name="Hud" parent="." unique_id=398687034 node_paths=PackedStringArray("Money", "Fame", "Shop", "Inventory") instance=ExtResource("14_hud")]
 Money = NodePath("../Money")
