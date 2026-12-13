@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhsjf537u4ym4"
-path="res://.godot/imported/UI_Public_Icon.png-d22a92a92e9de065e7eab2eacc341a5c.ctex"
+path="res://.godot/imported/UI_Public_Icon.png-9da6027775991219ea138ed4ee3e5d6f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/UI/UI_Public_Icon.png"
-dest_files=["res://.godot/imported/UI_Public_Icon.png-d22a92a92e9de065e7eab2eacc341a5c.ctex"]
+source_file="res://Art/UI/Shop/Counters/UI_Public_Icon.png"
+dest_files=["res://.godot/imported/UI_Public_Icon.png-9da6027775991219ea138ed4ee3e5d6f.ctex"]
 
 [params]
 

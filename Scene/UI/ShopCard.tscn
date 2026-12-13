@@ -1,26 +1,99 @@
 [gd_scene format=3 uid="uid://xlne1jscqa3p"]
 
 [ext_resource type="Script" uid="uid://bt0a12pfrlmpx" path="res://Script/UI/ShopCard.cs" id="1_lhiwn"]
-[ext_resource type="Shader" uid="uid://4abrva0n2ncm" path="res://Art/UI/Grayscale.gdshader" id="2_gray"]
-[ext_resource type="Texture2D" uid="uid://qw3e1wvcorbx" path="res://Art/UI/UI_Upgrade_Background.png" id="3_bg"]
-[ext_resource type="Texture2D" uid="uid://bn4fl02bpy5di" path="res://Art/UI/UI_Upgrade_Icon_Background.png" id="4_frame"]
-[ext_resource type="Texture2D" uid="uid://c7ahdsmonwqma" path="res://Art/UI/UI_Upgrade_LevelUp_Icon.png" id="5_levelup"]
-[ext_resource type="Texture2D" uid="uid://5b04ldglw3ro" path="res://Art/UI/UI_counter_cash_icon.png" id="6_cash"]
+[ext_resource type="Shader" uid="uid://4abrva0n2ncm" path="res://Art/UI/Shop/Upgrades/Grayscale.gdshader" id="2_gray"]
+[ext_resource type="Texture2D" uid="uid://qw3e1wvcorbx" path="res://Art/UI/Shop/Upgrades/UI_Upgrade_Background.png" id="3_bg"]
+[ext_resource type="Texture2D" uid="uid://uqoyu5fou5rp" path="res://Art/UI/Shop/Upgrades/UI_Upgrade_Icon_Background_2_Hover.png" id="3_shvk5"]
+[ext_resource type="Texture2D" uid="uid://bn4fl02bpy5di" path="res://Art/UI/Shop/Upgrades/UI_Upgrade_Icon_Background.png" id="4_frame"]
+[ext_resource type="Texture2D" uid="uid://c7ahdsmonwqma" path="res://Art/UI/Shop/Upgrades/UI_Upgrade_LevelUp_Icon.png" id="5_levelup"]
+[ext_resource type="Texture2D" uid="uid://5b04ldglw3ro" path="res://Art/UI/Shop/Counters/UI_counter_cash_icon.png" id="6_cash"]
+[ext_resource type="Texture2D" uid="uid://dkl2l4a08x308" path="res://Art/UI/Shop/Upgrades/UI_Upgrade_Background_Pink_Hover.png" id="7_pink"]
+[ext_resource type="Texture2D" uid="uid://dsgiv6oqhq2j4" path="res://Art/UI/Shop/Upgrades/UI_Upgrade_Icon_Background_Hover.png" id="9_diamond"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_card"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gray"]
 shader = ExtResource("2_gray")
 
+[sub_resource type="Animation" id="Animation_t72ko"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hover:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_f12tl"]
+resource_name = "hover"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.05, 1.05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hover:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ei0hm"]
+_data = {
+&"RESET": SubResource("Animation_t72ko"),
+&"hover": SubResource("Animation_f12tl")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+bg_color = Color(0.0627451, 0.07058824, 0.08627451, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
 content_margin_left = 12.0
 content_margin_right = 34.0
 bg_color = Color(0.0627451, 0.07058824, 0.08627451, 1)
 
-[node name="ShopCard" type="Button" unique_id=921589660 node_paths=PackedStringArray("IconRect", "TitleLabel", "EffectLabel", "DescriptionLabel", "CostLabel", "RankLabel")]
+[node name="ShopCard" type="Button" unique_id=921589660 node_paths=PackedStringArray("IconRect", "TitleLabel", "EffectLabel", "DescriptionLabel", "CostLabel", "RankLabel", "Animations")]
 custom_minimum_size = Vector2(473, 100)
 offset_right = 473.0
 offset_bottom = 100.0
+offset_transform_enabled = true
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_card")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_card")
@@ -34,6 +107,10 @@ DescriptionLabel = NodePath("DescriptionLabel")
 CostLabel = NodePath("CostBadge/CostLabel")
 RankLabel = NodePath("RankLabel")
 UnaffordableMaterial = SubResource("ShaderMaterial_gray")
+Animations = NodePath("AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=987541001]
+libraries/ = SubResource("AnimationLibrary_ei0hm")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1365399525]
 use_parent_material = true
@@ -56,6 +133,55 @@ mouse_filter = 2
 texture = ExtResource("4_frame")
 expand_mode = 1
 
+[node name="Hover" type="Control" parent="." unique_id=1424432850]
+modulate = Color(1, 1, 1, 0)
+use_parent_material = true
+anchors_preset = 0
+offset_right = 473.0
+offset_bottom = 100.0
+mouse_filter = 2
+
+[node name="Blue" type="TextureRect" parent="Hover" unique_id=1424432845]
+use_parent_material = true
+layout_mode = 0
+offset_left = -17.0
+offset_top = -19.0
+offset_right = 516.0
+offset_bottom = 118.0
+mouse_filter = 2
+texture = ExtResource("3_shvk5")
+expand_mode = 1
+
+[node name="Pink" type="TextureRect" parent="Hover" unique_id=1424432851]
+use_parent_material = true
+layout_mode = 0
+offset_left = -37.0
+offset_top = -21.0
+offset_right = 500.0
+offset_bottom = 125.0
+mouse_filter = 2
+texture = ExtResource("7_pink")
+expand_mode = 1
+
+[node name="Black" type="Panel" parent="Hover" unique_id=1424432852]
+use_parent_material = true
+layout_mode = 0
+offset_right = 473.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hover")
+
+[node name="Diamond" type="TextureRect" parent="Hover" unique_id=1424432853]
+use_parent_material = true
+layout_mode = 0
+offset_left = -26.0
+offset_top = -27.0
+offset_right = 128.0
+offset_bottom = 127.0
+mouse_filter = 2
+texture = ExtResource("9_diamond")
+expand_mode = 1
+
 [node name="IconRect" type="TextureRect" parent="." unique_id=1441045076]
 use_parent_material = true
 layout_mode = 0
@@ -75,7 +201,7 @@ offset_top = -2.0
 offset_right = 372.0
 offset_bottom = 37.0
 theme_type_variation = &"CardTitle"
-text = "Lumières"
+text = "Lumieres"
 
 [node name="EffectLabel" type="Label" parent="." unique_id=709791045]
 use_parent_material = true

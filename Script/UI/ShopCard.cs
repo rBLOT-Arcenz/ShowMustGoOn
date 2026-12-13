@@ -14,6 +14,10 @@ public partial class ShopCard : Button
 	[Export] public Label RankLabel { get; private set; }
 
 	[Export] public Material UnaffordableMaterial { get; private set; }
+	[Export] public AnimationPlayer Animations { get; private set; }
+
+	private bool _isMouseOver;
+	private bool _isHoverShown;
 
 	private enum CardState
 	{
@@ -84,6 +88,8 @@ public partial class ShopCard : Button
 	public override void _Ready()
 	{
 		Pressed += OnPressed;
+		MouseEntered += OnMouseEntered;
+		MouseExited += OnMouseExited;
 	}
 
 	public override void _EnterTree()
@@ -146,11 +152,44 @@ public partial class ShopCard : Button
 				Material = null;
 				break;
 		}
+
+		UpdateHover();
 	}
 
 	private void OnPressed()
 	{
 		_shop.TryBuy(_upgrade);
+	}
+
+	private void OnMouseEntered()
+	{
+		_isMouseOver = true;
+		UpdateHover();
+	}
+
+	private void UpdateHover()
+	{
+		bool shouldShow = _isMouseOver && _state == CardState.Affordable;
+		if (shouldShow == _isHoverShown)
+		{
+			return;
+		}
+
+		_isHoverShown = shouldShow;
+		if (shouldShow)
+		{
+			Animations.Play("hover");
+		}
+		else
+		{
+			Animations.PlayBackwards("hover");
+		}
+	}
+
+	private void OnMouseExited()
+	{
+		_isMouseOver = false;
+		UpdateHover();
 	}
 	
 	private void OnUpgradePurchased(Upgrade upgrade, int level)

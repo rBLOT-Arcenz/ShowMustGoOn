@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3iix5nrkfk3s"
-path="res://.godot/imported/UI_Cash_Bubble.png-d62215d02cf2c55b2aac08a9d95353b9.ctex"
+path="res://.godot/imported/UI_Cash_Bubble.png-d79ad09d58bf3d8340e6767d853e6430.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/UI/UI_Cash_Bubble.png"
-dest_files=["res://.godot/imported/UI_Cash_Bubble.png-d62215d02cf2c55b2aac08a9d95353b9.ctex"]
+source_file="res://Art/UI/Shop/Counters/UI_Cash_Bubble.png"
+dest_files=["res://.godot/imported/UI_Cash_Bubble.png-d79ad09d58bf3d8340e6767d853e6430.ctex"]
 
 [params]
 

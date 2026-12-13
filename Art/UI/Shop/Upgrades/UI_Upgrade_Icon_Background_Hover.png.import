@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bn4fl02bpy5di"
-path="res://.godot/imported/UI_Upgrade_Icon_Background.png-eb4f887aeb9de7b330fafb313a976430.ctex"
+uid="uid://dsgiv6oqhq2j4"
+path="res://.godot/imported/UI_Upgrade_Icon_Background_Hover.png-55b2acd8b0cb6e2def382e2fd4ecd150.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/UI/UI_Upgrade_Icon_Background.png"
-dest_files=["res://.godot/imported/UI_Upgrade_Icon_Background.png-eb4f887aeb9de7b330fafb313a976430.ctex"]
+source_file="res://Art/UI/Shop/Upgrades/UI_Upgrade_Icon_Background_Hover.png"
+dest_files=["res://.godot/imported/UI_Upgrade_Icon_Background_Hover.png-55b2acd8b0cb6e2def382e2fd4ecd150.ctex"]
 
 [params]
 

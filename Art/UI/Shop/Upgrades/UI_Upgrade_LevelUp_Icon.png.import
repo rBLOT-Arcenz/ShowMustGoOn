@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5b04ldglw3ro"
-path="res://.godot/imported/UI_counter_cash_icon.png-073b5e6faafb52eae9553d820b18e018.ctex"
+uid="uid://c7ahdsmonwqma"
+path="res://.godot/imported/UI_Upgrade_LevelUp_Icon.png-8752ef1bf63ebddfe647d8eee5c7123d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/UI/UI_counter_cash_icon.png"
-dest_files=["res://.godot/imported/UI_counter_cash_icon.png-073b5e6faafb52eae9553d820b18e018.ctex"]
+source_file="res://Art/UI/Shop/Upgrades/UI_Upgrade_LevelUp_Icon.png"
+dest_files=["res://.godot/imported/UI_Upgrade_LevelUp_Icon.png-8752ef1bf63ebddfe647d8eee5c7123d.ctex"]
 
 [params]
 

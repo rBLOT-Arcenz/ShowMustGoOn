@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bitv4q4shmbkt"
-path="res://.godot/imported/UI_Cash_Title.png-1cb85f053f33cdd32c874d9bfc7146f2.ctex"
+uid="uid://dkl2l4a08x308"
+path="res://.godot/imported/UI_Upgrade_Background_Pink_Hover.png-b92a8eeff473dba328e91dbf276c435b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/UI/UI_Cash_Title.png"
-dest_files=["res://.godot/imported/UI_Cash_Title.png-1cb85f053f33cdd32c874d9bfc7146f2.ctex"]
+source_file="res://Art/UI/Shop/Upgrades/UI_Upgrade_Background_Pink_Hover.png"
+dest_files=["res://.godot/imported/UI_Upgrade_Background_Pink_Hover.png-b92a8eeff473dba328e91dbf276c435b.ctex"]
 
 [params]
 

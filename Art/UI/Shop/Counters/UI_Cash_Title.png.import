@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cywemislmspd"
-path="res://.godot/imported/UI_Cash_Bakckground.png-979fea13f13c46b90a477f01f3513649.ctex"
+uid="uid://bitv4q4shmbkt"
+path="res://.godot/imported/UI_Cash_Title.png-e184852029d6cace69f4bd3219325781.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/UI/UI_Cash_Bakckground.png"
-dest_files=["res://.godot/imported/UI_Cash_Bakckground.png-979fea13f13c46b90a477f01f3513649.ctex"]
+source_file="res://Art/UI/Shop/Counters/UI_Cash_Title.png"
+dest_files=["res://.godot/imported/UI_Cash_Title.png-e184852029d6cace69f4bd3219325781.ctex"]
 
 [params]
 
