@@ -34,6 +34,10 @@ project/assembly_name="Show Must Go On"
 
 banks/import/bank_directory="res://banks/Desktop"
 
+[gui]
+
+theme/custom="uid://3hnral4xyc3p"
+
 [input]
 
 debug_buy_1={
