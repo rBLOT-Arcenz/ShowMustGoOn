@@ -13,9 +13,7 @@ public partial class ShopCard : Button
 	[Export] public Label CostLabel { get; private set; }
 	[Export] public Label RankLabel { get; private set; }
 
-	[Export] public Color AffordableColor { get; private set; } = new Color(0.4f, 1f, 0.4f);
-	[Export] public Color UnaffordableColor { get; private set; } = new Color(1f, 0.35f, 0.35f);
-	[Export(PropertyHint.Range, "0,1,0.05")] public float UnaffordableAlpha { get; private set; } = 0.45f;
+	[Export] public Material UnaffordableMaterial { get; private set; }
 
 	private enum CardState
 	{
@@ -54,7 +52,7 @@ public partial class ShopCard : Button
 		}
 		else
 		{
-			CostLabel.SetText(NumberFormat.Format(_inventory.GetNextLevel(_upgrade).Cost) + " €");
+			CostLabel.SetText(NumberFormat.Format(_inventory.GetNextLevel(_upgrade).Cost));
 		}
 		EffectLabel.SetText(FormatEffect());
 	}
@@ -134,22 +132,7 @@ public partial class ShopCard : Button
 	private void ApplyState(CardState state)
 	{
 		Disabled = state != CardState.Affordable;
-
-		switch (state)
-		{
-			case CardState.Affordable:
-				Modulate = Colors.White;
-				CostLabel.AddThemeColorOverride("font_color", AffordableColor);
-				break;
-			case CardState.Unaffordable:
-				Modulate = new Color(1f, 1f, 1f, UnaffordableAlpha);
-				CostLabel.AddThemeColorOverride("font_color", UnaffordableColor);
-				break;
-			case CardState.Maxed:
-				Modulate = Colors.White;
-				CostLabel.RemoveThemeColorOverride("font_color");
-				break;
-		}
+		Material = state == CardState.Unaffordable ? UnaffordableMaterial : null;
 	}
 
 	private void OnPressed()
