@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="RythmSampleResource" format=3 uid="uid://cpm40t0dj1xsk"]
+
+[ext_resource type="Script" uid="uid://cc7n1slbb0ha3" path="res://Script/Rythm/RythmSampleResource.cs" id="1_esq3m"]
+
+[resource]
+script = ExtResource("1_esq3m")
+duration = 12.0
+notesTimings = PackedFloat32Array(0, 2.08, 2.43, 2.81, 4.51, 4.69, 5.06, 5.27, 5.45, 5.82, 6.01, 8.63, 8.82, 9.01, 11.26, 11.62)
+metadata/_custom_type_script = "uid://cc7n1slbb0ha3"

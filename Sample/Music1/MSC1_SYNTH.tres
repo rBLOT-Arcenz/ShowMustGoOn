@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="RythmSampleResource" format=3 uid="uid://ysj8p6i3cn7j"]
+
+[ext_resource type="Script" uid="uid://cc7n1slbb0ha3" path="res://Script/Rythm/RythmSampleResource.cs" id="1_pcvya"]
+
+[resource]
+script = ExtResource("1_pcvya")
+duration = 12.0
+notesTimings = PackedFloat32Array(0, 3, 6, 9, 9.6)
+metadata/_custom_type_script = "uid://cc7n1slbb0ha3"

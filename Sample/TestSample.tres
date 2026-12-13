@@ -6,5 +6,3 @@
 script = ExtResource("1_74a0x")
 duration = 1.8
 notesTimings = PackedFloat32Array(0, 0.2, 0.4, 0.8)
-noteSpeed = 500.0
-metadata/_custom_type_script = "uid://dagfxvs5alflu"
