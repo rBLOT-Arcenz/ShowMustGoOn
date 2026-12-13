@@ -73,12 +73,12 @@ Shop = NodePath("../Shop")
 Inventory = NodePath("../UpgradeInventory")
 
 [node name="Note Line" type="Sprite2D" parent="." unique_id=2087852978]
-position = Vector2(67, 582)
+position = Vector2(589, 928)
 scale = Vector2(0.055, 1)
 texture = SubResource("CanvasTexture_line")
 
 [node name="Note Spawn Anchor" type="Node2D" parent="." unique_id=1512323431]
-position = Vector2(1150, 582)
+position = Vector2(1672, 928)
 rotation = 3.1415927
 
 [node name="RythmManager" type="Node" parent="." unique_id=1041691751 node_paths=PackedStringArray("fmodManager", "noteSpawn", "noteLine")]
