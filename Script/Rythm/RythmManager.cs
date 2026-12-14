@@ -52,6 +52,7 @@ public partial class RythmManager : Node
 
 		timeForNoteToReachJudgement = Mathf.Abs(noteSpawn.Position.X - noteLine.Position.X) / currentMusic.noteSpeed;
 		ChangeRythm(Instruments.Guitar, true);
+		LaunchMusic();
 	}
 
 	public async void ChangeRythm(Instruments instru, bool start)
@@ -66,7 +67,6 @@ public partial class RythmManager : Node
 		else
 		{
 			currentTimer = -timeForNoteToReachJudgement;
-			LaunchMusic();
 		}
 	}
 
@@ -128,7 +128,7 @@ public partial class RythmManager : Node
 			currentSpawnedIndex = 0;
 		}
 
-		if (currentSpawnedIndex < currentRythm.notesTimings.Length)
+		if (currentSpawnedIndex < currentRythm.notesTimings.Length && currentTimer <= currentRythm.notesTimings[currentRythm.notesTimings.Length-1])
 		{
 			if (currentTimer >= currentRythm.notesTimings[currentSpawnedIndex])
 			{

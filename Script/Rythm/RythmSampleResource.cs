@@ -39,7 +39,7 @@ public partial class RythmSampleResource : Resource
 
 	public int findNextNoteId(double timing) 
 	{
-		GD.Print(timing + "  " + duration);
+		//GD.Print(timing + "  " + duration);
         if (timing > duration)
         {
             timing = timing % duration;
