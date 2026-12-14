@@ -27,4 +27,5 @@ Label = "LOVE YOU !"
 [resource]
 script = ExtResource("2_uy54x")
 ComboTiers = Array[ExtResource("1_cxuy7")]([SubResource("Resource_tier0"), SubResource("Resource_tier1"), SubResource("Resource_tier2"), SubResource("Resource_tier3")])
+MaxSpectators = 50000.0
 metadata/_custom_type_script = "uid://duf8rkknxq1ad"

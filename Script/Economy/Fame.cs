@@ -1,4 +1,5 @@
 using Godot;
+using ShowMustGoOn.Band;
 using ShowMustGoOn.Core;
 using ShowMustGoOn.Upgrades;
 
@@ -8,6 +9,7 @@ public partial class Fame : Node
 {
 	[Export] public EconomyTuning Tuning { get; private set; }
 	[Export] public UpgradeInventory Inventory { get; private set; }
+	[Export] public BandManager BandManager { get; private set; }
 
 	private Stat _spectators;
 
@@ -41,6 +43,11 @@ public partial class Fame : Node
 			Tuning = new EconomyTuning();
 		}
 
+		if (BandManager == null)
+		{
+			GD.PushError("Fame: BandManager is null, base gain will be 1");
+		}
+
 		_spectators = new Stat(0f, 0f, Tuning.MaxSpectators);
 		_spectators.ValueChanged += OnSpectatorsChanged;
 	}
@@ -56,7 +63,7 @@ public partial class Fame : Node
 		{
 			case Judgement.Perfect:
 			case Judgement.Good:
-				_spectators.Add(comboMultiplier * GetSpectatorMultiplier() * GetPerfectMultiplier(judgement));
+				_spectators.Add(GetBaseGain() * comboMultiplier * GetSpectatorMultiplier() * GetPerfectMultiplier(judgement));
 				break;
 			case Judgement.Miss:
 				_spectators.Remove(Tuning.SpectatorsLostOnMiss);
@@ -70,6 +77,16 @@ public partial class Fame : Node
 		{
 			GameEvents.Instance.EmitSpectatorsChanged(newValue);
 		}
+	}
+
+	private float GetBaseGain()
+	{
+		if (BandManager == null)
+		{
+			return 1f;
+		}
+
+		return BandManager.GetTotalLevel();
 	}
 
 	private float GetSpectatorMultiplier()
