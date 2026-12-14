@@ -25,10 +25,11 @@ func OnSpectatorsChanged(spectators: float) -> void :
 
 func PlayPerfectSound() -> void :
 	musicPlayerFmodEmitter.set_parameter("Synchronicity", 1)
-	perfectTimingFmodEmitter.start()
+	#perfectTimingFmodEmitter.start()
 	
 func PlayGoodSound() -> void :
-	goodTimingFmodEmitter.start()
+	pass
+	#goodTimingFmodEmitter.start()
 
 func ChangeUnlockInstrumentLevel(level : int) -> void :
 	musicPlayerFmodEmitter.set_parameter("Enable Players", level)
@@ -54,6 +55,8 @@ func ChangePlayer(selectplayer: int) -> void :
 
 func ChangeMusic(music: int) -> void :
 	musicPlayerFmodEmitter.set_parameter("Music", music)
+	goodTimingFmodEmitter.set_parameter("Music", music)
+	perfectTimingFmodEmitter.set_parameter("Music", music)
 
 func ChangeCrowdness(crowdness: int) -> void :
 	crowdFmodEmitter.set_parameter("Crowdness", crowdness)
