@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bbtlyl0dw324y" path="res://Script/Rythm/RythmManager.cs" id="3_nvtjw"]
 [ext_resource type="Texture2D" uid="uid://cb5eigfdmd5lo" path="res://Art/UI/RythmBar/UI_Key_Line_White.png" id="4_meib4"]
 [ext_resource type="Script" uid="uid://kbyw3xr7ql86" path="res://Script/UI/HitFeedback.cs" id="5_hitfb"]
+[ext_resource type="Script" uid="uid://bspv2prrixjku" path="res://Script/UI/Spinner.cs" id="6_ytbik"]
 
 [sub_resource type="Animation" id="Animation_feiir"]
 resource_name = "RESET"
@@ -312,12 +313,14 @@ color = Color(0.45490196, 0.41568628, 0.4627451, 1)
 modulate = Color(1, 1, 1, 0)
 position = Vector2(350, 928)
 texture = ExtResource("4_meib4")
+script = ExtResource("6_ytbik")
 
 [node name="Note Line" type="Sprite2D" parent="." unique_id=36806094]
 position = Vector2(350, 928)
 
 [node name="Ring" type="Sprite2D" parent="Note Line" unique_id=638669067]
 texture = ExtResource("1_uafcg")
+script = ExtResource("6_ytbik")
 
 [node name="Flash" type="Sprite2D" parent="Note Line/Ring" unique_id=576393216]
 modulate = Color(1, 1, 1, 0)
