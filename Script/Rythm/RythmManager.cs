@@ -88,7 +88,7 @@ public partial class RythmManager : Node
 
 	async void LaunchMusic()
 	{
-		await Task.Delay((int)(timeForNoteToReachJudgement * (1000 * 1.8)));
+		await Task.Delay((int)(timeForNoteToReachJudgement * (1000 * 1.9)));
 		//GD.Print("SAUCISSE");
 		fmodManager.Call("PlayMusic");
 	}
@@ -127,6 +127,8 @@ public partial class RythmManager : Node
 				}
 				else if (IsGoodTiming(nm, Judgement.Good, rightInput))
 				{
+					fmodManager.Call("PlayGoodSound");
+
 					GameEvents.Instance.EmitNoteJudged(Judgement.Good);
 					DestroyNoteZero();
 				}
