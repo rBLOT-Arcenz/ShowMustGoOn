@@ -96,7 +96,7 @@ public partial class Fame : Node
 			return 1f;
 		}
 
-		return Inventory.GetStat(UpgradeStat.SpectatorGain);
+		return Inventory.GetStat(UpgradeStat.SpectatorGain) * Inventory.GetStat(UpgradeStat.MusicGain);
 	}
 
 	private float GetPerfectMultiplier(Judgement judgement)

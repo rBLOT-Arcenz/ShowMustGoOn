@@ -80,6 +80,8 @@ public partial class ShopCard : Button
 				return ("Public x" + multiplier.ToString("0.##"));
 			case UpgradeStat.PerfectGain:
 				return ("Perfect x" + multiplier.ToString("0.##"));
+			case UpgradeStat.MusicGain:
+				return ("Public & XP x" + multiplier.ToString("0.##"));
 			default:
 				return "";
 		}
