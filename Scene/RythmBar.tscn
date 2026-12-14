@@ -384,6 +384,7 @@ fmodManager = NodePath("../FmodManager")
 noteSpawn = NodePath("../Note Spawn Anchor")
 noteLine = NodePath("../HitRing")
 musics = Array[ExtResource("7_tc07l")]([ExtResource("8_f5wde"), ExtResource("9_wtuyk"), ExtResource("10_wt157")])
+debugMode = false
 
 [node name="RhythmBarZone" type="ReferenceRect" parent="." unique_id=1622970896]
 offset_left = 150.0

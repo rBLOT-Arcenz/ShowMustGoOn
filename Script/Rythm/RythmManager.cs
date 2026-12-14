@@ -17,6 +17,7 @@ public partial class RythmManager : Node
 	List<NoteMovement> notesToArrive = new List<NoteMovement>();
 	Instruments currentlyPlayerInstrument;
 	double elapsedTimeInCurrentMusic = 0;
+	int currentMusicId = 1;
 	
 	
 	[Export] public Node2D fmodManager;
@@ -28,6 +29,12 @@ public partial class RythmManager : Node
 	[Export] public string noteRessource = "res://Scene/BasicNote.tscn";
 	Godot.Collections.Dictionary<Judgement, float> judgementsTimings;
 	[Export] public Godot.Collections.Array<MusicResource> musics = new Godot.Collections.Array<MusicResource>();
+	Dictionary<int, int> musicLevels = new Dictionary<int, int> 
+	{
+		{1, 1},
+		{2, 3},
+		{3, 5}
+	};
 	[Export] public bool debugMode = true;
 	[Export] public bool useTwoInputs = false;
 	[Export] public string debugNoteResource = "res://Script/Rythm/DebugRythmPlaceholder.tscn";
@@ -43,6 +50,7 @@ public partial class RythmManager : Node
 	{
 		GameEvents.Instance.InstrumentChanged += OnInstrumentChanged;
 		GameEvents.Instance.MusicChanged += ChangeMusic;
+		GameEvents.Instance.MusicianLevelChanged += InstrumentLevelUp;
 		notePackedScene = GD.Load<PackedScene>(noteRessource);
 		debugNotePackedScene = GD.Load<PackedScene>(debugNoteResource);
 		currentMusic = musics[0];
@@ -67,8 +75,35 @@ public partial class RythmManager : Node
 		LaunchMusic();
 	}
 
+	public void InstrumentLevelUp(Instruments instrument, int level)
+	{
+		switch (instrument)
+		{
+			case Instruments.Guitar:
+				fmodManager.Call("ChangeGuitarLevel", musicLevels[currentMusicId] + 1);
+				break;
+			case Instruments.Drums:
+				fmodManager.Call("ChangeDrumsLevel", musicLevels[currentMusicId] + 1);
+				break;
+			case Instruments.Bass:
+				fmodManager.Call("ChangeBassLevel", musicLevels[currentMusicId] + 1);
+				break;
+			case Instruments.Synth:
+				fmodManager.Call("ChangeSynthLevel", musicLevels[currentMusicId] + 1);
+				break;
+
+		}
+	}
+
 	public async void ChangeMusic(int music)
 	{
+		fmodManager.Call("ChangeGuitarLevel", musicLevels[currentMusicId]);
+		fmodManager.Call("ChangeDrumsLevel", musicLevels[currentMusicId]);
+		fmodManager.Call("ChangeBassLevel", musicLevels[currentMusicId]);
+		fmodManager.Call("ChangeSynthLevel", musicLevels[currentMusicId]);
+
+
+		currentMusicId = music;
 		currentTimer = -transitionTimeBetweenMusics[music] - (notesToArrive[notesToArrive.Count - 1].perfectTiming * 1.1) + timeForNoteToReachJudgement;
 		currentSpawnedIndex = 0;
 
