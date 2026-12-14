@@ -42,6 +42,7 @@ public partial class Fame : Node
 		}
 
 		_spectators = new Stat(0f, 0f, Tuning.MaxSpectators);
+		_spectators.ValueChanged += OnSpectatorsChanged;
 	}
 
 	public override void _Process(double delta)
@@ -60,6 +61,14 @@ public partial class Fame : Node
 			case Judgement.Miss:
 				_spectators.Remove(Tuning.SpectatorsLostOnMiss);
 				break;
+		}
+	}
+
+	private void OnSpectatorsChanged(float oldValue, float newValue)
+	{
+		if (GameEvents.Instance != null)
+		{
+			GameEvents.Instance.EmitSpectatorsChanged(newValue);
 		}
 	}
 
