@@ -2,8 +2,16 @@
 
 [ext_resource type="Script" uid="uid://b5wledyaskckd" path="res://Script/UI/MusicianButton.cs" id="1_button"]
 [ext_resource type="PackedScene" uid="uid://domml4xomj1j" path="res://Scene/UI/XpBar.tscn" id="2_xpbar"]
+[ext_resource type="Shader" uid="uid://cnhxodit48nac" path="res://Art/Sprites/Musician/Idle.gdshader" id="3_idle"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_idle"]
+shader = ExtResource("3_idle")
+shader_parameter/sway_pixels = 6.0
+shader_parameter/bob_pixels = 5.0
+shader_parameter/speed = 1.7
 
 [node name="MusicianButton" type="TextureButton" node_paths=PackedStringArray("XpBar")]
+material = SubResource("ShaderMaterial_idle")
 offset_right = 260.0
 offset_bottom = 360.0
 ignore_texture_size = true

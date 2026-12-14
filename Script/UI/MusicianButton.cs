@@ -40,6 +40,15 @@ public partial class MusicianButton : TextureButton
 	{
 		Pressed += OnPressed;
 		ApplyState();
+		PlayIdle();
+	}
+
+	private void PlayIdle()
+	{
+		if (Material is ShaderMaterial idleMaterial)
+		{
+			idleMaterial.SetShaderParameter("is_playing", true);
+		}
 	}
 
 	private void OnPressed()
