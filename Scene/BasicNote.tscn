@@ -1,14 +1,11 @@
 [gd_scene format=3 uid="uid://b6jjw6bj2ani0"]
 
 [ext_resource type="Script" uid="uid://bech6km3rjspo" path="res://Script/Rythm/NoteMovement.cs" id="1_bn16h"]
-[ext_resource type="Texture2D" uid="uid://2ekjygek05rl" path="res://icon.svg" id="1_cyq3y"]
-
-[sub_resource type="CanvasTexture" id="CanvasTexture_t3pr0"]
-diffuse_texture = ExtResource("1_cyq3y")
+[ext_resource type="Texture2D" uid="uid://diq6y8ca7bojb" path="res://Art/UI/RythmBar/UI_Key.png" id="2_bn16h"]
 
 [node name="BasicNote" type="Node2D" unique_id=914980756]
 script = ExtResource("1_bn16h")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1570199808]
-scale = Vector2(0.4, 0.4)
-texture = SubResource("CanvasTexture_t3pr0")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_bn16h")

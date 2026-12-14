@@ -5,6 +5,24 @@ extends Node2D
 @export var goodTimingFmodEmitter : FmodEventEmitter2D
 @export var crowdFmodEmitter : FmodEventEmitter2D
 
+@export var maxCrowdness : int = 10
+@export var spectatorsForMaxCrowdness : float = 1000
+
+var lastCrowdness : int = 0
+
+func _ready() -> void :
+	GameEvents.SpectatorsChanged.connect(OnSpectatorsChanged)
+
+func _exit_tree() -> void :
+	GameEvents.SpectatorsChanged.disconnect(OnSpectatorsChanged)
+
+func OnSpectatorsChanged(spectators: float) -> void :
+	var crowdness : int = clampi(roundi(spectators / spectatorsForMaxCrowdness * maxCrowdness), 0, maxCrowdness)
+	if crowdness == lastCrowdness :
+		return
+	lastCrowdness = crowdness
+	ChangeCrowdness(crowdness)
+
 func PlayPerfectSound() -> void :
 	musicPlayerFmodEmitter.set_parameter("Synchronicity", 1)
 	perfectTimingFmodEmitter.start()
@@ -14,6 +32,9 @@ func PlayGoodSound() -> void :
 
 func ChangeUnlockInstrumentLevel(level : int) -> void :
 	musicPlayerFmodEmitter.set_parameter("Enable Players", level)
+	
+func ChangeCurrentSelectedInstrument(instrument:int) -> void :
+	musicPlayerFmodEmitter.set_parameter("Select_Player", instrument)
 
 func ChangeGuitarLevel(level: int) -> void:
 	musicPlayerFmodEmitter.set_parameter("Guitar_Level", level)
@@ -26,6 +47,7 @@ func ChangeSynthLevel(level: int) -> void:
 	
 func PlayMusic() -> void :
 	musicPlayerFmodEmitter.start()
+	crowdFmodEmitter.start()
 	
 func ChangePlayer(selectplayer: int) -> void :
 	musicPlayerFmodEmitter.set_parameter("Select_Player", selectplayer)

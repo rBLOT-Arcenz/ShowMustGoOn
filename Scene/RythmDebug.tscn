@@ -11,12 +11,12 @@ diffuse_texture = ExtResource("1_bqj7b")
 metadata/_edit_horizontal_guides_ = [-233.0]
 
 [node name="Note Line" type="Sprite2D" parent="." unique_id=416523025]
-position = Vector2(67, 582)
+position = Vector2(67, 950)
 scale = Vector2(0.055, 1)
 texture = SubResource("CanvasTexture_cq1gt")
 
 [node name="Note Spawn Anchor" type="Node2D" parent="." unique_id=78743524]
-position = Vector2(1150, 582)
+position = Vector2(1920, 950)
 rotation = 3.1415927
 
 [node name="RythmManager" type="Node" parent="." unique_id=383354472 node_paths=PackedStringArray("fmodManager", "noteSpawn", "noteLine")]
@@ -27,3 +27,42 @@ noteLine = NodePath("../Note Line")
 debugMusicPath = "res://Sample/Music1/MSC1_RESOURCE.tres"
 
 [node name="FmodManager" parent="." unique_id=477925380 instance=ExtResource("3_g1u7i")]
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1830883491]
+offset_left = 1162.0
+offset_top = 135.0
+offset_right = 1749.0
+offset_bottom = 699.0
+columns = 2
+
+[node name="Guitar" type="Button" parent="GridContainer" unique_id=191145428]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Guitar
+"
+
+[node name="Drums" type="Button" parent="GridContainer" unique_id=302085777]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Drums
+"
+
+[node name="Bass" type="Button" parent="GridContainer" unique_id=1961918851]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Bass
+"
+
+[node name="Synth" type="Button" parent="GridContainer" unique_id=1212820803]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Synth"
+
+[connection signal="pressed" from="GridContainer/Guitar" to="RythmManager" method="ChangeRythm" binds= [0, false]]
+[connection signal="pressed" from="GridContainer/Drums" to="RythmManager" method="ChangeRythm" binds= [1, false]]
+[connection signal="pressed" from="GridContainer/Bass" to="RythmManager" method="ChangeRythm" binds= [2, false]]
+[connection signal="pressed" from="GridContainer/Synth" to="RythmManager" method="ChangeRythm" binds= [3, false]]

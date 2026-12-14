@@ -25,18 +25,6 @@ mouse_filter = 2
 texture = ExtResource("2_bg")
 expand_mode = 1
 
-[node name="IconFrame" type="ColorRect" parent="." unique_id=1730218841]
-visible = false
-layout_mode = 0
-offset_left = -18.5
-offset_top = 9.5
-offset_right = 51.5
-offset_bottom = 79.5
-rotation = 0.7853982
-pivot_offset = Vector2(35, 35)
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
-
 [node name="IconRect" type="TextureRect" parent="." unique_id=650611283]
 layout_mode = 0
 offset_left = -23.0
