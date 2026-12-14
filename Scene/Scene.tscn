@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bajpmp5v21m4e"]
+
+[ext_resource type="Texture2D" uid="uid://4s72vivt4fkf" path="res://Art/Sprites/SP_scene.PNG" id="1_xr0te"]
+
+[node name="Scene" type="Node2D" unique_id=1959257404]
+
+[node name="SpScene" type="Sprite2D" parent="." unique_id=1206097481]
+texture = ExtResource("1_xr0te")
+centered = false

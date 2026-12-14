@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bcv7ccj0sgmgt"]
+
+[ext_resource type="Texture2D" uid="uid://bgwcdsv0uar5j" path="res://Art/UI/RythmBar/UI_RythmBar_Background_Rythm_Rose.png" id="1_txnr5"]
+[ext_resource type="Texture2D" uid="uid://d2x4w6bjavw04" path="res://Art/UI/RythmBar/UI_Key_Line.png" id="1_uafcg"]
+[ext_resource type="PackedScene" uid="uid://cik7ffc2jtp7h" path="res://Scene/FmodManager.tscn" id="2_cvkcg"]
+[ext_resource type="Texture2D" uid="uid://3pl8wl5vtog5" path="res://Art/UI/RythmBar/UI_RythmBar_Background_Rythm_Yellow.png" id="2_meib4"]
+[ext_resource type="Texture2D" uid="uid://cnq7ih3nk0nmy" path="res://Art/UI/RythmBar/UI_RythmBar_Background_Rythm_Blue.png" id="3_feiir"]
+[ext_resource type="Script" uid="uid://bbtlyl0dw324y" path="res://Script/Rythm/RythmManager.cs" id="3_nvtjw"]
+
+[node name="RythmBar" type="Node2D" unique_id=1587697778]
+
+[node name="Background_Pink" type="TextureRect" parent="." unique_id=246238562]
+offset_left = 218.0
+offset_top = 810.0
+offset_right = 1816.0
+offset_bottom = 966.0
+texture = ExtResource("1_txnr5")
+expand_mode = 1
+
+[node name="Background_Yellow" type="TextureRect" parent="." unique_id=90538929]
+offset_left = 139.0
+offset_top = 816.0
+offset_right = 1737.0
+offset_bottom = 972.0
+texture = ExtResource("2_meib4")
+expand_mode = 1
+
+[node name="Background_Blue" type="TextureRect" parent="." unique_id=619989890]
+offset_left = 147.0
+offset_top = 894.0
+offset_right = 1745.0
+offset_bottom = 1050.0
+texture = ExtResource("3_feiir")
+expand_mode = 1
+
+[node name="Backgroud_Black" type="ColorRect" parent="." unique_id=1851400534]
+offset_left = 150.0
+offset_top = 840.0
+offset_right = 1790.0
+offset_bottom = 1020.0
+color = Color(0, 0, 0.09803922, 1)
+
+[node name="Line_Grey" type="ColorRect" parent="." unique_id=1344201268]
+offset_left = 420.0
+offset_top = 927.0
+offset_right = 1790.0
+offset_bottom = 930.0
+color = Color(0.83234054, 0.88880295, 1, 1)
+
+[node name="Note Line" type="Sprite2D" parent="." unique_id=36806094]
+position = Vector2(350, 928)
+texture = ExtResource("1_uafcg")
+
+[node name="Note Spawn Anchor" type="Node2D" parent="." unique_id=887841541]
+position = Vector2(1790, 928)
+rotation = 3.1415927
+
+[node name="FmodManager" parent="." unique_id=477925380 instance=ExtResource("2_cvkcg")]
+
+[node name="RythmManager" type="Node" parent="." unique_id=642756938 node_paths=PackedStringArray("fmodManager", "noteSpawn", "noteLine")]
+script = ExtResource("3_nvtjw")
+fmodManager = NodePath("../FmodManager")
+noteSpawn = NodePath("../Note Spawn Anchor")
+noteLine = NodePath("../Note Line")
+debugMusicPath = "res://Sample/Music1/MSC1_RESOURCE.tres"
+
+[node name="RhythmBarZone" type="ReferenceRect" parent="." unique_id=1622970896]
+offset_left = 150.0
+offset_top = 840.0
+offset_right = 1790.0
+offset_bottom = 1020.0

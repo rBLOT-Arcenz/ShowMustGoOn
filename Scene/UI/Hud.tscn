@@ -68,23 +68,20 @@ offset_top = -10.0
 offset_right = 289.0
 texture = ExtResource("10_pubbg")
 
-[node name="IconFrame" parent="Root/StatsBar/PublicCounter" index="1" unique_id=1730218841]
-visible = true
-
-[node name="IconRect" parent="Root/StatsBar/PublicCounter" index="2" unique_id=650611283]
+[node name="IconRect" parent="Root/StatsBar/PublicCounter" index="1" unique_id=650611283]
 offset_left = -24.0
 offset_top = 7.0
 offset_right = 62.0
 offset_bottom = 93.0
 
-[node name="TitleTag" parent="Root/StatsBar/PublicCounter" index="3" unique_id=328672653]
+[node name="TitleTag" parent="Root/StatsBar/PublicCounter" index="2" unique_id=328672653]
 offset_left = 63.0
 offset_top = -5.0
 offset_right = 149.0
 offset_bottom = 19.0
 texture = ExtResource("11_pubtitle")
 
-[node name="ValueLabel" parent="Root/StatsBar/PublicCounter" index="4" unique_id=1921886858]
+[node name="ValueLabel" parent="Root/StatsBar/PublicCounter" index="3" unique_id=1921886858]
 offset_left = 56.0
 offset_top = 17.0
 offset_right = 256.0
