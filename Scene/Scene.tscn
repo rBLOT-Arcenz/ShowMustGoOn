@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://dsigj45c74msh" path="res://Art/Sprites/Sp_speaker/Sp_speaker_right.PNG" id="18_speaker_right"]
 [ext_resource type="Texture2D" uid="uid://qhk8g06vc7es" path="res://Art/Sprites/Sp_speaker/Sp_speaker_top.PNG" id="19_speaker_top"]
 [ext_resource type="Script" uid="uid://kbyw3xr7ql86" path="res://Script/UI/HitFeedback.cs" id="20_hitfb"]
+[ext_resource type="PackedScene" uid="uid://moi4a0q61rry" path="res://Scene/UI/MusicianHoverPanel.tscn" id="21_hoverpanel"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_neon"]
 shader = ExtResource("16_neon")
@@ -580,3 +581,6 @@ offset_right = 1404.0
 offset_bottom = 699.0
 texture_normal = ExtResource("2_drhhl")
 Instrument = 2
+
+[node name="MusicianHoverPanel" parent="." node_paths=PackedStringArray("Musicians") instance=ExtResource("21_hoverpanel")]
+Musicians = [NodePath("../MusicianButton_guitarist"), NodePath("../MusicianButton_drum"), NodePath("../MusicianButton_bassist"), NodePath("../MusicianButton_synthe")]

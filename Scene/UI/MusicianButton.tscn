@@ -3,17 +3,24 @@
 [ext_resource type="Script" uid="uid://b5wledyaskckd" path="res://Script/UI/MusicianButton.cs" id="1_button"]
 [ext_resource type="PackedScene" uid="uid://domml4xomj1j" path="res://Scene/UI/XpBar.tscn" id="2_xpbar"]
 [ext_resource type="Shader" uid="uid://cnhxodit48nac" path="res://Art/Sprites/Musician/Idle.gdshader" id="3_idle"]
+[ext_resource type="Script" uid="uid://c71rk0cag0iog" path="res://Script/UI/HoverScale.cs" id="4_hover"]
+[ext_resource type="Script" uid="uid://c31ggqa0u41i1" path="res://Script/UI/MusicianOutline.cs" id="5_outline"]
+[ext_resource type="Resource" uid="uid://dmcqxotm3mqde" path="res://Data/Band/BandLook.tres" id="6_look"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_idle"]
+resource_local_to_scene = true
 shader = ExtResource("3_idle")
 shader_parameter/sway_pixels = 6.0
 shader_parameter/bob_pixels = 5.0
 shader_parameter/speed = 1.7
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 0.0
 
 [node name="MusicianButton" type="TextureButton" node_paths=PackedStringArray("XpBar")]
 material = SubResource("ShaderMaterial_idle")
 offset_right = 260.0
 offset_bottom = 360.0
+pivot_offset_ratio = Vector2(0.5, 1)
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("1_button")
@@ -24,3 +31,12 @@ offset_left = 44.0
 offset_top = 335.0
 offset_right = 215.0
 offset_bottom = 355.0
+
+[node name="HoverScale" type="Node" parent="." node_paths=PackedStringArray("Target")]
+script = ExtResource("4_hover")
+Target = NodePath("..")
+
+[node name="Outline" type="Node" parent="." node_paths=PackedStringArray("Musician")]
+script = ExtResource("5_outline")
+Musician = NodePath("..")
+Look = ExtResource("6_look")

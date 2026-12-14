@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="BandLook" format=3 uid="uid://dmcqxotm3mqde"]
+
+[ext_resource type="Script" uid="uid://01ploou0hsyp" path="res://Script/Band/BandLook.cs" id="1_look"]
+[ext_resource type="Script" uid="uid://biv586gb6hbmu" path="res://Script/Band/MusicianLook.cs" id="2_musician"]
+[ext_resource type="Texture2D" uid="uid://2o445qwc614a" path="res://Art/Sprites/Musician/Splash/SP_splash_placeholder.png" id="3_splash"]
+
+[sub_resource type="Resource" id="Resource_Guitar"]
+script = ExtResource("2_musician")
+DisplayName = "GUITARE ELECTRIQUE"
+Color = Color(1, 0.11, 0.17, 1)
+Splash = ExtResource("3_splash")
+
+[sub_resource type="Resource" id="Resource_Drums"]
+script = ExtResource("2_musician")
+DisplayName = "BATTERIE"
+Color = Color(0.9372549, 0.90588236, 0.12156863, 1)
+Splash = ExtResource("3_splash")
+
+[sub_resource type="Resource" id="Resource_Bass"]
+script = ExtResource("2_musician")
+DisplayName = "BASSE ELECTRIQUE"
+Color = Color(0.64, 0.4, 1, 1)
+Splash = ExtResource("3_splash")
+
+[sub_resource type="Resource" id="Resource_Synth"]
+script = ExtResource("2_musician")
+DisplayName = "SYNTHETISEUR RETRO"
+Color = Color(0.16, 1, 0.28, 1)
+Splash = ExtResource("3_splash")
+
+[resource]
+script = ExtResource("1_look")
+Musicians = Dictionary[int, ExtResource("2_musician")]({
+0: SubResource("Resource_Guitar"),
+1: SubResource("Resource_Drums"),
+2: SubResource("Resource_Bass"),
+3: SubResource("Resource_Synth")
+})

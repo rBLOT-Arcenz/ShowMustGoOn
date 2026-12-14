@@ -20,10 +20,13 @@
 [ext_resource type="Script" uid="uid://cd0ldk0ydm6gx" path="res://Script/Band/BandManager.cs" id="17_ilbig"]
 [ext_resource type="Resource" uid="uid://cyvbg3hp02isv" path="res://Data/Band/BandTuning.tres" id="18_kfjtm"]
 [ext_resource type="Script" uid="uid://cgvl0ebic6jjv" path="res://Script/Band/MusicManager.cs" id="20_musmgr"]
+[ext_resource type="PackedScene" uid="uid://c5kqkmnbegw6l" path="res://Scene/UI/ComboSplash.tscn" id="21_splash"]
 
 [node name="Game" type="Node2D" unique_id=818771416]
 
 [node name="Scene" parent="." unique_id=1959257404 instance=ExtResource("1_ilbig")]
+
+[node name="ComboSplash" parent="." instance=ExtResource("21_splash")]
 
 [node name="Combo" type="Node" parent="." unique_id=350403554]
 script = ExtResource("7_combo")
