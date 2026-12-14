@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bech6km3rjspo" path="res://Script/Rythm/NoteMovement.cs" id="1_bn16h"]
 [ext_resource type="Texture2D" uid="uid://diq6y8ca7bojb" path="res://Art/UI/RythmBar/UI_Key.png" id="2_bn16h"]
+[ext_resource type="Script" uid="uid://bspv2prrixjku" path="res://Script/UI/Spinner.cs" id="3_6fyut"]
+[ext_resource type="Texture2D" uid="uid://cfay4ui5e5wrd" path="res://Art/UI/RythmBar/UI_Key_Outline.png" id="4_3xllb"]
+[ext_resource type="Script" uid="uid://ds88ejc3k3m5k" path="res://Script/UI/NoteOutline.cs" id="5_3xllb"]
 
 [node name="BasicNote" type="Node2D" unique_id=914980756]
 script = ExtResource("1_bn16h")
@@ -9,3 +12,10 @@ script = ExtResource("1_bn16h")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1570199808]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_bn16h")
+script = ExtResource("3_6fyut")
+
+[node name="Outline" type="Sprite2D" parent="Sprite2D" unique_id=1359080555 node_paths=PackedStringArray("Note")]
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("4_3xllb")
+script = ExtResource("5_3xllb")
+Note = NodePath("../..")

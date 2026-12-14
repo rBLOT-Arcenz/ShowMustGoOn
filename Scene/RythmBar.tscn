@@ -10,8 +10,312 @@
 [ext_resource type="Resource" uid="uid://qusilx3i8li6" path="res://Sample/Music1/MSC1_RESOURCE.tres" id="8_f5wde"]
 [ext_resource type="Resource" uid="uid://jjcueb32axly" path="res://Sample/Music2/MSC2_RESOURCE.tres" id="9_wtuyk"]
 [ext_resource type="Resource" uid="uid://ufaf0f7tsfxx" path="res://Sample/Music3/MSC3_RESOURCE.tres" id="10_wt157"]
+[ext_resource type="Texture2D" uid="uid://cb5eigfdmd5lo" path="res://Art/UI/RythmBar/UI_Key_Line_White.png" id="4_meib4"]
+[ext_resource type="Script" uid="uid://kbyw3xr7ql86" path="res://Script/UI/HitFeedback.cs" id="5_hitfb"]
+[ext_resource type="Script" uid="uid://bspv2prrixjku" path="res://Script/UI/Spinner.cs" id="6_ytbik"]
+[ext_resource type="Script" uid="uid://frtymoeri6v6" path="res://Script/UI/BarShake.cs" id="10_tc07l"]
+[ext_resource type="Script" uid="uid://caxxauwlfwyag" path="res://Script/UI/RingPress.cs" id="11_rp"]
+[ext_resource type="Script" uid="uid://biolc6hhhocgi" path="res://Script/UI/NoteBurstSpawner.cs" id="12_nb"]
+[ext_resource type="PackedScene" uid="uid://b68axfvt7evo" path="res://Scene/NoteBurst.tscn" id="13_sc"]
+
+[sub_resource type="Animation" id="Animation_feiir"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitRing:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HitRing:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HitRing:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HitRing/Ring:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HitRing/Ring/Flash:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("RingWave:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("RingWave:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_good1"]
+resource_name = "good"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitRing:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.15, 1.15), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HitRing:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.7853982]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HitRing/Ring/Flash:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.101960786, 1, 1, 1), Color(0.101960786, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RingWave:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.5, 1.5)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("RingWave:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.101960786, 1, 1, 0.9), Color(0.101960786, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_miss1"]
+resource_name = "miss"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitRing/Ring:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.1, 0.16, 0.22),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-14, 0), Vector2(12, 0), Vector2(-6, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HitRing:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.4509804, 0.4509804, 0.4509804, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_perf1"]
+resource_name = "perfect"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitRing:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.35, 1.35), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HitRing:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.7853982]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HitRing/Ring/Flash:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.9372549, 0.90588236, 0.12156863, 1), Color(0.9372549, 0.90588236, 0.12156863, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RingWave:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.9, 1.9)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("RingWave:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.9372549, 0.90588236, 0.12156863, 0.9), Color(0.9372549, 0.90588236, 0.12156863, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ytbik"]
+_data = {
+&"RESET": SubResource("Animation_feiir"),
+&"good": SubResource("Animation_good1"),
+&"miss": SubResource("Animation_miss1"),
+&"perfect": SubResource("Animation_perf1")
+}
+
+[sub_resource type="Animation" id="P_r"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitRing/Ring:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="P_p"]
+resource_name = "press"
+length = 0.12
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitRing/Ring:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.84, 0.84), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="P_l"]
+_data = {
+&"RESET": SubResource("P_r"),
+&"press": SubResource("P_p")
+}
 
 [node name="RythmBar" type="Node2D" unique_id=1587697778]
+
+[node name="HitAnimations" type="AnimationPlayer" parent="." unique_id=750062017]
+libraries/ = SubResource("AnimationLibrary_ytbik")
+
+[node name="HitFeedback" type="Node" parent="." unique_id=92290423 node_paths=PackedStringArray("Animations")]
+script = ExtResource("5_hitfb")
+Animations = NodePath("../HitAnimations")
 
 [node name="Background_Pink" type="TextureRect" parent="." unique_id=246238562]
 offset_left = 218.0
@@ -37,23 +341,36 @@ offset_bottom = 1050.0
 texture = ExtResource("3_feiir")
 expand_mode = 1
 
-[node name="Backgroud_Black" type="ColorRect" parent="." unique_id=1851400534]
+[node name="Background_Black" type="ColorRect" parent="." unique_id=1851400534]
 offset_left = 150.0
 offset_top = 840.0
 offset_right = 1790.0
 offset_bottom = 1020.0
-color = Color(0, 0, 0.09803922, 1)
+color = Color(0.09411765, 0.02745098, 0.101960786, 1)
 
 [node name="Line_Grey" type="ColorRect" parent="." unique_id=1344201268]
 offset_left = 420.0
 offset_top = 927.0
 offset_right = 1790.0
 offset_bottom = 930.0
-color = Color(0.83234054, 0.88880295, 1, 1)
+color = Color(0.45490196, 0.41568628, 0.4627451, 1)
 
-[node name="Note Line" type="Sprite2D" parent="." unique_id=36806094]
+[node name="RingWave" type="Sprite2D" parent="." unique_id=497126787]
+modulate = Color(1, 1, 1, 0)
 position = Vector2(350, 928)
+texture = ExtResource("4_meib4")
+script = ExtResource("6_ytbik")
+
+[node name="HitRing" type="Sprite2D" parent="." unique_id=36806094]
+position = Vector2(350, 928)
+
+[node name="Ring" type="Sprite2D" parent="HitRing" unique_id=638669067]
 texture = ExtResource("1_uafcg")
+script = ExtResource("6_ytbik")
+
+[node name="Flash" type="Sprite2D" parent="HitRing/Ring" unique_id=576393216]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("4_meib4")
 
 [node name="Note Spawn Anchor" type="Node2D" parent="." unique_id=887841541]
 position = Vector2(1790, 928)
@@ -65,7 +382,7 @@ rotation = 3.1415927
 script = ExtResource("3_nvtjw")
 fmodManager = NodePath("../FmodManager")
 noteSpawn = NodePath("../Note Spawn Anchor")
-noteLine = NodePath("../Note Line")
+noteLine = NodePath("../HitRing")
 musics = Array[ExtResource("7_tc07l")]([ExtResource("8_f5wde"), ExtResource("9_wtuyk"), ExtResource("10_wt157")])
 debugMode = false
 
@@ -74,3 +391,20 @@ offset_left = 150.0
 offset_top = 840.0
 offset_right = 1790.0
 offset_bottom = 1020.0
+
+[node name="BarShake" type="Node" parent="." unique_id=2038842109 node_paths=PackedStringArray("Target")]
+script = ExtResource("10_tc07l")
+Target = NodePath("..")
+metadata/_custom_type_script = "uid://frtymoeri6v6"
+
+[node name="PressAnimations" type="AnimationPlayer" parent="." unique_id=1630851007]
+libraries/ = SubResource("P_l")
+
+[node name="RingPress" type="Node" parent="." unique_id=211604161 node_paths=PackedStringArray("Animations")]
+script = ExtResource("11_rp")
+Animations = NodePath("../PressAnimations")
+
+[node name="NoteBurstSpawner" type="Node2D" parent="." unique_id=224027712 node_paths=PackedStringArray("NotesParent")]
+script = ExtResource("12_nb")
+BurstScene = ExtResource("13_sc")
+NotesParent = NodePath("../Note Spawn Anchor")

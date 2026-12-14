@@ -4,12 +4,15 @@
 [ext_resource type="Script" uid="uid://bk2wgcpq3bqvv" path="res://FmodManager.gd" id="1_p7yxd"]
 [ext_resource type="FmodBank" uid="uid://cmddxojbehrdl" path="res://banks/Desktop/Master.bank" id="2_p7yxd"]
 
-[node name="FmodManager" type="Node2D" unique_id=477925380 node_paths=PackedStringArray("musicPlayerFmodEmitter", "perfectTimingFmodEmitter", "goodTimingFmodEmitter", "crowdFmodEmitter")]
+[node name="FmodManager" type="Node2D" unique_id=477925380 node_paths=PackedStringArray("musicPlayerFmodEmitter", "perfectTimingFmodEmitter", "crowdFmodEmitter", "selectDrummer", "selectSynth", "selectBassist", "selectGuitarist")]
 script = ExtResource("1_p7yxd")
 musicPlayerFmodEmitter = NodePath("MusicEmitter")
 perfectTimingFmodEmitter = NodePath("CompetenceUnlockable")
-goodTimingFmodEmitter = NodePath("")
 crowdFmodEmitter = NodePath("CrowdFmodEmitter")
+selectDrummer = NodePath("SelectDrummer")
+selectSynth = NodePath("SelectSynth")
+selectBassist = NodePath("SelectBassist")
+selectGuitarist = NodePath("SelectGuitarist")
 
 [node name="FmodListener2D" type="FmodListener2D" parent="." unique_id=1635994401]
 
