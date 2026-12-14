@@ -1,44 +1,95 @@
 [gd_scene format=3 uid="uid://baqk05mltco40"]
 
+[ext_resource type="PackedScene" uid="uid://cik7ffc2jtp7h" path="res://Scene/FmodManager.tscn" id="1_bxrg2"]
+[ext_resource type="Texture2D" uid="uid://63en5un52s16" path="res://Art/Reference/BakcgroundMockup.png" id="1_ilbig"]
 [ext_resource type="Script" uid="uid://by7u52ns5ctmr" path="res://Script/Economy/Fame.cs" id="1_ou18a"]
 [ext_resource type="Script" uid="uid://c646pgpefu6s8" path="res://Script/Economy/Money.cs" id="2_mopgc"]
 [ext_resource type="Script" uid="uid://c4qlpjq3tybva" path="res://Script/Debug/DebugEconomyLabel.cs" id="3_ivtx6"]
 [ext_resource type="Script" uid="uid://dep6v3vpana44" path="res://Script/Debug/DebugRhythmInput.cs" id="4_dbgin"]
 [ext_resource type="Texture2D" uid="uid://2ekjygek05rl" path="res://icon.svg" id="5_icon"]
 [ext_resource type="Script" uid="uid://bbtlyl0dw324y" path="res://Script/Rythm/RythmManager.cs" id="6_rythm"]
+[ext_resource type="Script" uid="uid://do3fdcwdtucf4" path="res://Script/Economy/Combo.cs" id="7_combo"]
+[ext_resource type="Script" uid="uid://biwc4poghbpsj" path="res://Script/Upgrades/Shop.cs" id="8_shop"]
+[ext_resource type="Script" uid="uid://bi6j3qfhcfpow" path="res://Script/Upgrades/Upgrade.cs" id="9_upgrade"]
+[ext_resource type="Script" uid="uid://c4rswv533hdv8" path="res://Script/Debug/DebugShopInput.cs" id="10_dbgshop"]
+[ext_resource type="Resource" uid="uid://7xxogxj7yhwo" path="res://Data/Upgrades/Fame.tres" id="11_fame"]
+[ext_resource type="Resource" uid="uid://btkepwaw3pnv6" path="res://Data/Upgrades/Perfect.tres" id="12_perfect"]
+[ext_resource type="Resource" uid="uid://bho2meiutt1ke" path="res://Data/Upgrades/Musicians.tres" id="13_musicians"]
+[ext_resource type="PackedScene" uid="uid://bywte57aq6arf" path="res://Scene/UI/Hud.tscn" id="14_hud"]
+[ext_resource type="Script" uid="uid://ceygigthhal30" path="res://Script/Upgrades/UpgradeInventory.cs" id="15_inventory"]
+[ext_resource type="Resource" uid="uid://buimbts8v6xy7" path="res://Data/Economy/EconomyTuning.tres" id="16_tuning"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_line"]
 diffuse_texture = ExtResource("5_icon")
 
 [node name="Game" type="Node2D" unique_id=818771416]
 
-[node name="Fame" type="Node" parent="." unique_id=1706539949]
+[node name="BakcgroundMockup" type="Sprite2D" parent="." unique_id=488247957]
+texture = ExtResource("1_ilbig")
+centered = false
+
+[node name="FmodManager" parent="." unique_id=477925380 instance=ExtResource("1_bxrg2")]
+
+[node name="Combo" type="Node" parent="." unique_id=350403554]
+script = ExtResource("7_combo")
+Tuning = ExtResource("16_tuning")
+
+[node name="UpgradeInventory" type="Node" parent="." unique_id=953812610]
+script = ExtResource("15_inventory")
+
+[node name="Fame" type="Node" parent="." unique_id=1706539949 node_paths=PackedStringArray("Inventory")]
 script = ExtResource("1_ou18a")
+Tuning = ExtResource("16_tuning")
+Inventory = NodePath("../UpgradeInventory")
 
 [node name="Money" type="Node" parent="." unique_id=1238034997 node_paths=PackedStringArray("Fame")]
 script = ExtResource("2_mopgc")
+Tuning = ExtResource("16_tuning")
 Fame = NodePath("../Fame")
 
-[node name="DebugEconomyLabel" type="Label" parent="." unique_id=923845387 node_paths=PackedStringArray("Fame", "Money")]
-offset_left = 16.0
-offset_top = 16.0
+[node name="Shop" type="Node" parent="." unique_id=731549256 node_paths=PackedStringArray("Money", "Inventory")]
+script = ExtResource("8_shop")
+Money = NodePath("../Money")
+Inventory = NodePath("../UpgradeInventory")
+Upgrades = Array[ExtResource("9_upgrade")]([ExtResource("11_fame"), ExtResource("12_perfect"), ExtResource("13_musicians")])
+
+[node name="DebugEconomyLabel" type="Label" parent="." unique_id=923845387 node_paths=PackedStringArray("Fame", "Money", "Combo", "Inventory")]
+offset_left = 1480.0
+offset_top = 20.0
+offset_right = 1900.0
+offset_bottom = 140.0
 script = ExtResource("3_ivtx6")
 Fame = NodePath("../Fame")
 Money = NodePath("../Money")
+Combo = NodePath("../Combo")
+Inventory = NodePath("../UpgradeInventory")
 
 [node name="DebugRhythmInput" type="Node" parent="." unique_id=1371530720]
 script = ExtResource("4_dbgin")
 
+[node name="DebugShopInput" type="Node" parent="." unique_id=36244547 node_paths=PackedStringArray("Shop", "Inventory")]
+script = ExtResource("10_dbgshop")
+Shop = NodePath("../Shop")
+Inventory = NodePath("../UpgradeInventory")
+
 [node name="Note Line" type="Sprite2D" parent="." unique_id=2087852978]
-position = Vector2(67, 582)
+position = Vector2(589, 928)
 scale = Vector2(0.055, 1)
 texture = SubResource("CanvasTexture_line")
 
 [node name="Note Spawn Anchor" type="Node2D" parent="." unique_id=1512323431]
-position = Vector2(1150, 582)
+position = Vector2(1672, 928)
 rotation = 3.1415927
 
-[node name="RythmManager" type="Node" parent="." unique_id=1041691751 node_paths=PackedStringArray("noteSpawn", "noteLine")]
+[node name="RythmManager" type="Node" parent="." unique_id=1041691751 node_paths=PackedStringArray("fmodManager", "noteSpawn", "noteLine")]
 script = ExtResource("6_rythm")
+fmodManager = NodePath("../FmodManager")
 noteSpawn = NodePath("../Note Spawn Anchor")
 noteLine = NodePath("../Note Line")
+debugMusicPath = "res://Sample/Music1/MSC1_RESOURCE.tres"
+
+[node name="Hud" parent="." unique_id=398687034 node_paths=PackedStringArray("Money", "Fame", "Shop", "Inventory") instance=ExtResource("14_hud")]
+Money = NodePath("../Money")
+Fame = NodePath("../Fame")
+Shop = NodePath("../Shop")
+Inventory = NodePath("../UpgradeInventory")

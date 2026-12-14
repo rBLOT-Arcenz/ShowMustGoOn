@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://btkepwaw3pnv6"]
+
+[ext_resource type="Script" uid="uid://bkf386tk7lhb4" path="res://Script/Upgrades/UpgradeLevel.cs" id="1_level"]
+[ext_resource type="Script" uid="uid://bi6j3qfhcfpow" path="res://Script/Upgrades/Upgrade.cs" id="2_upgrade"]
+
+[sub_resource type="Resource" id="Resource_lvl01"]
+script = ExtResource("1_level")
+Cost = 1440.0
+Multiplier = 4.0
+
+[sub_resource type="Resource" id="Resource_lvl02"]
+script = ExtResource("1_level")
+Cost = 2520.0
+Multiplier = 6.0
+
+[sub_resource type="Resource" id="Resource_lvl03"]
+script = ExtResource("1_level")
+Cost = 4400.0
+Multiplier = 8.0
+
+[sub_resource type="Resource" id="Resource_lvl04"]
+script = ExtResource("1_level")
+Cost = 7700.0
+Multiplier = 10.0
+
+[sub_resource type="Resource" id="Resource_lvl05"]
+script = ExtResource("1_level")
+Cost = 13500.0
+Multiplier = 12.0
+
+[sub_resource type="Resource" id="Resource_lvl06"]
+script = ExtResource("1_level")
+Cost = 23600.0
+Multiplier = 14.0
+
+[sub_resource type="Resource" id="Resource_lvl07"]
+script = ExtResource("1_level")
+Cost = 41400.0
+Multiplier = 16.0
+
+[sub_resource type="Resource" id="Resource_lvl08"]
+script = ExtResource("1_level")
+Cost = 72400.0
+Multiplier = 18.0
+
+[sub_resource type="Resource" id="Resource_lvl09"]
+script = ExtResource("1_level")
+Cost = 127000.0
+Multiplier = 20.0
+
+[sub_resource type="Resource" id="Resource_lvl10"]
+script = ExtResource("1_level")
+Cost = 222000.0
+Multiplier = 22.0
+
+[resource]
+script = ExtResource("2_upgrade")
+DisplayName = "Perfect"
+Description = "Les notes Perfect attirent encore plus de public."
+Target = 3
+BaseMultiplier = 2.0
+Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03"), SubResource("Resource_lvl04"), SubResource("Resource_lvl05"), SubResource("Resource_lvl06"), SubResource("Resource_lvl07"), SubResource("Resource_lvl08"), SubResource("Resource_lvl09"), SubResource("Resource_lvl10")])

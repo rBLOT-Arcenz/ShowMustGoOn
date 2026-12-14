@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EconomyTuning" format=3 uid="uid://buimbts8v6xy7"]
+
+[ext_resource type="Script" uid="uid://bpy34aa8twjrf" path="res://Script/Economy/ComboTier.cs" id="1_cxuy7"]
+[ext_resource type="Script" uid="uid://duf8rkknxq1ad" path="res://Script/Economy/EconomyTuning.cs" id="2_uy54x"]
+
+[sub_resource type="Resource" id="Resource_tier0"]
+script = ExtResource("1_cxuy7")
+
+[sub_resource type="Resource" id="Resource_tier1"]
+script = ExtResource("1_cxuy7")
+Threshold = 5
+Multiplier = 2.0
+Label = "WOW !"
+
+[sub_resource type="Resource" id="Resource_tier2"]
+script = ExtResource("1_cxuy7")
+Threshold = 10
+Multiplier = 3.0
+Label = "IT ROCKS !"
+
+[sub_resource type="Resource" id="Resource_tier3"]
+script = ExtResource("1_cxuy7")
+Threshold = 20
+Multiplier = 5.0
+Label = "LOVE YOU !"
+
+[resource]
+script = ExtResource("2_uy54x")
+ComboTiers = Array[ExtResource("1_cxuy7")]([SubResource("Resource_tier0"), SubResource("Resource_tier1"), SubResource("Resource_tier2"), SubResource("Resource_tier3")])
+metadata/_custom_type_script = "uid://duf8rkknxq1ad"

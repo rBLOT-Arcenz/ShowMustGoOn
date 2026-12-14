@@ -4,51 +4,61 @@ namespace ShowMustGoOn.Economy;
 
 public partial class Money : Node
 {
-    [Export] public Fame Fame { get; set; }
+	[Export] public EconomyTuning Tuning { get; private set; }
+	[Export] public Fame Fame { get; private set; }
 
-    [Export] public float IncomePerSpectatorPerSecond { get; set; } = 0.1f;
+	private Stat _balance;
 
-    public Stat Balance { get; private set; }
+	public IReadOnlyStat Balance { get { return _balance; } }
 
-    public override void _Ready()
-    {
-        Balance = new Stat();
-        if (Fame == null)
-        {
-            GD.PushError("Fame is null");
-        }
-    }
+	public override void _Ready()
+	{
+		if (Tuning == null)
+		{
+			GD.PushError("Tuning is null, creating one...");
+			Tuning = new EconomyTuning();
+		}
 
-    public override void _Process(double delta)
-    {
-        if (Fame == null)
-        {
-            return;
-        }
+		_balance = new Stat(0f, 0f, Tuning.MaxMoney);
+		if (Fame == null)
+		{
+			GD.PushError("Fame is null");
+		}
+	}
 
-        float deltaFloat = (float)delta;
-        Balance.Add(Fame.Spectators.Value * IncomePerSpectatorPerSecond * GetMultiplier() * deltaFloat);
-    }
+	public override void _Process(double delta)
+	{
+		if (Fame == null)
+		{
+			return;
+		}
 
-    public bool TrySpend(float amount)
-    {
-        if (amount < 0)
-        {
-            return false;
-        }
+		_balance.Add(GetIncomePerSecond() * (float)delta);
+	}
 
-        if (Balance.Value < amount)
-        {
-            return false;
-        }
+	public bool TrySpend(float amount)
+	{
+		if (amount < 0)
+		{
+			return false;
+		}
 
-        Balance.Remove(amount);
-        return  true;
-    }
+		if (_balance.Value < amount)
+		{
+			return false;
+		}
 
-    //TODO : Multiplier
-    private float GetMultiplier()
-    {
-        return 1.0f;
-    }
+		_balance.Remove(amount);
+		return true;
+	}
+
+	public float GetIncomePerSecond()
+	{
+		if (Fame == null)
+		{
+			return 0f;
+		}
+
+		return Fame.Spectators.Value * Tuning.IncomePerSpectatorPerSecond;
+	}
 }

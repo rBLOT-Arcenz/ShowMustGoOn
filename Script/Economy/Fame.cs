@@ -1,29 +1,27 @@
-using System;
 using Godot;
 using ShowMustGoOn.Core;
+using ShowMustGoOn.Upgrades;
 
 namespace ShowMustGoOn.Economy;
 
 public partial class Fame : Node
 {
-	[Export] public float PerfectGain { get; set; } = 3f;
-	[Export] public float GoodGain { get; set; } = 1f;
-	[Export] public float MissLoss { get; set; } = 0f;
+	[Export] public EconomyTuning Tuning { get; private set; }
+	[Export] public UpgradeInventory Inventory { get; private set; }
 
-	[Export] public float DecayRatePerSecond { get; set; } = 0.1f;
+	private Stat _spectators;
 
-	public Stat Spectators { get; private set; }
+	public IReadOnlyStat Spectators { get { return _spectators; } }
 
-	public override void _Ready()
+	public override void _EnterTree()
 	{
-		Spectators = new Stat();
 		if (GameEvents.Instance != null)
 		{
-			GameEvents.Instance.NoteJudged += OnNoteJudged;
+			GameEvents.Instance.NoteScored += OnNoteScored;
 		}
 		else
 		{
-			GD.PushError("Fame: GameEvents.Instance is null, NoteJudged not connected");
+			GD.PushError("Fame: GameEvents.Instance is null, NoteScored not connected");
 		}
 	}
 
@@ -31,33 +29,57 @@ public partial class Fame : Node
 	{
 		if (GameEvents.Instance != null)
 		{
-			GameEvents.Instance.NoteJudged -= OnNoteJudged;
+			GameEvents.Instance.NoteScored -= OnNoteScored;
 		}
+	}
+
+	public override void _Ready()
+	{
+		if (Tuning == null)
+		{
+			GD.PushError("Tuning is null, creating one...");
+			Tuning = new EconomyTuning();
+		}
+
+		_spectators = new Stat(0f, 0f, Tuning.MaxSpectators);
 	}
 
 	public override void _Process(double delta)
 	{
-		float deltaFloat = (float)delta;
-		Spectators.Remove(Spectators.Value * DecayRatePerSecond * deltaFloat);
-		if (Spectators.Value < 1)
-		{
-			Spectators.Set(0);
-		}
+		_spectators.Set(_spectators.Value * Mathf.Pow(Tuning.RetentionPerSecond, (float)delta));
 	}
 
-	private void OnNoteJudged(Judgement judgement)
+	private void OnNoteScored(Judgement judgement, float comboMultiplier)
 	{
 		switch (judgement)
 		{
 			case Judgement.Perfect:
-				Spectators.Add(PerfectGain);
-				break;
 			case Judgement.Good:
-				Spectators.Add(GoodGain);
+				_spectators.Add(comboMultiplier * GetSpectatorMultiplier() * GetPerfectMultiplier(judgement));
 				break;
 			case Judgement.Miss:
-				Spectators.Remove(MissLoss);
+				_spectators.Remove(Tuning.SpectatorsLostOnMiss);
 				break;
 		}
+	}
+
+	private float GetSpectatorMultiplier()
+	{
+		if (Inventory == null)
+		{
+			return 1f;
+		}
+
+		return Inventory.GetStat(UpgradeStat.SpectatorGain);
+	}
+
+	private float GetPerfectMultiplier(Judgement judgement)
+	{
+		if (Inventory == null || judgement != Judgement.Perfect)
+		{
+			return 1f;
+		}
+
+		return Inventory.GetStat(UpgradeStat.PerfectGain);
 	}
 }
