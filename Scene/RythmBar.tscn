@@ -6,6 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://3pl8wl5vtog5" path="res://Art/UI/RythmBar/UI_RythmBar_Background_Rythm_Yellow.png" id="2_meib4"]
 [ext_resource type="Texture2D" uid="uid://cnq7ih3nk0nmy" path="res://Art/UI/RythmBar/UI_RythmBar_Background_Rythm_Blue.png" id="3_feiir"]
 [ext_resource type="Script" uid="uid://bbtlyl0dw324y" path="res://Script/Rythm/RythmManager.cs" id="3_nvtjw"]
+[ext_resource type="Script" uid="uid://cgnctwe4erncm" path="res://Script/Rythm/MusicResource.cs" id="7_tc07l"]
+[ext_resource type="Resource" uid="uid://qusilx3i8li6" path="res://Sample/Music1/MSC1_RESOURCE.tres" id="8_f5wde"]
+[ext_resource type="Resource" uid="uid://jjcueb32axly" path="res://Sample/Music2/MSC2_RESOURCE.tres" id="9_wtuyk"]
+[ext_resource type="Resource" uid="uid://ufaf0f7tsfxx" path="res://Sample/Music3/MSC3_RESOURCE.tres" id="10_wt157"]
 
 [node name="RythmBar" type="Node2D" unique_id=1587697778]
 
@@ -62,7 +66,7 @@ script = ExtResource("3_nvtjw")
 fmodManager = NodePath("../FmodManager")
 noteSpawn = NodePath("../Note Spawn Anchor")
 noteLine = NodePath("../Note Line")
-debugMusicPath = "res://Sample/Music1/MSC1_RESOURCE.tres"
+musics = Array[ExtResource("7_tc07l")]([ExtResource("8_f5wde"), ExtResource("9_wtuyk"), ExtResource("10_wt157")])
 
 [node name="RhythmBarZone" type="ReferenceRect" parent="." unique_id=1622970896]
 offset_left = 150.0
