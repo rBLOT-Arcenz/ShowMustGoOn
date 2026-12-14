@@ -17,7 +17,7 @@ public partial class RythmManager : Node
 	List<NoteMovement> notesToArrive = new List<NoteMovement>();
 	Instruments currentlyPlayerInstrument;
 	double elapsedTimeInCurrentMusic = 0;
-	int currentMusicId = 0;
+	int currentMusicId = 1;
 	
 	
 	[Export] public Node2D fmodManager;
@@ -97,14 +97,14 @@ public partial class RythmManager : Node
 
 	public async void ChangeMusic(int music)
 	{
-        fmodManager.Call("ChangeGuitarLevel", musicLevels[currentMusicId]);
-        fmodManager.Call("ChangeDrumsLevel", musicLevels[currentMusicId]);
-        fmodManager.Call("ChangeBassLevel", musicLevels[currentMusicId]);
-        fmodManager.Call("ChangeSynthLevel", musicLevels[currentMusicId]);
+		fmodManager.Call("ChangeGuitarLevel", musicLevels[currentMusicId]);
+		fmodManager.Call("ChangeDrumsLevel", musicLevels[currentMusicId]);
+		fmodManager.Call("ChangeBassLevel", musicLevels[currentMusicId]);
+		fmodManager.Call("ChangeSynthLevel", musicLevels[currentMusicId]);
 
 
-        currentMusicId = music;
-        currentTimer = -transitionTimeBetweenMusics[music] - (notesToArrive[notesToArrive.Count - 1].perfectTiming * 1.1) + timeForNoteToReachJudgement;
+		currentMusicId = music;
+		currentTimer = -transitionTimeBetweenMusics[music] - (notesToArrive[notesToArrive.Count - 1].perfectTiming * 1.1) + timeForNoteToReachJudgement;
 		currentSpawnedIndex = 0;
 
 		await Task.Delay((int)(notesToArrive[notesToArrive.Count - 1].perfectTiming * 1000));
