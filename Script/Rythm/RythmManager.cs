@@ -13,7 +13,7 @@ public partial class RythmManager : Node
 	int currentSpawnedIndex = 0;
 	PackedScene notePackedScene;
 	List<NoteMovement> notesToArrive = new List<NoteMovement>();
-	Instruments currentlyPlayerInstrument = Instruments.Guitar;
+	Instruments currentlyPlayerInstrument;
 	double elapsedTimeInCurrentMusic = 0;
 	
 	
@@ -28,6 +28,13 @@ public partial class RythmManager : Node
 	[Export] public string debugMusicPath = "res://Sample/TestSample.tres";
 	[Export] public bool debugMode = true;
 	[Export] public bool useTwoInputs = false;
+
+	public List<Instruments> unlockedInstrument = new List<Instruments> { Instruments.Guitar, Instruments.Drums, Instruments.Bass, Instruments.Synth };
+	public Dictionary<int, float> transitionTimeBetweenMusics = new Dictionary<int, float>
+	{
+		{1, 12},
+		{2, 6.8582f}
+	};
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -57,7 +64,16 @@ public partial class RythmManager : Node
 
 	public async void ChangeRythm(Instruments instru, bool start)
 	{
+		if(!start)
+		{
+			if (!unlockedInstrument.Contains(instru) || instru == currentlyPlayerInstrument)
+			{
+				return;
+			}
+		}
+
 		currentlyPlayerInstrument = instru;
+		fmodManager.Call("ChangeCurrentSelectedInstrument", (int)currentlyPlayerInstrument);
 		currentRythm = currentMusic.instrumentsSample[instru];
 		if (!start)
 		{
@@ -73,7 +89,7 @@ public partial class RythmManager : Node
 	async void LaunchMusic()
 	{
 		await Task.Delay((int)(timeForNoteToReachJudgement * (1000 * 1.8)));
-		GD.Print("SAUCISSE");
+		//GD.Print("SAUCISSE");
 		fmodManager.Call("PlayMusic");
 	}
 
@@ -179,4 +195,12 @@ public enum Judgement
 	Perfect,
 	Good,
 	Miss
+}
+
+public enum Instruments
+{
+	Guitar,
+	Drums,
+	Bass,
+	Synth
 }

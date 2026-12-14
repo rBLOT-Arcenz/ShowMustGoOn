@@ -7,6 +7,9 @@ func PlayPerfectSound() -> void :
 
 func ChangeUnlockInstrumentLevel(level : int) -> void :
 	musicPlayerFmodEmitter.set_parameter("Enable Players", level)
+	
+func ChangeCurrentSelectedInstrument(instrument:int) -> void :
+	musicPlayerFmodEmitter.set_parameter("Select_Player", instrument)
 
 func ChangeGuitarLevel(level: int) -> void:
 	musicPlayerFmodEmitter.set_parameter("Guitar_Level", level)
