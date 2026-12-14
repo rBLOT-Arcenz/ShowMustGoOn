@@ -59,7 +59,7 @@ vertical_alignment = 1
 
 [node name="RateBubble" type="TextureRect" parent="." unique_id=522227837]
 layout_mode = 0
-offset_left = 190.0
+offset_left = 178.0
 offset_top = -16.0
 offset_right = 275.0
 offset_bottom = 35.0
@@ -71,7 +71,7 @@ expand_mode = 1
 layout_mode = 0
 offset_left = 2.0
 offset_top = 6.0
-offset_right = 82.0
+offset_right = 94.0
 offset_bottom = 26.0
 theme_type_variation = &"CounterRate"
 text = "+0/s"

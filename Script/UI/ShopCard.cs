@@ -77,13 +77,13 @@ public partial class ShopCard : Button
 		switch (_upgrade.Target)
 		{
 			case UpgradeStat.SpectatorGain:
-				return ("Public x" + multiplier.ToString("0.##"));
+				return "Public " + NumberFormat.FormatMultiplier(multiplier);
 			case UpgradeStat.PerfectGain:
-				return ("Perfect x" + multiplier.ToString("0.##"));
+				return "Perfect " + NumberFormat.FormatMultiplier(multiplier);
 			case UpgradeStat.MusicGain:
-				return ("Public & XP x" + multiplier.ToString("0.##"));
+				return "Public & XP " + NumberFormat.FormatMultiplier(multiplier);
 			default:
-				return "";
+				return _upgrade.EffectText;
 		}
 	}
 

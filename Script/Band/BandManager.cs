@@ -12,6 +12,7 @@ public partial class BandManager : Node
 	[Export] public BandTuning Tuning { get; private set; }
 
 	[Export] public Upgrade MusicianUpgrade { get; private set; }
+	[Export] public UpgradeInventory Inventory { get; private set; }
 	[Export] public Instruments StartingInstrument { get; private set; } = Instruments.Guitar;
 	[Export] public Godot.Collections.Array<Instruments> StartingUnlocked { get; private set; } = new() { Instruments.Guitar };
 
@@ -26,7 +27,7 @@ public partial class BandManager : Node
 		{
 			GameEvents.Instance.UpgradePurchased += OnUpgradePurchased;
 			GameEvents.Instance.InstrumentSelected += OnInstrumentSelected;
-			GameEvents.Instance.NoteJudged += OnNoteJudged;
+			GameEvents.Instance.NoteScored += OnNoteScored;
 		}
 		else
 		{
@@ -40,7 +41,7 @@ public partial class BandManager : Node
 		{
 			GameEvents.Instance.UpgradePurchased -= OnUpgradePurchased;
 			GameEvents.Instance.InstrumentSelected -= OnInstrumentSelected;
-			GameEvents.Instance.NoteJudged -= OnNoteJudged;
+			GameEvents.Instance.NoteScored -= OnNoteScored;
 		}
 	}
 
@@ -50,6 +51,11 @@ public partial class BandManager : Node
 		{
 			GD.PushError("Tuning is null, creating one...");
 			Tuning = new BandTuning();
+		}
+
+		if (Inventory == null)
+		{
+			GD.PushError("BandManager: Inventory is null, xp will ignore the shop bonuses");
 		}
 
 		foreach (Instruments instrument in Enum.GetValues<Instruments>())
@@ -101,7 +107,7 @@ public partial class BandManager : Node
 			startingLevel = 1;
 		}
 
-		_progresses[instrument] = new MusicianProgress(Tuning.XpPerLevel, startingLevel);
+		_progresses[instrument] = new MusicianProgress(Tuning.GetXpPerLevel(), startingLevel);
 	}
 
 	private void EmitXpChanged(Instruments instrument)
@@ -141,8 +147,13 @@ public partial class BandManager : Node
 		GameEvents.Instance.EmitInstrumentChanged(Current);
 	}
 
-	private void OnNoteJudged(Judgement judgement)
+	private void OnNoteScored(Judgement judgement, float comboMultiplier)
 	{
+		if (judgement == Judgement.Miss)
+		{
+			return;
+		}
+
 		if (!_progresses.TryGetValue(Current, out MusicianProgress progress))
 		{
 			return;
@@ -150,17 +161,7 @@ public partial class BandManager : Node
 
 		int lastLevel = progress.Level;
 
-		switch (judgement)
-		{
-			case Judgement.Perfect:
-				progress.AddXp(Tuning.XpPerPerfect);
-				break;
-			case Judgement.Good:
-				progress.AddXp(Tuning.XpPerGood);
-				break;
-			default:
-				return;
-		}
+		progress.AddXp(GetXpGain(judgement, comboMultiplier));
 
 		EmitXpChanged(Current);
 
@@ -169,6 +170,31 @@ public partial class BandManager : Node
 			GameEvents.Instance.EmitMusicianLevelChanged(Current, progress.Level);
 			GD.Print("Leveling : ", Current, " ", progress.Level);
 		}
+	}
+
+	private int GetXpGain(Judgement judgement, float comboMultiplier)
+	{
+		return Mathf.RoundToInt(comboMultiplier * GetMusicMultiplier() * GetPerfectMultiplier(judgement));
+	}
+
+	private float GetMusicMultiplier()
+	{
+		if (Inventory == null)
+		{
+			return 1f;
+		}
+
+		return Inventory.GetStat(UpgradeStat.MusicGain);
+	}
+
+	private float GetPerfectMultiplier(Judgement judgement)
+	{
+		if (Inventory == null || judgement != Judgement.Perfect)
+		{
+			return 1f;
+		}
+
+		return Inventory.GetStat(UpgradeStat.PerfectGain);
 	}
 
 	private void OnUpgradePurchased(Upgrade upgrade, int level)

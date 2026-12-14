@@ -34,9 +34,9 @@ public partial class Hud : CanvasLayer
 			return;
 		}
 
-		CashCounter.SetValue(NumberFormat.Format(Money.Balance.Value) + " €");
-		CashCounter.SetRate("+" + NumberFormat.Format(Money.GetIncomePerSecond()) + "/s");
+		CashCounter.SetValue(NumberFormat.FormatCompact(Money.Balance.Value) + " €");
+		CashCounter.SetRate("+" + NumberFormat.FormatCompact(Money.GetIncomePerSecond()) + "/s");
 
-		PublicCounter.SetValue(NumberFormat.Format(Fame.Spectators.Value));
+		PublicCounter.SetValue(NumberFormat.FormatCompact(Fame.Spectators.Value));
 	}
 }

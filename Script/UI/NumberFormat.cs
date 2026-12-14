@@ -5,8 +5,11 @@ namespace ShowMustGoOn.UI;
 
 public static class NumberFormat
 {
+	private const double Million = 1_000_000;
+
 	private static readonly NumberFormatInfo FormatInfo = new()
 	{
+		NumberDecimalSeparator = ",",
 		NumberGroupSeparator = " ",
 		NumberGroupSizes = new[] { 3 }
 	};
@@ -16,5 +19,22 @@ public static class NumberFormat
 		double valueFloored = Math.Floor(value);
 
 		return valueFloored.ToString("#,0", FormatInfo);
+	}
+
+	public static string FormatCompact(double value)
+	{
+		if (value < Million)
+		{
+			return Format(value);
+		}
+
+		double millionsFloored = Math.Floor(value / Million * 100) / 100;
+
+		return millionsFloored.ToString("0.00", FormatInfo) + " M";
+	}
+
+	public static string FormatMultiplier(float multiplier)
+	{
+		return "x" + multiplier.ToString("0.##", FormatInfo);
 	}
 }

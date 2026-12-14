@@ -6,10 +6,23 @@ namespace ShowMustGoOn.Band;
 public partial class BandTuning : Resource
 {
 	[ExportGroup("Xp")]
-	[Export] public int XpPerGood { get; private set; } = 1;
-	[Export] public int XpPerPerfect { get; private set; } = 3;
-	[Export] public int[] XpPerLevel { get; private set; } = { 20, 20, 20, 20, 20, 20, 20, 20, 20 };
+	[Export] public float BaseExp { get; private set; } = 30f;
+	[Export] public float IncExp { get; private set; } = 0.5f;
+	[Export] public int MaxLevel { get; private set; } = 6;
 
 	[ExportGroup("Musicians")]
 	[Export] public Godot.Collections.Dictionary<Instruments, int> StartingLevelPerMusician { get; private set; } = new();
+
+	public int[] GetXpPerLevel()
+	{
+		int[] xpPerLevel = new int[MaxLevel - 1];
+
+		for (int i = 0; i < xpPerLevel.Length; i++)
+		{
+			int level = i + 1;
+			xpPerLevel[i] = Mathf.RoundToInt(Mathf.Pow(BaseExp, IncExp * level));
+		}
+
+		return xpPerLevel;
+	}
 }
