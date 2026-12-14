@@ -1,4 +1,5 @@
 using Godot;
+using ShowMustGoOn.Economy;
 using ShowMustGoOn.Upgrades;
 
 namespace ShowMustGoOn.Core;
@@ -12,6 +13,12 @@ public partial class GameEvents : Node
 	
 	[Signal] 
 	public delegate void NoteScoredEventHandler(Judgement judgement, float comboMultiplier);
+
+	[Signal]
+	public delegate void ComboChangedEventHandler(int streak, ComboTier tier, ComboTier nextTier);
+
+	[Signal]
+	public delegate void ComboTierReachedEventHandler(ComboTier tier);
 
 	[Signal]
 	public delegate void UpgradePurchasedEventHandler(Upgrade upgrade, int level);
@@ -65,6 +72,16 @@ public partial class GameEvents : Node
 	public void EmitNoteScored(Judgement judgement, float comboMultiplier)
 	{
 		EmitSignal(SignalName.NoteScored, Variant.From(judgement), comboMultiplier);
+	}
+
+	public void EmitComboChanged(int streak, ComboTier tier, ComboTier nextTier)
+	{
+		EmitSignal(SignalName.ComboChanged, streak, tier, nextTier);
+	}
+
+	public void EmitComboTierReached(ComboTier tier)
+	{
+		EmitSignal(SignalName.ComboTierReached, tier);
 	}
 
 	public void EmitUpgradePurchased(Upgrade upgrade, int level)

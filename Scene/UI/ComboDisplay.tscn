@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://bu01oijlu6gyk"]
+
+[ext_resource type="Script" uid="uid://bhfkeuqam5rqu" path="res://Script/UI/ComboDisplay.cs" id="1_combo"]
+[ext_resource type="FontFile" uid="uid://dbbbiedxoravu" path="res://Art/UI/Fonts/Phonk_Regular_DEMO.otf" id="2_phonk"]
+[ext_resource type="FontFile" uid="uid://ctou4jfvky0en" path="res://Art/UI/Fonts/Inter_Bold.ttf" id="3_inter"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tag"]
+bg_color = Color(0.9372549, 0.90588236, 0.12156863, 1)
+skew = Vector2(0.28, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tag"]
+font = ExtResource("3_inter")
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_streak"]
+font = ExtResource("2_phonk")
+font_size = 46
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+stacked_shadow_count = 2
+stacked_shadow_0/offset = Vector2(-5, 5)
+stacked_shadow_0/color = Color(0.9372549, 0.90588236, 0.12156863, 1)
+stacked_shadow_0/outline_size = 16
+stacked_shadow_1/offset = Vector2(-10, 10)
+stacked_shadow_1/color = Color(0.9529412, 0.12941177, 0.4862745, 1)
+stacked_shadow_1/outline_size = 16
+
+[sub_resource type="LabelSettings" id="LabelSettings_multiplier"]
+font = ExtResource("2_phonk")
+font_size = 36
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_effect"]
+font = ExtResource("3_inter")
+font_size = 25
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gauge"]
+bg_color = Color(0.22745098, 0.12941177, 0.2509804, 1)
+skew = Vector2(0.42, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gauge"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(1, 1, 1, 1)
+skew = Vector2(0.42, 0)
+
+[sub_resource type="Animation" id="Animation_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StreakLabel:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_pop"]
+resource_name = "pop"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StreakLabel:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.2),
+"transitions": PackedFloat32Array(0.5, 1, 1),
+"update": 0,
+"values": [Vector2(1.3, 1.3), Vector2(0.95, 0.95), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_combo"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"pop": SubResource("Animation_pop")
+}
+
+[node name="ComboDisplay" type="Control" unique_id=865234732 node_paths=PackedStringArray("StreakLabel", "MultiplierLabel", "MultiplierGroup", "Gauge", "Animations")]
+layout_mode = 3
+anchors_preset = 0
+rotation = -0.05934119
+mouse_filter = 2
+script = ExtResource("1_combo")
+StreakLabel = NodePath("StreakLabel")
+MultiplierLabel = NodePath("MultiplierGroup/MultiplierLabel")
+MultiplierGroup = NodePath("MultiplierGroup")
+Gauge = NodePath("Gauge")
+Animations = NodePath("ComboAnimations")
+
+[node name="Tag" type="Label" parent="." unique_id=361313490]
+layout_mode = 0
+offset_left = -141.0
+offset_top = -49.0
+offset_right = -67.0
+offset_bottom = -28.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_tag")
+text = "COMBO"
+label_settings = SubResource("LabelSettings_tag")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StreakLabel" type="Label" parent="." unique_id=545200790]
+layout_mode = 0
+offset_left = -174.0
+offset_top = -30.0
+offset_right = -34.0
+offset_bottom = 30.0
+pivot_offset = Vector2(70, 30)
+text = "12"
+label_settings = SubResource("LabelSettings_streak")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MultiplierGroup" type="Control" parent="." unique_id=1481327759]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="MultiplierLabel" type="Label" parent="MultiplierGroup" unique_id=1856615940]
+layout_mode = 0
+offset_left = -41.0
+offset_top = -38.0
+offset_right = 49.0
+offset_bottom = 22.0
+text = "x2"
+label_settings = SubResource("LabelSettings_multiplier")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EffectLabel" type="Label" parent="MultiplierGroup" unique_id=1345313708]
+layout_mode = 0
+offset_left = 52.0
+offset_top = -29.0
+offset_right = 222.0
+offset_bottom = 11.0
+text = "Public & XP"
+label_settings = SubResource("LabelSettings_effect")
+vertical_alignment = 1
+
+[node name="GaugeBackground" type="Panel" parent="." unique_id=722800640]
+layout_mode = 0
+offset_left = -18.0
+offset_top = 18.0
+offset_right = 204.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gauge")
+
+[node name="Gauge" type="ProgressBar" parent="." unique_id=679457635]
+layout_mode = 0
+offset_left = -14.0
+offset_top = 22.0
+offset_right = 200.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_gauge")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+max_value = 1.0
+value = 0.5
+show_percentage = false
+
+[node name="ComboAnimations" type="AnimationPlayer" parent="." unique_id=991503726]
+libraries/ = SubResource("AnimationLibrary_combo")

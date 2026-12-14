@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://c1iqkuul5rvsp" path="res://Art/UI/Shop/Counters/UI_Public_Bakckground.png" id="10_pubbg"]
 [ext_resource type="Texture2D" uid="uid://qe6m6sjqslfi" path="res://Art/UI/Shop/Counters/UI_Public_Title.png" id="11_pubtitle"]
 [ext_resource type="PackedScene" uid="uid://b7judgetextsg" path="res://Scene/UI/JudgementText.tscn" id="12_judgement"]
+[ext_resource type="PackedScene" uid="uid://bu01oijlu6gyk" path="res://Scene/UI/ComboDisplay.tscn" id="13_combo"]
 
 [node name="Hud" type="CanvasLayer" unique_id=1947284837 node_paths=PackedStringArray("CashCounter", "PublicCounter", "ShopPanel")]
 script = ExtResource("1_kg3yh")
@@ -116,6 +117,13 @@ offset_right = 473.0
 offset_bottom = 630.0
 mouse_filter = 2
 theme_override_constants/separation = 60
+
+[node name="ComboDisplay" parent="Root" unique_id=454434636 instance=ExtResource("13_combo")]
+layout_mode = 0
+offset_left = 688.0
+offset_top = 790.0
+offset_right = 688.0
+offset_bottom = 790.0
 
 [node name="JudgementText" parent="Root" unique_id=1992988835 instance=ExtResource("12_judgement")]
 layout_mode = 0
