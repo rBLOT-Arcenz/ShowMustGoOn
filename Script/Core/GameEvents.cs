@@ -17,6 +17,12 @@ public partial class GameEvents : Node
 	public delegate void UpgradePurchasedEventHandler(Upgrade upgrade, int level);
 
 	[Signal]
+	public delegate void UpgradeHoveredEventHandler(Upgrade upgrade);
+
+	[Signal]
+	public delegate void UpgradeAffordableEventHandler(Upgrade upgrade);
+
+	[Signal]
 	public delegate void SpectatorsChangedEventHandler(float spectators);
 
 	[Signal]
@@ -61,6 +67,16 @@ public partial class GameEvents : Node
 	public void EmitUpgradePurchased(Upgrade upgrade, int level)
 	{
 		EmitSignal(SignalName.UpgradePurchased, upgrade, level);
+	}
+
+	public void EmitUpgradeHovered(Upgrade upgrade)
+	{
+		EmitSignal(SignalName.UpgradeHovered, upgrade);
+	}
+
+	public void EmitUpgradeAffordable(Upgrade upgrade)
+	{
+		EmitSignal(SignalName.UpgradeAffordable, upgrade);
 	}
 
 	public void EmitSpectatorsChanged(float spectators)

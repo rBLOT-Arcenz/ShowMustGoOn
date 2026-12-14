@@ -121,8 +121,14 @@ public partial class ShopCard : Button
 			return;
 		}
 
+		CardState? previousState = _state;
 		_state = state;
 		ApplyState(state);
+
+		if (previousState == CardState.Unaffordable && state == CardState.Affordable)
+		{
+			GameEvents.Instance?.EmitUpgradeAffordable(_upgrade);
+		}
 	}
 
 	private CardState ComputeState()
@@ -179,6 +185,7 @@ public partial class ShopCard : Button
 		if (shouldShow)
 		{
 			Animations.Play("hover");
+			GameEvents.Instance?.EmitUpgradeHovered(_upgrade);
 		}
 		else
 		{

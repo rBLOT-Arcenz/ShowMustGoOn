@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var musicPlayerFmodEmitter : FmodEventEmitter2D
-@export var perfectTimingFmodEmitter : FmodEventEmitter2D
+@export var competenceUnlockable : FmodEventEmitter2D
 @export var goodTimingFmodEmitter : FmodEventEmitter2D
 @export var crowdFmodEmitter : FmodEventEmitter2D
 @export var maxCrowdness : int = 10
@@ -10,6 +10,8 @@ extends Node2D
 @export var selectSynth : FmodEventEmitter2D
 @export var selectBassist : FmodEventEmitter2D
 @export var selectGuitarist : FmodEventEmitter2D
+@export var clickCompetence : FmodEventEmitter2D
+@export var hoverCompetence : FmodEventEmitter2D
 
 var lastCrowdness : int = 0
 
@@ -17,11 +19,17 @@ func _ready() -> void :
 	GameEvents.SpectatorsChanged.connect(OnSpectatorsChanged)
 	GameEvents.InstrumentSelected.connect(OnInstrumentSelected)
 	GameEvents.InstrumentUnlocked.connect(OnInstrumentUnlocked)
+	GameEvents.UpgradePurchased.connect(OnUpgradePurchased)
+	GameEvents.UpgradeHovered.connect(OnUpgradeHovered)
+	GameEvents.UpgradeAffordable.connect(OnUpgradeAffordable)
 
 func _exit_tree() -> void :
 	GameEvents.SpectatorsChanged.disconnect(OnSpectatorsChanged)
 	GameEvents.InstrumentSelected.disconnect(OnInstrumentSelected)
 	GameEvents.InstrumentUnlocked.disconnect(OnInstrumentUnlocked)
+	GameEvents.UpgradePurchased.disconnect(OnUpgradePurchased)
+	GameEvents.UpgradeHovered.disconnect(OnUpgradeHovered)
+	GameEvents.UpgradeAffordable.disconnect(OnUpgradeAffordable)
 
 func OnSpectatorsChanged(spectators: float) -> void :
 	var crowdness : int = clampi(roundi(spectators / spectatorsForMaxCrowdness * maxCrowdness), 0, maxCrowdness)
@@ -40,9 +48,17 @@ func OnInstrumentSelected(instrument: int) -> void :
 func OnInstrumentUnlocked(instrument: int) -> void :
 	ChangeUnlockInstrumentLevel(instrument)
 
+func OnUpgradePurchased(_upgrade: Resource, _level: int) -> void :
+	ClickCompetence()
+
+func OnUpgradeHovered(_upgrade: Resource) -> void :
+	HoverCompetence()
+
+func OnUpgradeAffordable(_upgrade: Resource) -> void :
+	UnlockableCompetence()
+
 func PlayPerfectSound() -> void :
 	musicPlayerFmodEmitter.set_parameter("Synchronicity", 1)
-	#perfectTimingFmodEmitter.start()
 	
 func PlayGoodSound() -> void :
 	pass
@@ -72,7 +88,7 @@ func ChangePlayer(selectplayer: int) -> void :
 
 func ChangeMusic(music: int) -> void :
 	musicPlayerFmodEmitter.set_parameter("Music", music)
-	perfectTimingFmodEmitter.set_parameter("Music", music)
+	competenceUnlockable.set_parameter("Music", music)
 
 func ChangeCrowdness(crowdness: int) -> void :
 	crowdFmodEmitter.set_parameter("Crowdness", crowdness)
@@ -88,4 +104,12 @@ func SelectSynth() -> void :
 	
 func SelectBassist() -> void :
 	selectBassist.start()
-	
+
+func ClickCompetence() -> void :
+	clickCompetence.start()
+
+func HoverCompetence() -> void :
+	hoverCompetence.start()
+
+func UnlockableCompetence() -> void :
+	competenceUnlockable.start()
