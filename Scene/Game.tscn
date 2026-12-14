@@ -19,6 +19,7 @@
 [ext_resource type="Resource" uid="uid://buimbts8v6xy7" path="res://Data/Economy/EconomyTuning.tres" id="16_tuning"]
 [ext_resource type="Script" uid="uid://cd0ldk0ydm6gx" path="res://Script/Band/BandManager.cs" id="17_ilbig"]
 [ext_resource type="Resource" uid="uid://cyvbg3hp02isv" path="res://Data/Band/BandTuning.tres" id="18_kfjtm"]
+[ext_resource type="Script" uid="uid://cgvl0ebic6jjv" path="res://Script/Band/MusicManager.cs" id="20_musmgr"]
 
 [node name="Game" type="Node2D" unique_id=818771416]
 
@@ -81,3 +82,8 @@ script = ExtResource("17_ilbig")
 Tuning = ExtResource("18_kfjtm")
 MusicianUpgrade = ExtResource("13_musicians")
 metadata/_custom_type_script = "uid://cd0ldk0ydm6gx"
+
+[node name="MusicManager" type="Node" parent="." unique_id=852836955]
+script = ExtResource("20_musmgr")
+MusicUpgrade = ExtResource("19_musics")
+metadata/_custom_type_script = "uid://cgvl0ebic6jjv"

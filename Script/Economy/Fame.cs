@@ -12,6 +12,9 @@ public partial class Fame : Node
 	[Export] public BandManager BandManager { get; private set; }
 
 	private Stat _spectators;
+	private bool _isLossPaused;
+	private bool _isMusicTransition;
+	private bool _hasHitSincePause;
 
 	public IReadOnlyStat Spectators { get { return _spectators; } }
 
@@ -20,10 +23,12 @@ public partial class Fame : Node
 		if (GameEvents.Instance != null)
 		{
 			GameEvents.Instance.NoteScored += OnNoteScored;
+			GameEvents.Instance.InstrumentChanged += OnInstrumentChanged;
+			GameEvents.Instance.MusicTransitionStarted += OnMusicTransitionStarted;
 		}
 		else
 		{
-			GD.PushError("Fame: GameEvents.Instance is null, NoteScored not connected");
+			GD.PushError("Fame: GameEvents.Instance is null, signals not connected");
 		}
 	}
 
@@ -32,6 +37,8 @@ public partial class Fame : Node
 		if (GameEvents.Instance != null)
 		{
 			GameEvents.Instance.NoteScored -= OnNoteScored;
+			GameEvents.Instance.InstrumentChanged -= OnInstrumentChanged;
+			GameEvents.Instance.MusicTransitionStarted -= OnMusicTransitionStarted;
 		}
 	}
 
@@ -54,11 +61,41 @@ public partial class Fame : Node
 
 	public override void _Process(double delta)
 	{
+		if (_isLossPaused)
+		{
+			return;
+		}
+
 		_spectators.Set(_spectators.Value * Mathf.Pow(Tuning.RetentionPerSecond, (float)delta));
+	}
+
+	private void OnInstrumentChanged(Instruments instrument)
+	{
+		if (_isMusicTransition)
+		{
+			return;
+		}
+
+		_isLossPaused = _hasHitSincePause;
+		_hasHitSincePause = false;
+	}
+
+	private void OnMusicTransitionStarted()
+	{
+		_isMusicTransition = true;
+		_isLossPaused = true;
 	}
 
 	private void OnNoteScored(Judgement judgement, float comboMultiplier)
 	{
+		_isMusicTransition = false;
+		_isLossPaused = false;
+
+		if (judgement != Judgement.Miss)
+		{
+			_hasHitSincePause = true;
+		}
+
 		switch (judgement)
 		{
 			case Judgement.Perfect:

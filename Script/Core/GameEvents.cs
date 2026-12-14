@@ -43,6 +43,9 @@ public partial class GameEvents : Node
 	[Signal]
 	public delegate void MusicChangedEventHandler(int music);
 
+	[Signal]
+	public delegate void MusicTransitionStartedEventHandler();
+
 	public override void _EnterTree()
 	{
 		Instance = this;
@@ -107,5 +110,15 @@ public partial class GameEvents : Node
 	public void EmitMusicianXpChanged(Instruments instrument, int level, int xpInLevel, int xpToNextLevel)
 	{
 		EmitSignal(SignalName.MusicianXpChanged, Variant.From(instrument), level, xpInLevel, xpToNextLevel);
+	}
+
+	public void EmitMusicChanged(int music)
+	{
+		EmitSignal(SignalName.MusicChanged, music);
+	}
+
+	public void EmitMusicTransitionStarted()
+	{
+		EmitSignal(SignalName.MusicTransitionStarted);
 	}
 }
