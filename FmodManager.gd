@@ -1,9 +1,16 @@
 extends Node2D
 
 @export var musicPlayerFmodEmitter : FmodEventEmitter2D
+@export var perfectTimingFmodEmitter : FmodEventEmitter2D
+@export var goodTimingFmodEmitter : FmodEventEmitter2D
+@export var crowdFmodEmitter : FmodEventEmitter2D
 
 func PlayPerfectSound() -> void :
 	musicPlayerFmodEmitter.set_parameter("Synchronicity", 1)
+	perfectTimingFmodEmitter.start()
+	
+func PlayGoodSound() -> void :
+	goodTimingFmodEmitter.start()
 
 func ChangeUnlockInstrumentLevel(level : int) -> void :
 	musicPlayerFmodEmitter.set_parameter("Enable Players", level)
@@ -19,3 +26,13 @@ func ChangeSynthLevel(level: int) -> void:
 	
 func PlayMusic() -> void :
 	musicPlayerFmodEmitter.start()
+	
+func ChangePlayer(selectplayer: int) -> void :
+	musicPlayerFmodEmitter.set_parameter("Select_Player", selectplayer)
+
+func ChangeMusic(music: int) -> void :
+	musicPlayerFmodEmitter.set_parameter("Music", music)
+
+func ChangeCrowdness(crowdness: int) -> void :
+	crowdFmodEmitter.set_parameter("Crowdness", crowdness)
+	
