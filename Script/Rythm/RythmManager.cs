@@ -51,6 +51,7 @@ public partial class RythmManager : Node
 		GameEvents.Instance.InstrumentChanged += OnInstrumentChanged;
 		GameEvents.Instance.MusicChanged += ChangeMusic;
 		GameEvents.Instance.MusicianLevelChanged += InstrumentLevelUp;
+		GameEvents.Instance.InstrumentUnlocked += InstrumentUnlocked;
 		notePackedScene = GD.Load<PackedScene>(noteRessource);
 		debugNotePackedScene = GD.Load<PackedScene>(debugNoteResource);
 		currentMusic = musics[0];
@@ -73,6 +74,12 @@ public partial class RythmManager : Node
 		timeForNoteToReachJudgement = Mathf.Abs(noteSpawn.Position.X - noteLine.Position.X) / currentMusic.noteSpeed;
 		ChangeRythm(Instruments.Guitar, true);
 		LaunchMusic();
+	}
+
+	public void InstrumentUnlocked(Instruments instruments)
+	{
+		fmodManager.Call("ChangeUnlockInstrumentLevel", (int)instruments);
+
 	}
 
 	public void InstrumentLevelUp(Instruments instrument, int level)
