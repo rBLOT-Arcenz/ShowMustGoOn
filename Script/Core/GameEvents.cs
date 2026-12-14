@@ -34,8 +34,8 @@ public partial class GameEvents : Node
 	[Signal]
 	public delegate void MusicianXpChangedEventHandler(Instruments instrument, int level, int xpInLevel, int xpToNextLevel);
 
-    [Signal]
-    public delegate void MusicChangedEventHandler(int music);
+	[Signal]
+	public delegate void MusicChangedEventHandler(int music);
 
 	public override void _EnterTree()
 	{
