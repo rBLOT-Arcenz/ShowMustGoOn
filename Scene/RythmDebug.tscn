@@ -2,7 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://2ekjygek05rl" path="res://icon.svg" id="1_bqj7b"]
 [ext_resource type="Script" uid="uid://bbtlyl0dw324y" path="res://Script/Rythm/RythmManager.cs" id="2_5estc"]
+[ext_resource type="Script" uid="uid://cgnctwe4erncm" path="res://Script/Rythm/MusicResource.cs" id="3_eve46"]
 [ext_resource type="PackedScene" uid="uid://cik7ffc2jtp7h" path="res://Scene/FmodManager.tscn" id="3_g1u7i"]
+[ext_resource type="Resource" uid="uid://qusilx3i8li6" path="res://Sample/Music1/MSC1_RESOURCE.tres" id="4_8ohpm"]
+[ext_resource type="Resource" uid="uid://jjcueb32axly" path="res://Sample/Music2/MSC2_RESOURCE.tres" id="5_mhn43"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_cq1gt"]
 diffuse_texture = ExtResource("1_bqj7b")
@@ -24,45 +27,6 @@ script = ExtResource("2_5estc")
 fmodManager = NodePath("../FmodManager")
 noteSpawn = NodePath("../Note Spawn Anchor")
 noteLine = NodePath("../Note Line")
-debugMusicPath = "res://Sample/Music1/MSC1_RESOURCE.tres"
+musics = Array[ExtResource("3_eve46")]([ExtResource("4_8ohpm"), ExtResource("5_mhn43")])
 
 [node name="FmodManager" parent="." unique_id=477925380 instance=ExtResource("3_g1u7i")]
-
-[node name="GridContainer" type="GridContainer" parent="." unique_id=1830883491]
-offset_left = 1162.0
-offset_top = 135.0
-offset_right = 1749.0
-offset_bottom = 699.0
-columns = 2
-
-[node name="Guitar" type="Button" parent="GridContainer" unique_id=191145428]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Guitar
-"
-
-[node name="Drums" type="Button" parent="GridContainer" unique_id=302085777]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Drums
-"
-
-[node name="Bass" type="Button" parent="GridContainer" unique_id=1961918851]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Bass
-"
-
-[node name="Synth" type="Button" parent="GridContainer" unique_id=1212820803]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Synth"
-
-[connection signal="pressed" from="GridContainer/Guitar" to="RythmManager" method="ChangeRythm" binds= [0, false]]
-[connection signal="pressed" from="GridContainer/Drums" to="RythmManager" method="ChangeRythm" binds= [1, false]]
-[connection signal="pressed" from="GridContainer/Bass" to="RythmManager" method="ChangeRythm" binds= [2, false]]
-[connection signal="pressed" from="GridContainer/Synth" to="RythmManager" method="ChangeRythm" binds= [3, false]]

@@ -2,6 +2,7 @@ using Godot;
 using ShowMustGoOn.Core;
 using System.Collections;
 using System.Collections.Generic;
+using System.Text;
 using System.Threading.Tasks;
 
 public partial class RythmManager : Node
@@ -12,6 +13,7 @@ public partial class RythmManager : Node
 	float timeForNoteToReachJudgement;
 	int currentSpawnedIndex = 0;
 	PackedScene notePackedScene;
+	PackedScene debugNotePackedScene;
 	List<NoteMovement> notesToArrive = new List<NoteMovement>();
 	Instruments currentlyPlayerInstrument;
 	double elapsedTimeInCurrentMusic = 0;
@@ -25,9 +27,10 @@ public partial class RythmManager : Node
 	[Export] public Node2D noteLine;
 	[Export] public string noteRessource = "res://Scene/BasicNote.tscn";
 	Godot.Collections.Dictionary<Judgement, float> judgementsTimings;
-	[Export] public string debugMusicPath = "res://Sample/TestSample.tres";
+	[Export] public Godot.Collections.Array<MusicResource> musics = new Godot.Collections.Array<MusicResource>();
 	[Export] public bool debugMode = true;
 	[Export] public bool useTwoInputs = false;
+	[Export] public string debugNoteResource = "res://Script/Rythm/DebugRythmPlaceholder.tscn";
 
 	public List<Instruments> unlockedInstrument = new List<Instruments> { Instruments.Guitar, Instruments.Drums, Instruments.Bass, Instruments.Synth };
 	public Dictionary<int, float> transitionTimeBetweenMusics = new Dictionary<int, float>
@@ -39,15 +42,17 @@ public partial class RythmManager : Node
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		GameEvents.Instance.InstrumentSelected += OnInstrumentChanged;
 		notePackedScene = GD.Load<PackedScene>(noteRessource);
+		debugNotePackedScene = GD.Load<PackedScene>(debugNoteResource);
+		currentMusic = musics[0];
 
 		// Test
 
 		if (debugMode)
 		{
-			currentMusic = GD.Load<MusicResource>(debugMusicPath);
 			fmodManager.Call("ChangeUnlockInstrumentLevel", 3);
-			fmodManager.Call("ChangeGuitarLevel", 2);
+			fmodManager.Call("ChangeGuitarLevel", 3);
 			fmodManager.Call("ChangeBassLevel", 2);
 			fmodManager.Call("ChangeSynthLevel", 2);
 			fmodManager.Call("ChangeDrumsLevel", 2);
@@ -62,7 +67,29 @@ public partial class RythmManager : Node
 		LaunchMusic();
 	}
 
-	public async void ChangeRythm(Instruments instru, bool start)
+	public async void ChangeMusic(int music)
+	{
+		currentTimer = -transitionTimeBetweenMusics[music] - (notesToArrive[notesToArrive.Count - 1].perfectTiming * 1.1) + timeForNoteToReachJudgement;
+		currentSpawnedIndex = 0;
+
+		await Task.Delay((int)(notesToArrive[notesToArrive.Count - 1].perfectTiming * 1000));
+		fmodManager.Call("ChangeMusic", music);
+		foreach (NoteMovement nm in notesToArrive)
+		{
+			nm.QueueFree();
+		}
+		notesToArrive.Clear();
+
+		currentMusic = musics[music];
+		currentRythm = currentMusic.instrumentsSample[currentlyPlayerInstrument];
+		timeForNoteToReachJudgement = Mathf.Abs(noteSpawn.Position.X - noteLine.Position.X) / currentMusic.noteSpeed;
+	}
+
+	public void OnInstrumentChanged(Instruments instru)
+	{
+		ChangeRythm(instru);
+	}
+	public void ChangeRythm(Instruments instru, bool start = false)
 	{
 		if(!start)
 		{
@@ -88,7 +115,7 @@ public partial class RythmManager : Node
 
 	async void LaunchMusic()
 	{
-		await Task.Delay((int)(timeForNoteToReachJudgement * (1000 * 1.9)));
+		await Task.Delay((int)(timeForNoteToReachJudgement * 1000 * 1.9));
 		//GD.Print("SAUCISSE");
 		fmodManager.Call("PlayMusic");
 	}
@@ -97,10 +124,22 @@ public partial class RythmManager : Node
 	{
 		currentTimer += delta;
 		elapsedTimeInCurrentMusic += delta;
+		bool DESTROY = false;
 
 		foreach (NoteMovement nm in notesToArrive)
 		{
 			nm.perfectTiming -= (float)delta;
+			/*if (nm.perfectTiming <= 0)
+			{
+				Node2D noteInstance = debugNotePackedScene.Instantiate() as Node2D;
+				noteSpawn.AddChild(noteInstance);
+				noteInstance.GlobalPosition = nm.GlobalPosition;
+				DESTROY = true;
+			}*/
+		}
+		if (DESTROY)
+		{
+			DestroyNoteZero();
 		}
 
 		if (notesToArrive.Count > 0)
@@ -159,7 +198,8 @@ public partial class RythmManager : Node
 		// Test
 		if (debugMode)
 		{
-			if (Input.IsActionJustPressed("debug_next_musician")) { ChangeRythm(currentlyPlayerInstrument + 1, false); }
+			//if (Input.IsActionJustPressed("debug_next_musician")) { ChangeRythm(currentlyPlayerInstrument + 1, false); }
+			if (Input.IsActionJustPressed("debug_next_musician")) { ChangeMusic(1); }
 			if (Input.IsActionJustPressed("debug_previous_musician")) { ChangeRythm(currentlyPlayerInstrument - 1, false); }
 		}
 		//
