@@ -17,11 +17,3 @@ public partial class MusicResource : Resource
         noteSpeed = NoteSpeed;
     }
 }
-
-public enum Instruments
-{
-    Guitar,
-    Drums,
-    Bass,
-    Synth
-}

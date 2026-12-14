@@ -4,9 +4,11 @@
 [ext_resource type="Script" uid="uid://bk2wgcpq3bqvv" path="res://FmodManager.gd" id="1_p7yxd"]
 [ext_resource type="FmodBank" uid="uid://cmddxojbehrdl" path="res://banks/Desktop/Master.bank" id="2_p7yxd"]
 
-[node name="FmodManager" type="Node2D" unique_id=477925380 node_paths=PackedStringArray("musicPlayerFmodEmitter")]
+[node name="FmodManager" type="Node2D" unique_id=477925380 node_paths=PackedStringArray("musicPlayerFmodEmitter", "perfectTimingFmodEmitter", "goodTimingFmodEmitter")]
 script = ExtResource("1_p7yxd")
-musicPlayerFmodEmitter = NodePath("FmodEventEmitter2D")
+musicPlayerFmodEmitter = NodePath("MusicEmitter")
+perfectTimingFmodEmitter = NodePath("PerfectTimingEmitter")
+goodTimingFmodEmitter = NodePath("GoodTimingEmitter")
 
 [node name="FmodListener2D" type="FmodListener2D" parent="." unique_id=1635994401]
 
@@ -14,7 +16,7 @@ musicPlayerFmodEmitter = NodePath("FmodEventEmitter2D")
 banks = Array[FmodBank]([ExtResource("1_f58fe"), ExtResource("2_p7yxd")])
 preload_sample_data = true
 
-[node name="FmodEventEmitter2D" type="FmodEventEmitter2D" parent="." unique_id=1554490357]
+[node name="MusicEmitter" type="FmodEventEmitter2D" parent="." unique_id=1554490357]
 event = Vector4i(-999996435, 1177305107, 590928826, 2140776056)
 parameters/Music = 0.0
 parameters/Synth_Level = 1.0
@@ -24,3 +26,15 @@ parameters/Synchronicity = 0.0
 "parameters/Enable Players" = 0.0
 parameters/Bass_Level = 1.0
 parameters/Select_Player = 3.0
+
+[node name="PerfectTimingEmitter" type="FmodEventEmitter2D" parent="." unique_id=684849117]
+event = Vector4i(334793381, 1177781671, -1092235888, -1553862588)
+parameters/Music = 0.0
+
+[node name="GoodTimingEmitter" type="FmodEventEmitter2D" parent="." unique_id=1478255869]
+event = Vector4i(-1064734010, 1131365414, -207368776, 1650952995)
+parameters/Music = 0.0
+
+[node name="CrowdFmodEmitter" type="FmodEventEmitter2D" parent="." unique_id=676559735]
+event = Vector4i(1975402194, 1316397398, -680671098, 1731118919)
+parameters/Crowdness = 0.0
