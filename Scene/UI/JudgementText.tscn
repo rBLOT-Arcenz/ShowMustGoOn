@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://dbbbiedxoravu" path="res://Art/UI/Fonts/Phonk_Regular_DEMO.otf" id="1_phonk"]
 [ext_resource type="Script" uid="uid://kbyw3xr7ql86" path="res://Script/UI/HitFeedback.cs" id="2_feedback"]
+[ext_resource type="Script" uid="uid://bear3lchbds1d" path="res://Script/UI/TierPhrase.cs" id="3_phrase"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_perfect"]
 font = ExtResource("1_phonk")
@@ -357,6 +358,129 @@ _data = {
 &"perfect": SubResource("Animation_perfect")
 }
 
+[sub_resource type="LabelSettings" id="LabelSettings_phrase"]
+font = ExtResource("1_phonk")
+font_size = 52
+outline_size = 18
+outline_color = Color(0, 0, 0, 1)
+stacked_shadow_count = 2
+stacked_shadow_0/offset = Vector2(-5.7, 5.7)
+stacked_shadow_0/color = Color(0.9372549, 0.90588236, 0.12156863, 1)
+stacked_shadow_0/outline_size = 18
+stacked_shadow_1/offset = Vector2(-11.4, 11.4)
+stacked_shadow_1/color = Color(0.9529412, 0.12941177, 0.4862745, 1)
+stacked_shadow_1/outline_size = 18
+
+[sub_resource type="Animation" id="Animation_phrase_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Word:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Phrase:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Phrase:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.05934119]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Phrase:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_phrase_show"]
+resource_name = "show"
+length = 0.85
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Word:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.85),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Phrase:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.25),
+"transitions": PackedFloat32Array(0.5, 1, 1),
+"update": 0,
+"values": [Vector2(0.3, 0.3), Vector2(1.12, 1.12), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Phrase:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [-0.24434610, -0.05934119]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Phrase:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.85),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_phrase"]
+_data = {
+&"RESET": SubResource("Animation_phrase_reset"),
+&"show": SubResource("Animation_phrase_show")
+}
+
 [node name="JudgementText" type="Control" unique_id=297630155]
 layout_mode = 3
 anchors_preset = 0
@@ -382,3 +506,22 @@ libraries/ = SubResource("AnimationLibrary_word")
 [node name="HitFeedback" type="Node" parent="." unique_id=255220144 node_paths=PackedStringArray("Animations")]
 script = ExtResource("2_feedback")
 Animations = NodePath("../WordAnimations")
+
+[node name="Phrase" type="Label" parent="." unique_id=1930802854 node_paths=PackedStringArray("Animations")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -210.0
+offset_top = -45.0
+offset_right = 210.0
+offset_bottom = 45.0
+rotation = -0.05934119
+pivot_offset = Vector2(210, 45)
+text = "IT ROCKS"
+label_settings = SubResource("LabelSettings_phrase")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_phrase")
+Animations = NodePath("../PhraseAnimations")
+
+[node name="PhraseAnimations" type="AnimationPlayer" parent="." unique_id=1592842965]
+libraries/ = SubResource("AnimationLibrary_phrase")
