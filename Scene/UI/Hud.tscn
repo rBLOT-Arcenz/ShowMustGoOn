@@ -115,11 +115,4 @@ offset_bottom = 630.0
 mouse_filter = 2
 theme_override_constants/separation = 60
 
-[node name="RhythmBarZone" type="ReferenceRect" parent="Root" unique_id=1081414899]
-layout_mode = 0
-offset_left = 150.0
-offset_top = 840.0
-offset_right = 1790.0
-offset_bottom = 1020.0
-
 [editable path="Root/StatsBar/PublicCounter"]

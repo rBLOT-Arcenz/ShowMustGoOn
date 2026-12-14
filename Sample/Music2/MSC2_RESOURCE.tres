@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MusicResource" format=3 uid="uid://jjcueb32axly"]
+
+[ext_resource type="Resource" uid="uid://dwklt6jwn2nj7" path="res://Sample/Music2/MSC2_GTR.tres" id="1_jxoqs"]
+[ext_resource type="Script" uid="uid://cgnctwe4erncm" path="res://Script/Rythm/MusicResource.cs" id="1_rm4ob"]
+[ext_resource type="Resource" uid="uid://m5ak0rtipsdc" path="res://Sample/Music2/MSC2_DRUMS.tres" id="2_4b5es"]
+[ext_resource type="Resource" uid="uid://d4di2370nxpbd" path="res://Sample/Music2/MSC2_BASS.tres" id="3_6mfjy"]
+[ext_resource type="Resource" uid="uid://dxj3x8nn2rv3y" path="res://Sample/Music2/MSC2_SYNTH.tres" id="4_4b5es"]
+
+[resource]
+script = ExtResource("1_rm4ob")
+musicNbId = 1
+instrumentsSample = Dictionary[int, Object]({
+0: ExtResource("1_jxoqs"),
+1: ExtResource("2_4b5es"),
+2: ExtResource("3_6mfjy"),
+3: ExtResource("4_4b5es")
+})
+noteSpeed = 500.0
+metadata/_custom_type_script = "uid://cgnctwe4erncm"

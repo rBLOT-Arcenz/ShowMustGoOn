@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bcvfpqx64o00u"]
+
+[ext_resource type="Texture2D" uid="uid://2ekjygek05rl" path="res://icon.svg" id="1_rci13"]
+
+[node name="DebugRythmPlaceholder" type="Node2D" unique_id=1931948981]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=310836803]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_rci13")
