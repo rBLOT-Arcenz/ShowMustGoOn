@@ -1,9 +1,60 @@
 [gd_scene format=3 uid="uid://bajpmp5v21m4e"]
 
 [ext_resource type="Texture2D" uid="uid://4s72vivt4fkf" path="res://Art/Sprites/SP_scene.PNG" id="1_xr0te"]
+[ext_resource type="Texture2D" uid="uid://dw17gey4i7usm" path="res://Art/Sprites/Musician/SP_bassist.png" id="2_drhhl"]
+[ext_resource type="Texture2D" uid="uid://057roer3nldi" path="res://Art/Sprites/Musician/SP_guitarist.png" id="2_uq00p"]
+[ext_resource type="Script" uid="uid://b5wledyaskckd" path="res://Script/UI/MusicianButton.cs" id="3_whc5c"]
+[ext_resource type="Texture2D" uid="uid://b257gnkv30pmf" path="res://Art/Sprites/Musician/SP_synthe.png" id="4_mmx3p"]
 
 [node name="Scene" type="Node2D" unique_id=1959257404]
 
 [node name="SpScene" type="Sprite2D" parent="." unique_id=1206097481]
 texture = ExtResource("1_xr0te")
 centered = false
+
+[node name="MusicianButton_guitarist" type="TextureButton" parent="." unique_id=158359147]
+offset_left = 826.0
+offset_top = 220.0
+offset_right = 1086.0
+offset_bottom = 580.0
+texture_normal = ExtResource("2_uq00p")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("3_whc5c")
+metadata/_custom_type_script = "uid://b5wledyaskckd"
+
+[node name="MusicianButton_synthe" type="TextureButton" parent="." unique_id=1580821362]
+offset_left = 1339.0
+offset_top = 393.0
+offset_right = 1599.0
+offset_bottom = 753.0
+texture_normal = ExtResource("4_mmx3p")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("3_whc5c")
+Instrument = 3
+metadata/_custom_type_script = "uid://b5wledyaskckd"
+
+[node name="MusicianButton_drum" type="TextureButton" parent="." unique_id=1052997926]
+offset_left = 1014.0
+offset_top = 258.0
+offset_right = 1274.0
+offset_bottom = 618.0
+texture_normal = ExtResource("2_drhhl")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("3_whc5c")
+Instrument = 1
+metadata/_custom_type_script = "uid://b5wledyaskckd"
+
+[node name="MusicianButton_bassist" type="TextureButton" parent="." unique_id=1055061150]
+offset_left = 1175.0
+offset_top = 370.0
+offset_right = 1435.0
+offset_bottom = 730.0
+texture_normal = ExtResource("2_drhhl")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("3_whc5c")
+Instrument = 2
+metadata/_custom_type_script = "uid://b5wledyaskckd"
