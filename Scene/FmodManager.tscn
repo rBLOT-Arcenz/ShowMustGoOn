@@ -7,8 +7,8 @@
 [node name="FmodManager" type="Node2D" unique_id=477925380 node_paths=PackedStringArray("musicPlayerFmodEmitter", "perfectTimingFmodEmitter", "goodTimingFmodEmitter", "crowdFmodEmitter")]
 script = ExtResource("1_p7yxd")
 musicPlayerFmodEmitter = NodePath("MusicEmitter")
-perfectTimingFmodEmitter = NodePath("PerfectTimingEmitter")
-goodTimingFmodEmitter = NodePath("GoodTimingEmitter")
+perfectTimingFmodEmitter = NodePath("CompetenceUnlockable")
+goodTimingFmodEmitter = NodePath("")
 crowdFmodEmitter = NodePath("CrowdFmodEmitter")
 
 [node name="FmodListener2D" type="FmodListener2D" parent="." unique_id=1635994401]
@@ -28,12 +28,8 @@ parameters/Synchronicity = 0.0
 parameters/Bass_Level = 1.0
 parameters/Select_Player = 3.0
 
-[node name="PerfectTimingEmitter" type="FmodEventEmitter2D" parent="." unique_id=684849117]
+[node name="CompetenceUnlockable" type="FmodEventEmitter2D" parent="." unique_id=684849117]
 event = Vector4i(334793381, 1177781671, -1092235888, -1553862588)
-parameters/Music = 0.0
-
-[node name="GoodTimingEmitter" type="FmodEventEmitter2D" parent="." unique_id=1478255869]
-event = Vector4i(-1064734010, 1131365414, -207368776, 1650952995)
 parameters/Music = 0.0
 
 [node name="CrowdFmodEmitter" type="FmodEventEmitter2D" parent="." unique_id=676559735]

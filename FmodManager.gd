@@ -72,3 +72,4 @@ func SelectSynth() -> void :
 	
 func SelectBassist() -> void :
 	selectBassist.start()
+	
