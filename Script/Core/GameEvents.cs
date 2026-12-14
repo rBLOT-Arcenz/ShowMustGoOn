@@ -19,6 +19,9 @@ public partial class GameEvents : Node
 	[Signal]
 	public delegate void SpectatorsChangedEventHandler(float spectators);
 
+	[Signal]
+	public delegate void InstrumentSelectedEventHandler(Instruments instrument);
+
 	public override void _EnterTree()
 	{
 		Instance = this;
@@ -48,5 +51,10 @@ public partial class GameEvents : Node
 	public void EmitSpectatorsChanged(float spectators)
 	{
 		EmitSignal(SignalName.SpectatorsChanged, spectators);
+	}
+
+	public void EmitInstrumentSelected(Instruments instrument)
+	{
+		EmitSignal(SignalName.InstrumentSelected, Variant.From(instrument));
 	}
 }
