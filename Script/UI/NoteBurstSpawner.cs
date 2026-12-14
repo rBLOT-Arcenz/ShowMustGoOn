@@ -53,6 +53,13 @@ public partial class NoteBurstSpawner : Node2D
 		NoteBurst burst = BurstScene.Instantiate<NoteBurst>();
 		AddChild(burst);
 		burst.GlobalPosition = note.GlobalPosition;
+
+		NoteSkin skin = note.GetNodeOrNull<NoteSkin>("Skin");
+		if (skin != null)
+		{
+			burst.CopyLook(skin.Key);
+		}
+
 		burst.Play(judgement);
 	}
 

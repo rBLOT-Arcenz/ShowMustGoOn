@@ -5,6 +5,7 @@ namespace ShowMustGoOn.UI;
 public partial class NoteBurst : Node2D
 {
 	[Export] public AnimationPlayer Animations { get; private set; }
+	[Export] public Node2D Ghost { get; private set; }
 
 	public override void _Ready()
 	{
@@ -15,6 +16,12 @@ public partial class NoteBurst : Node2D
 		}
 
 		Animations.AnimationFinished += OnAnimationFinished;
+	}
+
+	public void CopyLook(Node2D key)
+	{
+		Ghost.SelfModulate = key.SelfModulate;
+		Ghost.GlobalRotation = key.GlobalRotation;
 	}
 
 	public void Play(Judgement judgement)

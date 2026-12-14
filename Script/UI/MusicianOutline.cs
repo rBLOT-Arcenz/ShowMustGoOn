@@ -8,7 +8,7 @@ public partial class MusicianOutline : Node
 {
 	[Export] public MusicianButton Musician { get; private set; }
 	[Export] public BandLook Look { get; private set; }
-	[Export] public float Width { get; private set; } = 20f;
+	[Export] public float Width { get; private set; } = 6f;
 	[Export] public float Duration { get; private set; } = 0.25f;
 
 	private Tween _tween;

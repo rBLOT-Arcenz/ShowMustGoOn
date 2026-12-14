@@ -3,29 +3,37 @@
 [ext_resource type="Script" uid="uid://01ploou0hsyp" path="res://Script/Band/BandLook.cs" id="1_look"]
 [ext_resource type="Script" uid="uid://biv586gb6hbmu" path="res://Script/Band/MusicianLook.cs" id="2_musician"]
 [ext_resource type="Texture2D" uid="uid://2o445qwc614a" path="res://Art/Sprites/Musician/Splash/SP_splash_placeholder.png" id="3_splash"]
+[ext_resource type="Texture2D" uid="uid://b6f7dd0cpptq5" path="res://Art/UI/Musician/Icons/UI_Icon_Guitar_placeholder.png" id="4_guitar"]
+[ext_resource type="Texture2D" uid="uid://bm7xhubrl2l65" path="res://Art/UI/Musician/Icons/UI_Icon_Drums_placeholder.png" id="5_drums"]
+[ext_resource type="Texture2D" uid="uid://dvd1nf68exoss" path="res://Art/UI/Musician/Icons/UI_Icon_Bass_placeholder.png" id="6_bass"]
+[ext_resource type="Texture2D" uid="uid://b18yu4p5xtgdu" path="res://Art/UI/Musician/Icons/UI_Icon_Synth_placeholder.png" id="7_synth"]
 
 [sub_resource type="Resource" id="Resource_Guitar"]
 script = ExtResource("2_musician")
 DisplayName = "GUITARE ELECTRIQUE"
 Color = Color(1, 0.11, 0.17, 1)
+Icon = ExtResource("4_guitar")
 Splash = ExtResource("3_splash")
 
 [sub_resource type="Resource" id="Resource_Drums"]
 script = ExtResource("2_musician")
 DisplayName = "BATTERIE"
 Color = Color(0.9372549, 0.90588236, 0.12156863, 1)
+Icon = ExtResource("5_drums")
 Splash = ExtResource("3_splash")
 
 [sub_resource type="Resource" id="Resource_Bass"]
 script = ExtResource("2_musician")
 DisplayName = "BASSE ELECTRIQUE"
 Color = Color(0.64, 0.4, 1, 1)
+Icon = ExtResource("6_bass")
 Splash = ExtResource("3_splash")
 
 [sub_resource type="Resource" id="Resource_Synth"]
 script = ExtResource("2_musician")
 DisplayName = "SYNTHETISEUR RETRO"
 Color = Color(0.16, 1, 0.28, 1)
+Icon = ExtResource("7_synth")
 Splash = ExtResource("3_splash")
 
 [resource]

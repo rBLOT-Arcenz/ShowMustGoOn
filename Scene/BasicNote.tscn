@@ -1,21 +1,40 @@
 [gd_scene format=3 uid="uid://b6jjw6bj2ani0"]
 
 [ext_resource type="Script" uid="uid://bech6km3rjspo" path="res://Script/Rythm/NoteMovement.cs" id="1_bn16h"]
-[ext_resource type="Texture2D" uid="uid://diq6y8ca7bojb" path="res://Art/UI/RythmBar/UI_Key.png" id="2_bn16h"]
-[ext_resource type="Script" uid="uid://bspv2prrixjku" path="res://Script/UI/Spinner.cs" id="3_6fyut"]
+[ext_resource type="Texture2D" uid="uid://bhn3eq8gdv3ka" path="res://Art/UI/RythmBar/UI_Key_White.png" id="2_bn16h"]
+[ext_resource type="Script" uid="uid://cdrnewc1ktnqt" path="res://Script/UI/NoteSpinner.cs" id="3_6fyut"]
 [ext_resource type="Texture2D" uid="uid://cfay4ui5e5wrd" path="res://Art/UI/RythmBar/UI_Key_Outline.png" id="4_3xllb"]
 [ext_resource type="Script" uid="uid://ds88ejc3k3m5k" path="res://Script/UI/NoteOutline.cs" id="5_3xllb"]
+[ext_resource type="Script" uid="uid://drrqn4d836c31" path="res://Script/UI/NoteSkin.cs" id="6_skin"]
 
 [node name="BasicNote" type="Node2D" unique_id=914980756]
 script = ExtResource("1_bn16h")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1570199808]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1570199808 node_paths=PackedStringArray("Note")]
+self_modulate = Color(0.101960786, 1, 1, 1)
+rotation = 2.3876
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_bn16h")
 script = ExtResource("3_6fyut")
+Note = NodePath("..")
 
 [node name="Outline" type="Sprite2D" parent="Sprite2D" unique_id=1359080555 node_paths=PackedStringArray("Note")]
 scale = Vector2(1.7, 1.7)
 texture = ExtResource("4_3xllb")
 script = ExtResource("5_3xllb")
 Note = NodePath("../..")
+
+[node name="Icon" type="TextureRect" parent="Sprite2D" unique_id=1436018224]
+self_modulate = Color(0.09411765, 0.02745098, 0.101960786, 1)
+offset_left = -56.0
+offset_top = -56.0
+offset_right = 56.0
+offset_bottom = 56.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Skin" type="Node" parent="." unique_id=1104246577 node_paths=PackedStringArray("Key", "IconRect")]
+script = ExtResource("6_skin")
+Key = NodePath("../Sprite2D")
+IconRect = NodePath("../Sprite2D/Icon")
