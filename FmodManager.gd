@@ -16,10 +16,12 @@ var lastCrowdness : int = 0
 func _ready() -> void :
 	GameEvents.SpectatorsChanged.connect(OnSpectatorsChanged)
 	GameEvents.InstrumentSelected.connect(OnInstrumentSelected)
+	GameEvents.InstrumentUnlocked.connect(OnInstrumentUnlocked)
 
 func _exit_tree() -> void :
 	GameEvents.SpectatorsChanged.disconnect(OnSpectatorsChanged)
 	GameEvents.InstrumentSelected.disconnect(OnInstrumentSelected)
+	GameEvents.InstrumentUnlocked.disconnect(OnInstrumentUnlocked)
 
 func OnSpectatorsChanged(spectators: float) -> void :
 	var crowdness : int = clampi(roundi(spectators / spectatorsForMaxCrowdness * maxCrowdness), 0, maxCrowdness)
@@ -34,7 +36,10 @@ func OnInstrumentSelected(instrument: int) -> void :
 		1 : SelectDrummer()
 		2 : SelectBassist()
 		3 : SelectSynth()
-		
+
+func OnInstrumentUnlocked(instrument: int) -> void :
+	ChangeUnlockInstrumentLevel(instrument)
+
 func PlayPerfectSound() -> void :
 	musicPlayerFmodEmitter.set_parameter("Synchronicity", 1)
 	#perfectTimingFmodEmitter.start()
