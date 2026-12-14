@@ -32,7 +32,6 @@ public partial class RythmManager : Node
 	[Export] public bool useTwoInputs = false;
 	[Export] public string debugNoteResource = "res://Script/Rythm/DebugRythmPlaceholder.tscn";
 
-	public List<Instruments> unlockedInstrument = new List<Instruments> { Instruments.Guitar, Instruments.Drums, Instruments.Bass, Instruments.Synth };
 	public Dictionary<int, float> transitionTimeBetweenMusics = new Dictionary<int, float>
 	{
 		{1, 12},
@@ -42,7 +41,8 @@ public partial class RythmManager : Node
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		GameEvents.Instance.InstrumentSelected += OnInstrumentChanged;
+		GameEvents.Instance.InstrumentChanged += OnInstrumentChanged;
+		GameEvents.Instance.MusicChanged += ChangeMusic;
 		notePackedScene = GD.Load<PackedScene>(noteRessource);
 		debugNotePackedScene = GD.Load<PackedScene>(debugNoteResource);
 		currentMusic = musics[0];
@@ -93,7 +93,7 @@ public partial class RythmManager : Node
 	{
 		if(!start)
 		{
-			if (!unlockedInstrument.Contains(instru) || instru == currentlyPlayerInstrument)
+			if (instru == currentlyPlayerInstrument)
 			{
 				return;
 			}
