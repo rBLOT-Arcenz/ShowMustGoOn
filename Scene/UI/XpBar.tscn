@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://domml4xomj1j"]
+
+[ext_resource type="Texture2D" uid="uid://c3vqenuxlt0c" path="res://Art/UI/ProgressBar/UI_ProgressBar_background_Yellow.png" id="1_bi47h"]
+[ext_resource type="Texture2D" uid="uid://dmmcyaf2spx58" path="res://Art/UI/ProgressBar/UI_ProgressBar_background.png" id="2_k0oku"]
+[ext_resource type="Texture2D" uid="uid://d3pw5qlw71ll6" path="res://Art/UI/ProgressBar/UI_ProgressBar_fill.png" id="3_8io4k"]
+[ext_resource type="Texture2D" uid="uid://1qjkohtvyn4a" path="res://Art/UI/ProgressBar/UI_ProgressBar_Stroke.png" id="4_8li7a"]
+[ext_resource type="Script" uid="uid://d1khbjkpxdlij" path="res://Script/UI/XpBar.cs" id="5_xpbar"]
+[ext_resource type="Texture2D" uid="uid://brl43gfv4ve75" path="res://Art/UI/ProgressBar/UI_ProgressBar_level_background.png" id="6_20bmr"]
+[ext_resource type="FontFile" uid="uid://dbbbiedxoravu" path="res://Art/UI/Fonts/Phonk_Regular_DEMO.otf" id="7_3hgoc"]
+[ext_resource type="Texture2D" uid="uid://scvfr8h542i0" path="res://Art/UI/ProgressBar/UI_ProgressBar_star.png" id="8_38oiu"]
+
+[node name="XpBar" type="Control" unique_id=309029695 node_paths=PackedStringArray("Bar", "LevelLabel")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 171.0
+offset_bottom = 20.0
+mouse_filter = 2
+script = ExtResource("5_xpbar")
+Bar = NodePath("TextureProgressBar")
+LevelLabel = NodePath("LevelBox/LevelLabel")
+
+[node name="Background" type="TextureRect" parent="." unique_id=601664121]
+layout_mode = 0
+offset_right = 171.0
+offset_bottom = 20.0
+mouse_filter = 2
+texture = ExtResource("1_bi47h")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=416509581]
+layout_mode = 0
+offset_left = 2.5
+offset_top = 2.5
+offset_right = 166.5
+offset_bottom = 18.5
+mouse_filter = 2
+texture_under = ExtResource("2_k0oku")
+texture_progress = ExtResource("3_8io4k")
+
+[node name="Stroke" type="TextureRect" parent="." unique_id=768480205]
+layout_mode = 0
+offset_left = 2.5
+offset_top = 2.5
+offset_right = 166.5
+offset_bottom = 18.5
+mouse_filter = 2
+texture = ExtResource("4_8li7a")
+
+[node name="LevelBackground" type="TextureRect" parent="." unique_id=968004028]
+layout_mode = 0
+offset_top = -9.0
+offset_right = 55.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("6_20bmr")
+
+[node name="LevelBox" type="HBoxContainer" parent="." unique_id=1402260451]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -7.0
+offset_right = 55.0
+offset_bottom = 6.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="LevelLabel" type="Label" parent="LevelBox" unique_id=722200001]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.9372549, 0.90588236, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("7_3hgoc")
+theme_override_font_sizes/font_size = 8
+text = "LVL 1"
+
+[node name="Star" type="TextureRect" parent="LevelBox" unique_id=500014855]
+modulate = Color(0.9372549, 0.90588236, 0.12156863, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("8_38oiu")
+stretch_mode = 3

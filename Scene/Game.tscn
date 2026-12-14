@@ -16,6 +16,8 @@
 [ext_resource type="Script" uid="uid://ceygigthhal30" path="res://Script/Upgrades/UpgradeInventory.cs" id="15_inventory"]
 [ext_resource type="PackedScene" uid="uid://bcv7ccj0sgmgt" path="res://Scene/RythmBar.tscn" id="16_13sni"]
 [ext_resource type="Resource" uid="uid://buimbts8v6xy7" path="res://Data/Economy/EconomyTuning.tres" id="16_tuning"]
+[ext_resource type="Script" uid="uid://cd0ldk0ydm6gx" path="res://Script/Band/BandManager.cs" id="17_ilbig"]
+[ext_resource type="Resource" uid="uid://cyvbg3hp02isv" path="res://Data/Band/BandTuning.tres" id="18_kfjtm"]
 
 [node name="Game" type="Node2D" unique_id=818771416]
 
@@ -28,10 +30,11 @@ Tuning = ExtResource("16_tuning")
 [node name="UpgradeInventory" type="Node" parent="." unique_id=953812610]
 script = ExtResource("15_inventory")
 
-[node name="Fame" type="Node" parent="." unique_id=1706539949 node_paths=PackedStringArray("Inventory")]
+[node name="Fame" type="Node" parent="." unique_id=1706539949 node_paths=PackedStringArray("Inventory", "BandManager")]
 script = ExtResource("1_ou18a")
 Tuning = ExtResource("16_tuning")
 Inventory = NodePath("../UpgradeInventory")
+BandManager = NodePath("../BandManager")
 
 [node name="Money" type="Node" parent="." unique_id=1238034997 node_paths=PackedStringArray("Fame")]
 script = ExtResource("2_mopgc")
@@ -71,3 +74,9 @@ Inventory = NodePath("../UpgradeInventory")
 
 [node name="RythmBar" parent="." unique_id=1587697778 instance=ExtResource("16_13sni")]
 position = Vector2(0, -50)
+
+[node name="BandManager" type="Node" parent="." unique_id=897611329]
+script = ExtResource("17_ilbig")
+Tuning = ExtResource("18_kfjtm")
+MusicianUpgrade = ExtResource("13_musicians")
+metadata/_custom_type_script = "uid://cd0ldk0ydm6gx"
