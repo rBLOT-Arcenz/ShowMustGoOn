@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cb5eigfdmd5lo" path="res://Art/UI/RythmBar/UI_Key_Line_White.png" id="4_meib4"]
 [ext_resource type="Script" uid="uid://kbyw3xr7ql86" path="res://Script/UI/HitFeedback.cs" id="5_hitfb"]
 [ext_resource type="Script" uid="uid://bspv2prrixjku" path="res://Script/UI/Spinner.cs" id="6_ytbik"]
+[ext_resource type="Script" uid="uid://frtymoeri6v6" path="res://Script/UI/BarShake.cs" id="10_tc07l"]
 
 [sub_resource type="Animation" id="Animation_feiir"]
 resource_name = "RESET"
@@ -344,3 +345,8 @@ offset_left = 150.0
 offset_top = 840.0
 offset_right = 1790.0
 offset_bottom = 1020.0
+
+[node name="BarShake" type="Node" parent="." unique_id=2038842109 node_paths=PackedStringArray("Target")]
+script = ExtResource("10_tc07l")
+Target = NodePath("..")
+metadata/_custom_type_script = "uid://frtymoeri6v6"
