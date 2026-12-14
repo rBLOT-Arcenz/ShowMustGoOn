@@ -4,9 +4,12 @@ extends Node2D
 @export var perfectTimingFmodEmitter : FmodEventEmitter2D
 @export var goodTimingFmodEmitter : FmodEventEmitter2D
 @export var crowdFmodEmitter : FmodEventEmitter2D
-
 @export var maxCrowdness : int = 10
 @export var spectatorsForMaxCrowdness : float = 1000
+@export var selectDrummer : FmodEventEmitter2D
+@export var selectSynth : FmodEventEmitter2D
+@export var selectBassist : FmodEventEmitter2D
+@export var selectGuitarist : FmodEventEmitter2D
 
 var lastCrowdness : int = 0
 
@@ -58,3 +61,14 @@ func ChangeMusic(music: int) -> void :
 func ChangeCrowdness(crowdness: int) -> void :
 	crowdFmodEmitter.set_parameter("Crowdness", crowdness)
 	
+func SelectDrummer() -> void :
+	selectDrummer.start()
+	
+func SelectGuitarist() -> void :
+	selectGuitarist.start()
+	
+func SelectSynth() -> void :
+	selectSynth.start()
+	
+func SelectBassist() -> void :
+	selectBassist.start()
