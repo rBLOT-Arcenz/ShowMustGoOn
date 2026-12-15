@@ -15,6 +15,7 @@ public partial class EconomyTuning : Resource
 	[Export] public float SpectatorsLostOnMiss { get; private set; } = 0f;
 
 	[ExportGroup("Money")]
+	[Export] public float StartingMoney { get; private set; } = 0f;
 	[Export] public float MaxMoney { get; private set; } = 1_000_000f;
 	[Export] public float IncomePerSpectatorPerSecond { get; private set; } = 1f;
 }

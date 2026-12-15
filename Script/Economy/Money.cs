@@ -19,7 +19,7 @@ public partial class Money : Node
 			Tuning = new EconomyTuning();
 		}
 
-		_balance = new Stat(0f, 0f, Tuning.MaxMoney);
+		_balance = new Stat(Tuning.StartingMoney, 0f, Tuning.MaxMoney);
 		if (Fame == null)
 		{
 			GD.PushError("Fame is null");
