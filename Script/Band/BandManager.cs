@@ -11,6 +11,7 @@ public partial class BandManager : Node
 {
 	[Export] public BandTuning Tuning { get; private set; }
 
+	[Export] public Upgrade OpeningUpgrade { get; private set; }
 	[Export] public Upgrade MusicianUpgrade { get; private set; }
 	[Export] public UpgradeInventory Inventory { get; private set; }
 	[Export] public Instruments StartingInstrument { get; private set; } = Instruments.Guitar;
@@ -18,6 +19,7 @@ public partial class BandManager : Node
 
 	private readonly Dictionary<Instruments, MusicianProgress> _progresses = new();
 	private readonly List<Instruments> _unlocked = new();
+	private bool _hasSelection;
 
 	public Instruments Current { get; private set; }
 
@@ -64,14 +66,11 @@ public partial class BandManager : Node
 			EmitXpChanged(instrument);
 		}
 
-		foreach (Instruments instrument in StartingUnlocked)
+		if (OpeningUpgrade == null)
 		{
-			Unlock(instrument);
+			UnlockStartingMusicians();
+			Select(StartingInstrument);
 		}
-		Unlock(StartingInstrument);
-
-		Current = StartingInstrument;
-		GameEvents.Instance?.EmitInstrumentChanged(Current);
 	}
 
 	public bool IsUnlocked(Instruments instrument)
@@ -125,6 +124,15 @@ public partial class BandManager : Node
 		GameEvents.Instance.EmitMusicianXpChanged(instrument, progress.Level, progress.XpInLevel, progress.XpToNextLevel);
 	}
 
+	private void UnlockStartingMusicians()
+	{
+		foreach (Instruments instrument in StartingUnlocked)
+		{
+			Unlock(instrument);
+		}
+		Unlock(StartingInstrument);
+	}
+
 	private void Unlock(Instruments instrument)
 	{
 		if (_unlocked.Contains(instrument))
@@ -138,13 +146,30 @@ public partial class BandManager : Node
 
 	private void OnInstrumentSelected(Instruments instrument)
 	{
-		if (!IsUnlocked(instrument) || instrument == Current)
+		if (!IsUnlocked(instrument))
 		{
 			return;
 		}
 
+		if (_hasSelection && instrument == Current)
+		{
+			return;
+		}
+
+		Select(instrument);
+	}
+
+	private void Select(Instruments instrument)
+	{
+		bool isFirstSelection = !_hasSelection;
+		_hasSelection = true;
 		Current = instrument;
-		GameEvents.Instance.EmitInstrumentChanged(Current);
+		GameEvents.Instance?.EmitInstrumentChanged(Current);
+
+		if (isFirstSelection)
+		{
+			GameEvents.Instance?.EmitConcertStarted();
+		}
 	}
 
 	private void OnNoteScored(Judgement judgement, Instruments musician, float comboMultiplier)
@@ -198,6 +223,11 @@ public partial class BandManager : Node
 
 	private void OnUpgradePurchased(Upgrade upgrade, int level)
 	{
+		if (upgrade == OpeningUpgrade)
+		{
+			UnlockStartingMusicians();
+		}
+
 		if (upgrade == MusicianUpgrade)
 		{
 			switch (level)

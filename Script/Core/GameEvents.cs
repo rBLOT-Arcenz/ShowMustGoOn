@@ -51,6 +51,9 @@ public partial class GameEvents : Node
 	public delegate void MusicChangedEventHandler(int music);
 
 	[Signal]
+	public delegate void ConcertStartedEventHandler();
+
+	[Signal]
 	public delegate void MusicTransitionStartedEventHandler();
 
 	public override void _EnterTree()
@@ -132,6 +135,11 @@ public partial class GameEvents : Node
 	public void EmitMusicChanged(int music)
 	{
 		EmitSignal(SignalName.MusicChanged, music);
+	}
+
+	public void EmitConcertStarted()
+	{
+		EmitSignal(SignalName.ConcertStarted);
 	}
 
 	public void EmitMusicTransitionStarted()

@@ -8,6 +8,7 @@ public partial class Shop : Node
 {
 	[Export] public Money Money { get; private set; }
 	[Export] public UpgradeInventory Inventory { get; private set; }
+	[Export] public Upgrade OpeningUpgrade { get; private set; }
 	[Export] public Godot.Collections.Array<Upgrade> Upgrades { get; private set; } = new();
 
 	public override void _Ready()
@@ -16,6 +17,11 @@ public partial class Shop : Node
 		{
 			GD.PushError("Inventory is null");
 			return;
+		}
+
+		if (OpeningUpgrade != null)
+		{
+			Inventory.Register(OpeningUpgrade);
 		}
 
 		foreach (Upgrade upgrade in Upgrades)

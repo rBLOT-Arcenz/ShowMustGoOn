@@ -8,6 +8,7 @@ public partial class NotePainter : Node
 {
 	[Export] public BandLook Look { get; private set; }
 	[Export] public Node2D NotesParent { get; private set; }
+	[Export] public Instruments StartingInstrument { get; private set; } = Instruments.Guitar;
 
 	private MusicianLook _musician;
 
@@ -39,6 +40,7 @@ public partial class NotePainter : Node
 			return;
 		}
 
+		_musician = Look.Get(StartingInstrument);
 		NotesParent.ChildEnteredTree += OnNoteSpawned;
 	}
 
