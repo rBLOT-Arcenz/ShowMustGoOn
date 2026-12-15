@@ -88,7 +88,7 @@ func ChangePlayer(selectplayer: int) -> void :
 
 func ChangeMusic(music: int) -> void :
 	musicPlayerFmodEmitter.set_parameter("Music", music)
-	competenceUnlockable.set_parameter("Music", music)
+	#competenceUnlockable.set_parameter("Music", music)
 
 func ChangeCrowdness(crowdness: int) -> void :
 	crowdFmodEmitter.set_parameter("Crowdness", crowdness)

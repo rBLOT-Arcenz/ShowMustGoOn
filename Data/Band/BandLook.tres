@@ -39,7 +39,7 @@ Splash = ExtResource("3_splash")
 
 [resource]
 script = ExtResource("1_look")
-Musicians = Dictionary[int, Variant]({
+Musicians = Dictionary[int, ExtResource("2_musician")]({
 0: SubResource("Resource_Guitar"),
 1: SubResource("Resource_Drums"),
 2: SubResource("Resource_Bass"),
