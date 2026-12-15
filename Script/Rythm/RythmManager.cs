@@ -31,9 +31,9 @@ public partial class RythmManager : Node
 	[Export] public Godot.Collections.Array<MusicResource> musics = new Godot.Collections.Array<MusicResource>();
 	Dictionary<int, int> musicLevels = new Dictionary<int, int> 
 	{
-		{1, 1},
-		{2, 3},
-		{3, 5}
+		{0, 1},
+		{1, 3},
+		{2, 5}
 	};
 	[Export] public bool debugMode = true;
 	[Export] public bool useTwoInputs = false;
@@ -104,17 +104,26 @@ public partial class RythmManager : Node
 
 	public async void ChangeMusic(int music)
 	{
+		currentMusicId = music;
+		currentSpawnedIndex = 0;
+
 		fmodManager.Call("ChangeGuitarLevel", musicLevels[currentMusicId]);
 		fmodManager.Call("ChangeDrumsLevel", musicLevels[currentMusicId]);
 		fmodManager.Call("ChangeBassLevel", musicLevels[currentMusicId]);
 		fmodManager.Call("ChangeSynthLevel", musicLevels[currentMusicId]);
 
+		if (notesToArrive.Count > 0)
+		{
+			currentTimer = -transitionTimeBetweenMusics[music] - (notesToArrive[notesToArrive.Count - 1].perfectTiming * 1.1) + timeForNoteToReachJudgement;
+			await Task.Delay((int)(notesToArrive[notesToArrive.Count - 1].perfectTiming * 1000));
+		}
+		else
+		{
+			currentTimer = -transitionTimeBetweenMusics[music] + timeForNoteToReachJudgement;
+		}
 
-		currentMusicId = music;
-		currentTimer = -transitionTimeBetweenMusics[music] - (notesToArrive[notesToArrive.Count - 1].perfectTiming * 1.1) + timeForNoteToReachJudgement;
-		currentSpawnedIndex = 0;
+		GameEvents.Instance.EmitMusicTransitionStarted();
 
-		await Task.Delay((int)(notesToArrive[notesToArrive.Count - 1].perfectTiming * 1000));
 		fmodManager.Call("ChangeMusic", music);
 		foreach (NoteMovement nm in notesToArrive)
 		{
@@ -223,7 +232,7 @@ public partial class RythmManager : Node
 		
 		if (currentTimer >= currentRythm.duration)
 		{
-			currentTimer = 0;
+			currentTimer = 0 + (currentTimer - currentRythm.duration);
 			currentSpawnedIndex = 0;
 		}
 
