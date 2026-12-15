@@ -15,11 +15,180 @@
 [ext_resource type="Texture2D" uid="uid://b8ni5mrb03gqo" path="res://Art/Sprites/Sp_spotlight/Sp_light3.PNG" id="12_light3"]
 [ext_resource type="Texture2D" uid="uid://o1hwqe48as5h" path="res://Art/Sprites/Sp_spotlight/Sp_spotlight3.PNG" id="13_lamp3"]
 [ext_resource type="Script" uid="uid://bev0qttoaml3r" path="res://Script/UI/MusicianSpotlight.cs" id="14_spotlight"]
+[ext_resource type="Shader" uid="uid://cnhxodit48nac" path="res://Art/Sprites/Musician/MusicianOutline.gdshader" id="17_e713e"]
 [ext_resource type="Texture2D" uid="uid://dilcn3lbn30va" path="res://Art/Sprites/Sp_speaker/Sp_speaker_left.PNG" id="17_speaker_left"]
 [ext_resource type="Texture2D" uid="uid://dsigj45c74msh" path="res://Art/Sprites/Sp_speaker/Sp_speaker_right.PNG" id="18_speaker_right"]
 [ext_resource type="Texture2D" uid="uid://qhk8g06vc7es" path="res://Art/Sprites/Sp_speaker/Sp_speaker_top.PNG" id="19_speaker_top"]
 [ext_resource type="Script" uid="uid://kbyw3xr7ql86" path="res://Script/UI/HitFeedback.cs" id="20_hitfb"]
+[ext_resource type="Texture2D" uid="uid://xrbi1xprr3j7" path="res://Art/Sprites/Musician/SP_drum.png" id="20_o8bwt"]
 [ext_resource type="PackedScene" uid="uid://moi4a0q61rry" path="res://Scene/UI/MusicianHoverPanel.tscn" id="21_hoverpanel"]
+
+[sub_resource type="Animation" id="Animation_speaker_RESET"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpeakerLeft:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpeakerRight:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpeakerRight/SpeakerTop:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_speaker_good"]
+resource_name = "good"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpeakerLeft:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.4),
+"transitions": PackedFloat32Array(1, 0.4, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.015, 1.03), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpeakerRight:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.4),
+"transitions": PackedFloat32Array(1, 0.4, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.015, 1.025), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpeakerRight/SpeakerTop:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.4),
+"transitions": PackedFloat32Array(1, 0.4, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.015, 1.03), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_speaker_miss"]
+resource_name = "miss"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpeakerLeft:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpeakerRight:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpeakerRight/SpeakerTop:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_speaker_perfect"]
+resource_name = "perfect"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpeakerLeft:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.4),
+"transitions": PackedFloat32Array(1, 0.4, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.03, 1.06), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpeakerRight:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.4),
+"transitions": PackedFloat32Array(1, 0.4, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.03, 1.05), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpeakerRight/SpeakerTop:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.4),
+"transitions": PackedFloat32Array(1, 0.4, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.03, 1.06), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_speaker"]
+_data = {
+&"RESET": SubResource("Animation_speaker_RESET"),
+&"good": SubResource("Animation_speaker_good"),
+&"miss": SubResource("Animation_speaker_miss"),
+&"perfect": SubResource("Animation_speaker_perfect")
+}
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_beam"]
 blend_mode = 1
@@ -197,172 +366,29 @@ fill_to = Vector2(1, 0.5)
 offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 0.88, 1, 0.6, 1, 0.88, 1, 0.6, 1, 1, 1, 0)
 
-[sub_resource type="Animation" id="Animation_speaker_RESET"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("SpeakerLeft:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("SpeakerRight:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("SpeakerRight/SpeakerTop:scale")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f34eg"]
+resource_local_to_scene = true
+shader = ExtResource("17_e713e")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 0.0
 
-[sub_resource type="Animation" id="Animation_speaker_perfect"]
-resource_name = "perfect"
-length = 0.4
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("SpeakerLeft:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.4),
-"transitions": PackedFloat32Array(1, 0.4, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1.03, 1.06), Vector2(1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("SpeakerRight:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.4),
-"transitions": PackedFloat32Array(1, 0.4, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1.03, 1.05), Vector2(1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("SpeakerRight/SpeakerTop:scale")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.4),
-"transitions": PackedFloat32Array(1, 0.4, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1.03, 1.06), Vector2(1, 1)]
-}
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_knvya"]
+resource_local_to_scene = true
+shader = ExtResource("17_e713e")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 0.0
 
-[sub_resource type="Animation" id="Animation_speaker_good"]
-resource_name = "good"
-length = 0.4
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("SpeakerLeft:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.4),
-"transitions": PackedFloat32Array(1, 0.4, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1.015, 1.03), Vector2(1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("SpeakerRight:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.4),
-"transitions": PackedFloat32Array(1, 0.4, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1.015, 1.025), Vector2(1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("SpeakerRight/SpeakerTop:scale")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.4),
-"transitions": PackedFloat32Array(1, 0.4, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1.015, 1.03), Vector2(1, 1)]
-}
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ksjlh"]
+resource_local_to_scene = true
+shader = ExtResource("17_e713e")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 0.0
 
-[sub_resource type="Animation" id="Animation_speaker_miss"]
-resource_name = "miss"
-length = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("SpeakerLeft:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("SpeakerRight:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("SpeakerRight/SpeakerTop:scale")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_speaker"]
-_data = {
-&"RESET": SubResource("Animation_speaker_RESET"),
-&"good": SubResource("Animation_speaker_good"),
-&"miss": SubResource("Animation_speaker_miss"),
-&"perfect": SubResource("Animation_speaker_perfect")
-}
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fhfkp"]
+resource_local_to_scene = true
+shader = ExtResource("17_e713e")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 0.0
 
 [node name="Scene" type="Node2D" unique_id=1959257404]
 
@@ -495,6 +521,7 @@ scale_amount_max = 0.7
 color_ramp = SubResource("Gradient_dust_fade")
 
 [node name="MusicianButton_guitarist" parent="." unique_id=158359147 instance=ExtResource("3_button")]
+material = SubResource("ShaderMaterial_f34eg")
 offset_left = 826.0
 offset_top = 233.84613
 offset_right = 1076.0
@@ -502,28 +529,31 @@ offset_bottom = 580.0
 texture_normal = ExtResource("2_uq00p")
 
 [node name="MusicianButton_synthe" parent="." unique_id=1580821362 instance=ExtResource("3_button")]
-offset_left = 1312.0
-offset_top = 375.0
-offset_right = 1572.0
-offset_bottom = 735.0
+material = SubResource("ShaderMaterial_knvya")
+offset_left = 1371.0
+offset_top = 392.0
+offset_right = 1631.0
+offset_bottom = 752.0
 texture_normal = ExtResource("4_mmx3p")
 Instrument = 3
 
 [node name="MusicianButton_drum" parent="." unique_id=1052997926 instance=ExtResource("3_button")]
-offset_left = 968.0
-offset_top = 284.0
-offset_right = 1228.0
-offset_bottom = 644.0
-texture_normal = ExtResource("2_drhhl")
+material = SubResource("ShaderMaterial_ksjlh")
+offset_left = 1016.0
+offset_top = 271.0
+offset_right = 1276.0
+offset_bottom = 631.0
+texture_normal = ExtResource("20_o8bwt")
 Instrument = 1
 
 [node name="MusicianButton_bassist" parent="." unique_id=1055061150 instance=ExtResource("3_button")]
-offset_left = 1144.0
-offset_top = 339.0
-offset_right = 1404.0
-offset_bottom = 699.0
+material = SubResource("ShaderMaterial_fhfkp")
+offset_left = 1175.0
+offset_top = 349.0
+offset_right = 1435.0
+offset_bottom = 719.0
 texture_normal = ExtResource("2_drhhl")
 Instrument = 2
 
-[node name="MusicianHoverPanel" parent="." node_paths=PackedStringArray("Musicians") instance=ExtResource("21_hoverpanel")]
+[node name="MusicianHoverPanel" parent="." unique_id=1754479357 node_paths=PackedStringArray("Musicians") instance=ExtResource("21_hoverpanel")]
 Musicians = [NodePath("../MusicianButton_guitarist"), NodePath("../MusicianButton_drum"), NodePath("../MusicianButton_bassist"), NodePath("../MusicianButton_synthe")]
