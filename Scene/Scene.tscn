@@ -27,6 +27,8 @@
 [ext_resource type="Texture2D" uid="uid://bi1wwryydqkyy" path="res://Art/UI/Inputs/UI_Prompt_Click_Released.png" id="24_released"]
 [ext_resource type="Texture2D" uid="uid://5yspwtv0xrry" path="res://Art/UI/Inputs/UI_Prompt_Click_Pressed.png" id="25_pressed"]
 [ext_resource type="Script" uid="uid://c8s0q42nhsyna" path="res://Script/UI/StageLights.cs" id="26_lights"]
+[ext_resource type="PackedScene" uid="uid://c2o3xmxraowwl" path="res://Scene/UI/Crowd.tscn" id="27_crowd"]
+[ext_resource type="PackedScene" uid="uid://byanjvexo1ava" path="res://Scene/UI/Neon.tscn" id="28_neon"]
 
 [sub_resource type="Animation" id="Animation_speaker_RESET"]
 length = 0.001
@@ -406,6 +408,20 @@ tracks/2/keys = {
 "update": 0,
 "values": [0.0, 0.85]
 }
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Neon/Animations")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"on"],
+"method": &"play"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_idle"]
 resource_name = "idle"
@@ -595,6 +611,7 @@ shader_parameter/outline_color = Color(1, 1, 1, 1)
 shader_parameter/outline_width = 0.0
 
 [node name="Scene" type="Node2D" unique_id=1959257404]
+z_index = -1
 
 [node name="SpScene" type="Sprite2D" parent="." unique_id=1206097481]
 texture = ExtResource("1_xr0te")
@@ -632,6 +649,9 @@ position = Vector2(883, 0)
 script = ExtResource("26_lights")
 Animations = NodePath("LightsAnimation")
 MainLight = NodePath("MusicianSpotlight")
+
+[node name="Neon" parent="StageLights" unique_id=1402117860 instance=ExtResource("28_neon")]
+position = Vector2(411, 74)
 
 [node name="Bar" type="Sprite2D" parent="StageLights" unique_id=1402117790]
 texture = ExtResource("11_bar")
@@ -765,7 +785,10 @@ offset_bottom = 719.0
 texture_normal = ExtResource("2_drhhl")
 Instrument = 2
 
+[node name="Crowd" parent="." unique_id=1504287947 instance=ExtResource("27_crowd")]
+
 [node name="MusicianHoverPanel" parent="." unique_id=1754479357 node_paths=PackedStringArray("Musicians") instance=ExtResource("21_hoverpanel")]
+z_index = 1
 Musicians = [NodePath("../MusicianButton_guitarist"), NodePath("../MusicianButton_drum"), NodePath("../MusicianButton_bassist"), NodePath("../MusicianButton_synthe")]
 
 [node name="DrumPrompt" parent="." unique_id=1754479358 instance=ExtResource("22_prompt")]

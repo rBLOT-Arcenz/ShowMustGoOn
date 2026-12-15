@@ -59,6 +59,9 @@ public partial class GameEvents : Node
 	[Signal]
 	public delegate void MusicTransitionStartedEventHandler();
 
+	[Signal]
+	public delegate void CrowdLevelChangedEventHandler(int level, int maxLevel);
+
 	public override void _EnterTree()
 	{
 		Instance = this;
@@ -153,5 +156,10 @@ public partial class GameEvents : Node
 	public void EmitMusicTransitionStarted()
 	{
 		EmitSignal(SignalName.MusicTransitionStarted);
+	}
+
+	public void EmitCrowdLevelChanged(int level, int maxLevel)
+	{
+		EmitSignal(SignalName.CrowdLevelChanged, level, maxLevel);
 	}
 }

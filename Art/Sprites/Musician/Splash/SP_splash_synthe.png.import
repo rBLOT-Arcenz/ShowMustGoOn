@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2o445qwc614a"
-path="res://.godot/imported/SP_splash_placeholder.png-f051cbc2f091eb1ac60948564fb0e82d.ctex"
+uid="uid://gohenae6xh7b"
+path="res://.godot/imported/SP_splash_synthe.png-4e438104c1f7cffbca1538254eae8327.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Sprites/Musician/Splash/SP_splash_placeholder.png"
-dest_files=["res://.godot/imported/SP_splash_placeholder.png-f051cbc2f091eb1ac60948564fb0e82d.ctex"]
+source_file="res://Art/Sprites/Musician/Splash/SP_splash_synthe.png"
+dest_files=["res://.godot/imported/SP_splash_synthe.png-4e438104c1f7cffbca1538254eae8327.ctex"]
 
 [params]
 
