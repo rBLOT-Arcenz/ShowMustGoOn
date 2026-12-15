@@ -12,7 +12,7 @@ public partial class GameEvents : Node
 	public delegate void NoteJudgedEventHandler(Judgement judgement, Instruments musician);
 	
 	[Signal] 
-	public delegate void NoteScoredEventHandler(Judgement judgement, float comboMultiplier);
+	public delegate void NoteScoredEventHandler(Judgement judgement, Instruments musician, float comboMultiplier);
 
 	[Signal]
 	public delegate void ComboChangedEventHandler(int streak, ComboTier tier, ComboTier nextTier);
@@ -69,9 +69,9 @@ public partial class GameEvents : Node
 		EmitSignal(SignalName.NoteJudged, Variant.From(judgement), Variant.From(musician));
 	}
 
-	public void EmitNoteScored(Judgement judgement, float comboMultiplier)
+	public void EmitNoteScored(Judgement judgement, Instruments musician, float comboMultiplier)
 	{
-		EmitSignal(SignalName.NoteScored, Variant.From(judgement), comboMultiplier);
+		EmitSignal(SignalName.NoteScored, Variant.From(judgement), Variant.From(musician), comboMultiplier);
 	}
 
 	public void EmitComboChanged(int streak, ComboTier tier, ComboTier nextTier)

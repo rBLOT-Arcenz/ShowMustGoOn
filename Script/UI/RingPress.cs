@@ -51,7 +51,7 @@ public partial class RingPress : Node
 		}
 	}
 
-	private void OnNoteJudged(Judgement judgement)
+	private void OnNoteJudged(Judgement judgement, Instruments musician)
 	{
 		if (Animations == null)
 		{

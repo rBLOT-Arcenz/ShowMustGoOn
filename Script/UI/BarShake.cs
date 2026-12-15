@@ -63,7 +63,7 @@ public partial class BarShake : Node
 		Target.Position = _restPosition + direction * _strength * fade * fade;
 	}
 
-	private void OnNoteJudged(Judgement judgement)
+	private void OnNoteJudged(Judgement judgement, Instruments musician)
 	{
 		switch (judgement)
 		{

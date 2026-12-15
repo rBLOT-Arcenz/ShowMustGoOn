@@ -38,7 +38,7 @@ public partial class TierPhrase : Label
 		Animations.Play("show");
 	}
 
-	private void OnNoteJudged(Judgement judgement)
+	private void OnNoteJudged(Judgement judgement, Instruments musician)
 	{
 		if (judgement == Judgement.Miss)
 		{

@@ -37,7 +37,7 @@ public partial class NoteBurstSpawner : Node2D
 		}
 	}
 
-	private void OnNoteJudged(Judgement judgement)
+	private void OnNoteJudged(Judgement judgement, Instruments musician)
 	{
 		if (BurstScene == null || NotesParent == null)
 		{
