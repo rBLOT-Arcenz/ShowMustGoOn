@@ -13,6 +13,7 @@ extends Node2D
 @export var clickCompetence : FmodEventEmitter2D
 @export var hoverCompetence : FmodEventEmitter2D
 
+
 var lastCrowdness : int = 0
 
 func _ready() -> void :
