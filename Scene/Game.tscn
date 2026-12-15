@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://by7u52ns5ctmr" path="res://Script/Economy/Fame.cs" id="1_ou18a"]
 [ext_resource type="Script" uid="uid://c646pgpefu6s8" path="res://Script/Economy/Money.cs" id="2_mopgc"]
 [ext_resource type="Script" uid="uid://c4qlpjq3tybva" path="res://Script/Debug/DebugEconomyLabel.cs" id="3_ivtx6"]
+[ext_resource type="Script" uid="uid://dep6v3vpana44" path="res://Script/Debug/DebugRhythmInput.cs" id="4_dbgin"]
 [ext_resource type="Script" uid="uid://do3fdcwdtucf4" path="res://Script/Economy/Combo.cs" id="7_combo"]
 [ext_resource type="Script" uid="uid://biwc4poghbpsj" path="res://Script/Upgrades/Shop.cs" id="8_shop"]
 [ext_resource type="Script" uid="uid://bi6j3qfhcfpow" path="res://Script/Upgrades/Upgrade.cs" id="9_upgrade"]
@@ -61,6 +62,10 @@ Fame = NodePath("../Fame")
 Money = NodePath("../Money")
 Combo = NodePath("../Combo")
 Inventory = NodePath("../UpgradeInventory")
+
+[node name="DebugRhythmInput" type="Node" parent="." unique_id=1371530720 node_paths=PackedStringArray("BandManager")]
+script = ExtResource("4_dbgin")
+BandManager = NodePath("../BandManager")
 
 [node name="Hud" parent="." unique_id=398687034 node_paths=PackedStringArray("Money", "Fame", "Shop", "Inventory") instance=ExtResource("14_hud")]
 Money = NodePath("../Money")
