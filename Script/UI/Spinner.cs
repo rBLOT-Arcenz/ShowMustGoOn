@@ -4,11 +4,10 @@ namespace ShowMustGoOn.UI;
 
 public partial class Spinner : Node2D
 {
-	[Export] public float DegreesPerSecond { get; private set; } = 70f;
+	[Export] public float DegreesPerSecond { get; private set; } = 15f;
 
 	public override void _Process(double delta)
 	{
-		double seconds = Time.GetTicksMsec() / 1000.0;
-		RotationDegrees = (float)(seconds * DegreesPerSecond % 360.0);
+		RotationDegrees += DegreesPerSecond * (float)delta;
 	}
 }

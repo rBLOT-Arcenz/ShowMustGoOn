@@ -77,11 +77,13 @@ public partial class ShopCard : Button
 		switch (_upgrade.Target)
 		{
 			case UpgradeStat.SpectatorGain:
-				return ("Public x" + multiplier.ToString("0.##"));
+				return "Public " + NumberFormat.FormatMultiplier(multiplier);
 			case UpgradeStat.PerfectGain:
-				return ("Perfect x" + multiplier.ToString("0.##"));
+				return "Perfect " + NumberFormat.FormatMultiplier(multiplier);
+			case UpgradeStat.MusicGain:
+				return "Public & XP " + NumberFormat.FormatMultiplier(multiplier);
 			default:
-				return "";
+				return _upgrade.EffectText;
 		}
 	}
 
@@ -121,8 +123,14 @@ public partial class ShopCard : Button
 			return;
 		}
 
+		CardState? previousState = _state;
 		_state = state;
 		ApplyState(state);
+
+		if (previousState == CardState.Unaffordable && state == CardState.Affordable)
+		{
+			GameEvents.Instance?.EmitUpgradeAffordable(_upgrade);
+		}
 	}
 
 	private CardState ComputeState()
@@ -179,6 +187,7 @@ public partial class ShopCard : Button
 		if (shouldShow)
 		{
 			Animations.Play("hover");
+			GameEvents.Instance?.EmitUpgradeHovered(_upgrade);
 		}
 		else
 		{

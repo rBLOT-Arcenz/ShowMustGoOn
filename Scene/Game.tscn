@@ -18,10 +18,16 @@
 [ext_resource type="Resource" uid="uid://buimbts8v6xy7" path="res://Data/Economy/EconomyTuning.tres" id="16_tuning"]
 [ext_resource type="Script" uid="uid://cd0ldk0ydm6gx" path="res://Script/Band/BandManager.cs" id="17_ilbig"]
 [ext_resource type="Resource" uid="uid://cyvbg3hp02isv" path="res://Data/Band/BandTuning.tres" id="18_kfjtm"]
+[ext_resource type="Resource" uid="uid://bwbvki430d7r" path="res://Data/Upgrades/Musics.tres" id="19_musics"]
+[ext_resource type="Script" uid="uid://cgvl0ebic6jjv" path="res://Script/Band/MusicManager.cs" id="20_musmgr"]
+[ext_resource type="PackedScene" uid="uid://c5kqkmnbegw6l" path="res://Scene/UI/ComboSplash.tscn" id="21_splash"]
 
 [node name="Game" type="Node2D" unique_id=818771416]
 
 [node name="Scene" parent="." unique_id=1959257404 instance=ExtResource("1_ilbig")]
+
+[node name="ComboSplash" parent="." unique_id=1185291623 node_paths=PackedStringArray("StarBorders") instance=ExtResource("21_splash")]
+StarBorders = []
 
 [node name="Combo" type="Node" parent="." unique_id=350403554]
 script = ExtResource("7_combo")
@@ -45,7 +51,7 @@ Fame = NodePath("../Fame")
 script = ExtResource("8_shop")
 Money = NodePath("../Money")
 Inventory = NodePath("../UpgradeInventory")
-Upgrades = Array[ExtResource("9_upgrade")]([ExtResource("11_fame"), ExtResource("12_perfect"), ExtResource("13_musicians")])
+Upgrades = Array[ExtResource("9_upgrade")]([ExtResource("11_fame"), ExtResource("12_perfect"), ExtResource("13_musicians"), ExtResource("19_musics")])
 
 [node name="DebugEconomyLabel" type="Label" parent="." unique_id=923845387 node_paths=PackedStringArray("Fame", "Money", "Combo", "Inventory")]
 offset_left = 1480.0
@@ -73,10 +79,15 @@ Shop = NodePath("../Shop")
 Inventory = NodePath("../UpgradeInventory")
 
 [node name="RythmBar" parent="." unique_id=1587697778 instance=ExtResource("16_13sni")]
-position = Vector2(0, -50)
+position = Vector2(0, 10)
 
 [node name="BandManager" type="Node" parent="." unique_id=897611329]
 script = ExtResource("17_ilbig")
 Tuning = ExtResource("18_kfjtm")
 MusicianUpgrade = ExtResource("13_musicians")
 metadata/_custom_type_script = "uid://cd0ldk0ydm6gx"
+
+[node name="MusicManager" type="Node" parent="." unique_id=852836955]
+script = ExtResource("20_musmgr")
+MusicUpgrade = ExtResource("19_musics")
+metadata/_custom_type_script = "uid://cgvl0ebic6jjv"

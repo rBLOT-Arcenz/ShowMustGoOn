@@ -8,6 +8,7 @@ public partial class MusicianButton : TextureButton
 {
 	[Export] public Instruments Instrument { get; private set; }
 	[Export] public XpBar XpBar { get; private set; }
+	[Export] public float HitInset { get; private set; } = 40f;
 
 	private bool _isUnlocked;
 	private bool _isSelected;
@@ -40,6 +41,12 @@ public partial class MusicianButton : TextureButton
 	{
 		Pressed += OnPressed;
 		ApplyState();
+	}
+
+	public override bool _HasPoint(Vector2 point)
+	{
+		Rect2 hitArea = new Rect2(HitInset, 0f, Size.X - HitInset * 2f, Size.Y);
+		return hitArea.HasPoint(point);
 	}
 
 	private void OnPressed()

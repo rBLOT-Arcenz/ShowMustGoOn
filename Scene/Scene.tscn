@@ -5,12 +5,494 @@
 [ext_resource type="Texture2D" uid="uid://057roer3nldi" path="res://Art/Sprites/Musician/SP_guitarist.png" id="2_uq00p"]
 [ext_resource type="PackedScene" path="res://Scene/UI/MusicianButton.tscn" id="3_button"]
 [ext_resource type="Texture2D" uid="uid://b257gnkv30pmf" path="res://Art/Sprites/Musician/SP_synthe.png" id="4_mmx3p"]
+[ext_resource type="Texture2D" uid="uid://dth2cmmb7t7p1" path="res://Art/Sprites/Sp_spotlight/Sp_light1.PNG" id="5_light1"]
+[ext_resource type="Texture2D" uid="uid://d00qol1yomogg" path="res://Art/Sprites/Sp_spotlight/Sp_spotlight1.PNG" id="6_lamp1"]
+[ext_resource type="Texture2D" uid="uid://b86rdrxdokqkq" path="res://Art/Sprites/Sp_spotlight/Sp_light2.PNG" id="7_light2"]
+[ext_resource type="Texture2D" uid="uid://d25u3vxqg85m5" path="res://Art/Sprites/Sp_spotlight/Sp_spotlight2.PNG" id="8_lamp2"]
+[ext_resource type="Texture2D" uid="uid://b132l0etak7pj" path="res://Art/Sprites/Sp_spotlight/Sp_light4.PNG" id="9_light4"]
+[ext_resource type="Texture2D" uid="uid://nsduku72aq45" path="res://Art/Sprites/Sp_spotlight/Sp_spotlight4.PNG" id="10_lamp4"]
+[ext_resource type="Texture2D" uid="uid://bkbvl7syoiurh" path="res://Art/Sprites/Sp_spotlight/Sp_bar_spotlight.PNG" id="11_bar"]
+[ext_resource type="Texture2D" uid="uid://b8ni5mrb03gqo" path="res://Art/Sprites/Sp_spotlight/Sp_light3.PNG" id="12_light3"]
+[ext_resource type="Texture2D" uid="uid://o1hwqe48as5h" path="res://Art/Sprites/Sp_spotlight/Sp_spotlight3.PNG" id="13_lamp3"]
+[ext_resource type="Script" uid="uid://bev0qttoaml3r" path="res://Script/UI/MusicianSpotlight.cs" id="14_spotlight"]
+[ext_resource type="Texture2D" uid="uid://dilcn3lbn30va" path="res://Art/Sprites/Sp_speaker/Sp_speaker_left.PNG" id="17_speaker_left"]
+[ext_resource type="Texture2D" uid="uid://dsigj45c74msh" path="res://Art/Sprites/Sp_speaker/Sp_speaker_right.PNG" id="18_speaker_right"]
+[ext_resource type="Texture2D" uid="uid://qhk8g06vc7es" path="res://Art/Sprites/Sp_speaker/Sp_speaker_top.PNG" id="19_speaker_top"]
+[ext_resource type="Script" uid="uid://kbyw3xr7ql86" path="res://Script/UI/HitFeedback.cs" id="20_hitfb"]
+[ext_resource type="PackedScene" uid="uid://moi4a0q61rry" path="res://Scene/UI/MusicianHoverPanel.tscn" id="21_hoverpanel"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_beam"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Light1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Light1/Beam:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.85]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Light2:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Light2/Beam:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.4]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Light4:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Light4/Beam:modulate:a")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 12.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Light1:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.5, 7, 10, 12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.32, -0.08, 0.12, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Light1/Beam:modulate:a")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3, 6, 9, 12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.85, 0.5, 0.9, 0.55, 0.85]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Light2:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3, 6.5, 9.5, 12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.2, -0.12, -0.2, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Light2/Beam:modulate:a")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.5, 5.5, 9, 12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.4, 0.25, 0.5, 0.25, 0.4]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Light4:rotation")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 4, 8, 12),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.05, -0.05, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Light4/Beam:modulate:a")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 2, 5, 8, 12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.88, 1.0, 0.88, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lights"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"idle": SubResource("Animation_idle")
+}
+
+[sub_resource type="Gradient" id="Gradient_dust_dot"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dust"]
+gradient = SubResource("Gradient_dust_dot")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_dust_fade"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 0.88, 1, 0.6, 1, 0.88, 1, 0.6, 1, 1, 1, 0)
+
+[sub_resource type="Animation" id="Animation_speaker_RESET"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpeakerLeft:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpeakerRight:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpeakerRight/SpeakerTop:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_speaker_perfect"]
+resource_name = "perfect"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpeakerLeft:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.4),
+"transitions": PackedFloat32Array(1, 0.4, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.03, 1.06), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpeakerRight:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.4),
+"transitions": PackedFloat32Array(1, 0.4, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.03, 1.05), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpeakerRight/SpeakerTop:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.4),
+"transitions": PackedFloat32Array(1, 0.4, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.03, 1.06), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_speaker_good"]
+resource_name = "good"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpeakerLeft:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.4),
+"transitions": PackedFloat32Array(1, 0.4, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.015, 1.03), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpeakerRight:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.4),
+"transitions": PackedFloat32Array(1, 0.4, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.015, 1.025), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpeakerRight/SpeakerTop:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.4),
+"transitions": PackedFloat32Array(1, 0.4, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.015, 1.03), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_speaker_miss"]
+resource_name = "miss"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpeakerLeft:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpeakerRight:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpeakerRight/SpeakerTop:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_speaker"]
+_data = {
+&"RESET": SubResource("Animation_speaker_RESET"),
+&"good": SubResource("Animation_speaker_good"),
+&"miss": SubResource("Animation_speaker_miss"),
+&"perfect": SubResource("Animation_speaker_perfect")
+}
 
 [node name="Scene" type="Node2D" unique_id=1959257404]
 
 [node name="SpScene" type="Sprite2D" parent="." unique_id=1206097481]
 texture = ExtResource("1_xr0te")
 centered = false
+
+[node name="Speakers" type="Node2D" parent="." unique_id=1402117910]
+
+[node name="SpeakerLeft" type="Sprite2D" parent="Speakers" unique_id=1402117911]
+position = Vector2(1270, 556)
+texture = ExtResource("17_speaker_left")
+centered = false
+offset = Vector2(-1270, -556)
+
+[node name="SpeakerRight" type="Sprite2D" parent="Speakers" unique_id=1402117912]
+position = Vector2(1620, 705)
+texture = ExtResource("18_speaker_right")
+centered = false
+offset = Vector2(-1620, -705)
+
+[node name="SpeakerTop" type="Sprite2D" parent="Speakers/SpeakerRight" unique_id=1402117913]
+position = Vector2(25, -197)
+texture = ExtResource("19_speaker_top")
+centered = false
+offset = Vector2(-1645, -508)
+
+[node name="SpeakerAnimations" type="AnimationPlayer" parent="Speakers" unique_id=1402117914]
+libraries/ = SubResource("AnimationLibrary_speaker")
+
+[node name="SpeakerFeedback" type="Node" parent="Speakers" unique_id=1402117915 node_paths=PackedStringArray("Animations")]
+script = ExtResource("20_hitfb")
+Animations = NodePath("../SpeakerAnimations")
+
+[node name="StageLights" type="Node2D" parent="." unique_id=1402117731]
+position = Vector2(883, 0)
+
+[node name="Bar" type="Sprite2D" parent="StageLights" unique_id=1402117790]
+texture = ExtResource("11_bar")
+centered = false
+
+[node name="Light1" type="Node2D" parent="StageLights" unique_id=1402117810]
+position = Vector2(340, 18)
+
+[node name="Lamp" type="Sprite2D" parent="StageLights/Light1" unique_id=1402117812]
+texture = ExtResource("6_lamp1")
+centered = false
+offset = Vector2(-340, -21)
+
+[node name="Beam" type="Sprite2D" parent="StageLights/Light1" unique_id=1402117811]
+modulate = Color(1, 1, 1, 0.85)
+material = SubResource("CanvasItemMaterial_beam")
+texture = ExtResource("5_light1")
+centered = false
+offset = Vector2(-340, -21)
+
+[node name="Light2" type="Node2D" parent="StageLights" unique_id=1402117820]
+position = Vector2(456, 23)
+
+[node name="Beam" type="Sprite2D" parent="StageLights/Light2" unique_id=1402117821]
+modulate = Color(1, 1, 1, 0.4)
+material = SubResource("CanvasItemMaterial_beam")
+texture = ExtResource("7_light2")
+centered = false
+offset = Vector2(-456, -27)
+
+[node name="Lamp" type="Sprite2D" parent="StageLights/Light2" unique_id=1402117822]
+texture = ExtResource("8_lamp2")
+centered = false
+offset = Vector2(-456, -27)
+
+[node name="MusicianSpotlight" type="Node2D" parent="StageLights" unique_id=1402117830 node_paths=PackedStringArray("BeamPivot", "Musicians")]
+position = Vector2(565, 24)
+script = ExtResource("14_spotlight")
+BeamPivot = NodePath("BeamPivot")
+Musicians = [NodePath("../../MusicianButton_guitarist"), NodePath("../../MusicianButton_drum"), NodePath("../../MusicianButton_bassist"), NodePath("../../MusicianButton_synthe")]
+
+[node name="BeamPivot" type="Node2D" parent="StageLights/MusicianSpotlight" unique_id=1402117831]
+position = Vector2(-12, 25)
+rotation = 0.4078
+scale = Vector2(0.5, 1)
+
+[node name="Beam" type="Sprite2D" parent="StageLights/MusicianSpotlight/BeamPivot" unique_id=1402117832]
+modulate = Color(1, 1, 1, 0.9)
+material = SubResource("CanvasItemMaterial_beam")
+rotation = -0.4078
+texture = ExtResource("12_light3")
+centered = false
+offset = Vector2(-553, -55)
+
+[node name="Lamp" type="Sprite2D" parent="StageLights/MusicianSpotlight" unique_id=1402117833]
+texture = ExtResource("13_lamp3")
+centered = false
+offset = Vector2(-565, -30)
+
+[node name="Light4" type="Node2D" parent="StageLights" unique_id=1402117840]
+position = Vector2(765, 50)
+
+[node name="Lamp" type="Sprite2D" parent="StageLights/Light4" unique_id=1402117842]
+texture = ExtResource("10_lamp4")
+centered = false
+offset = Vector2(-765, -50)
+
+[node name="Beam" type="Sprite2D" parent="StageLights/Light4" unique_id=1402117841]
+material = SubResource("CanvasItemMaterial_beam")
+texture = ExtResource("9_light4")
+centered = false
+offset = Vector2(-517, -165)
+
+[node name="LightsAnimation" type="AnimationPlayer" parent="StageLights" unique_id=1402117795]
+libraries/ = SubResource("AnimationLibrary_lights")
+autoplay = &"idle"
+
+[node name="Dust" type="CPUParticles2D" parent="." unique_id=1402117902]
+material = SubResource("CanvasItemMaterial_beam")
+position = Vector2(1290, 380)
+amount = 60
+texture = SubResource("GradientTexture2D_dust")
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(530, 320)
+direction = Vector2(1, -0.4)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 20.0
+scale_amount_min = 0.25
+scale_amount_max = 0.7
+color_ramp = SubResource("Gradient_dust_fade")
 
 [node name="MusicianButton_guitarist" parent="." unique_id=158359147 instance=ExtResource("3_button")]
 offset_left = 826.0
@@ -42,3 +524,6 @@ offset_right = 1404.0
 offset_bottom = 699.0
 texture_normal = ExtResource("2_drhhl")
 Instrument = 2
+
+[node name="MusicianHoverPanel" parent="." node_paths=PackedStringArray("Musicians") instance=ExtResource("21_hoverpanel")]
+Musicians = [NodePath("../MusicianButton_guitarist"), NodePath("../MusicianButton_drum"), NodePath("../MusicianButton_bassist"), NodePath("../MusicianButton_synthe")]

@@ -1,4 +1,5 @@
 using Godot;
+using ShowMustGoOn.Economy;
 using ShowMustGoOn.Upgrades;
 
 namespace ShowMustGoOn.Core;
@@ -8,13 +9,25 @@ public partial class GameEvents : Node
 	public static GameEvents Instance { get; private set; }
 
 	[Signal]
-	public delegate void NoteJudgedEventHandler(Judgement judgement);
+	public delegate void NoteJudgedEventHandler(Judgement judgement, Instruments musician);
 	
 	[Signal] 
 	public delegate void NoteScoredEventHandler(Judgement judgement, float comboMultiplier);
 
 	[Signal]
+	public delegate void ComboChangedEventHandler(int streak, ComboTier tier, ComboTier nextTier);
+
+	[Signal]
+	public delegate void ComboTierReachedEventHandler(ComboTier tier);
+
+	[Signal]
 	public delegate void UpgradePurchasedEventHandler(Upgrade upgrade, int level);
+
+	[Signal]
+	public delegate void UpgradeHoveredEventHandler(Upgrade upgrade);
+
+	[Signal]
+	public delegate void UpgradeAffordableEventHandler(Upgrade upgrade);
 
 	[Signal]
 	public delegate void SpectatorsChangedEventHandler(float spectators);
@@ -37,6 +50,9 @@ public partial class GameEvents : Node
 	[Signal]
 	public delegate void MusicChangedEventHandler(int music);
 
+	[Signal]
+	public delegate void MusicTransitionStartedEventHandler();
+
 	public override void _EnterTree()
 	{
 		Instance = this;
@@ -48,9 +64,9 @@ public partial class GameEvents : Node
 			Instance = null;
 	}
 
-	public void EmitNoteJudged(Judgement judgement)
+	public void EmitNoteJudged(Judgement judgement, Instruments musician)
 	{
-		EmitSignal(SignalName.NoteJudged, Variant.From(judgement));
+		EmitSignal(SignalName.NoteJudged, Variant.From(judgement), Variant.From(musician));
 	}
 
 	public void EmitNoteScored(Judgement judgement, float comboMultiplier)
@@ -58,9 +74,29 @@ public partial class GameEvents : Node
 		EmitSignal(SignalName.NoteScored, Variant.From(judgement), comboMultiplier);
 	}
 
+	public void EmitComboChanged(int streak, ComboTier tier, ComboTier nextTier)
+	{
+		EmitSignal(SignalName.ComboChanged, streak, tier, nextTier);
+	}
+
+	public void EmitComboTierReached(ComboTier tier)
+	{
+		EmitSignal(SignalName.ComboTierReached, tier);
+	}
+
 	public void EmitUpgradePurchased(Upgrade upgrade, int level)
 	{
 		EmitSignal(SignalName.UpgradePurchased, upgrade, level);
+	}
+
+	public void EmitUpgradeHovered(Upgrade upgrade)
+	{
+		EmitSignal(SignalName.UpgradeHovered, upgrade);
+	}
+
+	public void EmitUpgradeAffordable(Upgrade upgrade)
+	{
+		EmitSignal(SignalName.UpgradeAffordable, upgrade);
 	}
 
 	public void EmitSpectatorsChanged(float spectators)
@@ -91,5 +127,15 @@ public partial class GameEvents : Node
 	public void EmitMusicianXpChanged(Instruments instrument, int level, int xpInLevel, int xpToNextLevel)
 	{
 		EmitSignal(SignalName.MusicianXpChanged, Variant.From(instrument), level, xpInLevel, xpToNextLevel);
+	}
+
+	public void EmitMusicChanged(int music)
+	{
+		EmitSignal(SignalName.MusicChanged, music);
+	}
+
+	public void EmitMusicTransitionStarted()
+	{
+		EmitSignal(SignalName.MusicTransitionStarted);
 	}
 }

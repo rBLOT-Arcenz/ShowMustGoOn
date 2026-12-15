@@ -23,5 +23,4 @@ script = ExtResource("2_upgrade")
 DisplayName = "Musiciens"
 Description = "Un nouveau musicien rejoint le groupe sur scène."
 Category = 1
-Target = 1
 Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03")])

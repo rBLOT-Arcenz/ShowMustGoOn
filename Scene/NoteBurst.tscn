@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://diq6y8ca7bojb" path="res://Art/UI/RythmBar/UI_Key.png" id="2_k"]
 [ext_resource type="Texture2D" uid="uid://cb5eigfdmd5lo" path="res://Art/UI/RythmBar/UI_Key_Line_White.png" id="3_w"]
 [ext_resource type="Script" uid="uid://bspv2prrixjku" path="res://Script/UI/Spinner.cs" id="4_s"]
+[ext_resource type="Texture2D" uid="uid://bhn3eq8gdv3ka" path="res://Art/UI/RythmBar/UI_Key_White.png" id="5_white"]
 
 [sub_resource type="Curve" id="Curve_1"]
 _data = [Vector2(0, 1), 0.0, -1.0, 0, 1, Vector2(1, 0), -1.0, 0.0, 1, 0]
@@ -124,13 +125,15 @@ _data = {
 &"perfect": SubResource("A_p")
 }
 
-[node name="NoteBurst" type="Node2D" unique_id=662465251 node_paths=PackedStringArray("Animations")]
+[node name="NoteBurst" type="Node2D" unique_id=662465251 node_paths=PackedStringArray("Animations", "Ghost")]
 script = ExtResource("1_b")
 Animations = NodePath("AnimationPlayer")
+Ghost = NodePath("Ghost")
 
 [node name="Ghost" type="Sprite2D" parent="." unique_id=1176614162]
+self_modulate = Color(0.101960786, 1, 1, 1)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_k")
+texture = ExtResource("5_white")
 script = ExtResource("4_s")
 
 [node name="PerfectParticles" type="CPUParticles2D" parent="." unique_id=136290729]

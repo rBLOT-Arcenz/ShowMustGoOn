@@ -5,5 +5,6 @@ public enum UpgradeStat
 	None,
 	SpectatorGain,
 	MoneyGain,
-	PerfectGain
+	PerfectGain,
+	MusicGain
 }

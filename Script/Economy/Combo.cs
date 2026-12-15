@@ -66,6 +66,8 @@ public partial class Combo : Node
 
 	private void OnNoteJudged(Judgement judgement)
 	{
+		int previousTier = Tier;
+
 		switch (judgement)
 		{
 			case Judgement.Perfect:
@@ -78,6 +80,22 @@ public partial class Combo : Node
 		}
 		UpdateTier();
 		GameEvents.Instance.EmitNoteScored(judgement, Multiplier);
+		GameEvents.Instance.EmitComboChanged((int)_streak.Value, GetTier(Tier), GetTier(Tier + 1));
+
+		if (Tier > previousTier)
+		{
+			GameEvents.Instance.EmitComboTierReached(GetTier(Tier));
+		}
+	}
+
+	private ComboTier GetTier(int index)
+	{
+		if (index < 0 || index >= Tuning.ComboTiers.Count)
+		{
+			return null;
+		}
+
+		return Tuning.ComboTiers[index];
 	}
 
 	private void DropTiers(int count)
