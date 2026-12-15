@@ -13,6 +13,7 @@ extends Node2D
 @export var clickCompetence : FmodEventEmitter2D
 @export var hoverCompetence : FmodEventEmitter2D
 
+
 var lastCrowdness : int = 0
 
 func _ready() -> void :
@@ -88,7 +89,7 @@ func ChangePlayer(selectplayer: int) -> void :
 
 func ChangeMusic(music: int) -> void :
 	musicPlayerFmodEmitter.set_parameter("Music", music)
-	competenceUnlockable.set_parameter("Music", music)
+	#competenceUnlockable.set_parameter("Music", music)
 
 func ChangeCrowdness(crowdness: int) -> void :
 	crowdFmodEmitter.set_parameter("Crowdness", crowdness)

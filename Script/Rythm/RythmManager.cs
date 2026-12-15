@@ -1,5 +1,6 @@
 using Godot;
 using ShowMustGoOn.Core;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
@@ -17,7 +18,7 @@ public partial class RythmManager : Node
 	List<NoteMovement> notesToArrive = new List<NoteMovement>();
 	Instruments currentlyPlayerInstrument;
 	double elapsedTimeInCurrentMusic = 0;
-	int currentMusicId = 1;
+	int currentMusicId = 0;
 	
 	
 	[Export] public Node2D fmodManager;
@@ -38,6 +39,7 @@ public partial class RythmManager : Node
 	[Export] public bool debugMode = true;
 	[Export] public bool useTwoInputs = false;
 	[Export] public string debugNoteResource = "res://Script/Rythm/DebugRythmPlaceholder.tscn";
+	[Export] public AudioStreamPlayer2D perfectPlayer;
 
 	public Dictionary<int, float> transitionTimeBetweenMusics = new Dictionary<int, float>
 	{
@@ -122,6 +124,8 @@ public partial class RythmManager : Node
 			currentTimer = -transitionTimeBetweenMusics[music] + timeForNoteToReachJudgement;
 		}
 
+		elapsedTimeInCurrentMusic = 0;
+
 		GameEvents.Instance.EmitMusicTransitionStarted();
 
 		fmodManager.Call("ChangeMusic", music);
@@ -134,6 +138,10 @@ public partial class RythmManager : Node
 		currentMusic = musics[music];
 		currentRythm = currentMusic.instrumentsSample[currentlyPlayerInstrument];
 		timeForNoteToReachJudgement = Mathf.Abs(noteSpawn.Position.X - noteLine.Position.X) / currentMusic.noteSpeed;
+
+		await Task.Delay((int)(Math.Abs(currentTimer) * 1000));
+
+		elapsedTimeInCurrentMusic = 0;
 	}
 
 	public void OnInstrumentChanged(Instruments instru)
@@ -155,6 +163,8 @@ public partial class RythmManager : Node
 		currentRythm = currentMusic.instrumentsSample[instru];
 		if (!start)
 		{
+			//GD.Print(currentTimer + "%" + currentRythm.duration + "=" + currentTimer % currentRythm.duration);
+			//GD.Print(elapsedTimeInCurrentMusic + "%" + currentRythm.duration + "=" + elapsedTimeInCurrentMusic % currentRythm.duration);
 			currentTimer = elapsedTimeInCurrentMusic % currentRythm.duration;
 			currentSpawnedIndex = currentRythm.findNextNoteId(currentTimer);
 		}
@@ -169,10 +179,12 @@ public partial class RythmManager : Node
 		await Task.Delay((int)(timeForNoteToReachJudgement * 1000 * 1.9));
 		//GD.Print("SAUCISSE");
 		fmodManager.Call("PlayMusic");
+		elapsedTimeInCurrentMusic = 0;
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
+		//GD.Print(elapsedTimeInCurrentMusic + " " + currentTimer + " " + currentRythm.notesTimings[currentRythm.findNextNoteId(currentTimer)]);
 		currentTimer += delta;
 		elapsedTimeInCurrentMusic += delta;
 		bool DESTROY = false;
@@ -211,6 +223,9 @@ public partial class RythmManager : Node
 				if (IsGoodTiming(nm, Judgement.Perfect, rightInput))
 				{
 					fmodManager.Call("PlayPerfectSound");
+
+					perfectPlayer.Play();
+					(perfectPlayer.GetStreamPlayback() as AudioStreamPlaybackInteractive).SwitchToClip(currentMusicId);
 
 					GameEvents.Instance.EmitNoteJudged(Judgement.Perfect, nm.instrument);
 					DestroyNoteZero();
