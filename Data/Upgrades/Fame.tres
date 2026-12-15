@@ -5,82 +5,57 @@
 
 [sub_resource type="Resource" id="Resource_lvl01"]
 script = ExtResource("1_level")
-Cost = 30.0
-Multiplier = 1.5
+Cost = 500.0
+Multiplier = 1.2
 
 [sub_resource type="Resource" id="Resource_lvl02"]
 script = ExtResource("1_level")
-Cost = 60.0
-Multiplier = 2.0
+Cost = 1000.0
+Multiplier = 1.4
 
 [sub_resource type="Resource" id="Resource_lvl03"]
 script = ExtResource("1_level")
-Cost = 120.0
-Multiplier = 2.5
+Cost = 2000.0
+Multiplier = 1.6
 
 [sub_resource type="Resource" id="Resource_lvl04"]
 script = ExtResource("1_level")
-Cost = 240.0
-Multiplier = 3.0
+Cost = 4000.0
+Multiplier = 1.8
 
 [sub_resource type="Resource" id="Resource_lvl05"]
 script = ExtResource("1_level")
-Cost = 480.0
-Multiplier = 3.5
+Cost = 8000.0
+Multiplier = 2.0
 
 [sub_resource type="Resource" id="Resource_lvl06"]
 script = ExtResource("1_level")
-Cost = 960.0
-Multiplier = 4.0
+Cost = 16000.0
+Multiplier = 2.2
 
 [sub_resource type="Resource" id="Resource_lvl07"]
 script = ExtResource("1_level")
-Cost = 1920.0
-Multiplier = 4.5
+Cost = 32000.0
+Multiplier = 2.4
 
 [sub_resource type="Resource" id="Resource_lvl08"]
 script = ExtResource("1_level")
-Cost = 3840.0
-Multiplier = 5.0
+Cost = 64000.0
+Multiplier = 2.6
 
 [sub_resource type="Resource" id="Resource_lvl09"]
 script = ExtResource("1_level")
-Cost = 7680.0
-Multiplier = 5.5
+Cost = 128000.0
+Multiplier = 2.8
 
 [sub_resource type="Resource" id="Resource_lvl10"]
 script = ExtResource("1_level")
-Cost = 15360.0
-Multiplier = 6.0
-
-[sub_resource type="Resource" id="Resource_lvl11"]
-script = ExtResource("1_level")
-Cost = 30720.0
-Multiplier = 6.5
-
-[sub_resource type="Resource" id="Resource_lvl12"]
-script = ExtResource("1_level")
-Cost = 61440.0
-Multiplier = 7.0
-
-[sub_resource type="Resource" id="Resource_lvl13"]
-script = ExtResource("1_level")
-Cost = 122880.0
-Multiplier = 7.5
-
-[sub_resource type="Resource" id="Resource_lvl14"]
-script = ExtResource("1_level")
-Cost = 245760.0
-Multiplier = 8.0
-
-[sub_resource type="Resource" id="Resource_lvl15"]
-script = ExtResource("1_level")
-Cost = 491520.0
-Multiplier = 8.5
+Cost = 256000.0
+Multiplier = 3.0
 
 [resource]
 script = ExtResource("2_upgrade")
 DisplayName = "Fame"
 Description = "Plus de public à chaque note réussie."
 Target = 1
-Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03"), SubResource("Resource_lvl04"), SubResource("Resource_lvl05"), SubResource("Resource_lvl06"), SubResource("Resource_lvl07"), SubResource("Resource_lvl08"), SubResource("Resource_lvl09"), SubResource("Resource_lvl10"), SubResource("Resource_lvl11"), SubResource("Resource_lvl12"), SubResource("Resource_lvl13"), SubResource("Resource_lvl14"), SubResource("Resource_lvl15")])
+Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03"), SubResource("Resource_lvl04"), SubResource("Resource_lvl05"), SubResource("Resource_lvl06"), SubResource("Resource_lvl07"), SubResource("Resource_lvl08"), SubResource("Resource_lvl09"), SubResource("Resource_lvl10")])
