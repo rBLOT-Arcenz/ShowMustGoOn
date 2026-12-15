@@ -19,10 +19,11 @@
 [ext_resource type="PackedScene" uid="uid://b68axfvt7evo" path="res://Scene/NoteBurst.tscn" id="13_sc"]
 [ext_resource type="Script" uid="uid://cq55400n0at87" path="res://Script/UI/NotePainter.cs" id="14_painter"]
 [ext_resource type="Resource" uid="uid://dmcqxotm3mqde" path="res://Data/Band/BandLook.tres" id="15_look"]
-[ext_resource type="PackedScene" uid="uid://cwqyhwv6f1eo7" path="res://Scene/UI/InputTuto.tscn" id="20_g7bxp"]
+[ext_resource type="PackedScene" uid="uid://bkrvvmeq25e1h" path="res://Scene/UI/InputPrompt.tscn" id="20_prompt"]
 [ext_resource type="AudioStream" uid="uid://br8466awnsmb1" path="res://Audio/SFX_Timing_Perfect-001.wav" id="20_xp4ct"]
 [ext_resource type="AudioStream" uid="uid://cag7wb5c4dr4h" path="res://Audio/SFX_Timing_Perfect-002.wav" id="21_wwuub"]
 [ext_resource type="AudioStream" uid="uid://kdbhuxajxjqq" path="res://Audio/SFX_Timing_Perfect-003.wav" id="22_nqcpm"]
+[ext_resource type="Script" uid="uid://cljjm12ehx047" path="res://Script/UI/NoteTutorial.cs" id="23_notetuto"]
 
 [sub_resource type="Animation" id="Animation_feiir"]
 resource_name = "RESET"
@@ -433,8 +434,12 @@ script = ExtResource("14_painter")
 Look = ExtResource("15_look")
 NotesParent = NodePath("../Note Spawn Anchor")
 
-[node name="InputTuto" parent="." unique_id=1070546234 instance=ExtResource("20_g7bxp")]
+[node name="SpacePrompt" parent="." unique_id=1070546234 instance=ExtResource("20_prompt")]
 position = Vector2(210, 928)
+
+[node name="NoteTutorial" type="Node" parent="." unique_id=1070546235 node_paths=PackedStringArray("Prompt")]
+script = ExtResource("23_notetuto")
+Prompt = NodePath("../SpacePrompt")
 
 [node name="PerfectSound" type="AudioStreamPlayer2D" parent="." unique_id=573422367]
 stream = SubResource("AudioStreamInteractive_xp4ct")

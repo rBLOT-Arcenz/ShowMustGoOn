@@ -6,6 +6,9 @@ namespace ShowMustGoOn.UI;
 
 public partial class ShopCard : Button
 {
+	[Signal]
+	public delegate void AffordableChangedEventHandler(bool isAffordable);
+
 	[Export] public TextureRect IconRect { get; private set; }
 	[Export] public Label TitleLabel { get; private set; }
 	[Export] public Label EffectLabel { get; private set; }
@@ -30,6 +33,8 @@ public partial class ShopCard : Button
 	private UpgradeInventory _inventory;
 	private Upgrade _upgrade;
 	private CardState? _state;
+
+	public bool HasPurchaseHint { get { return _upgrade.HasPurchaseHint; } }
 
 	public void Setup(Shop shop, UpgradeInventory inventory, Upgrade upgrade)
 	{
@@ -126,6 +131,7 @@ public partial class ShopCard : Button
 		CardState? previousState = _state;
 		_state = state;
 		ApplyState(state);
+		EmitSignal(SignalName.AffordableChanged, state == CardState.Affordable);
 
 		if (previousState == CardState.Unaffordable && state == CardState.Affordable)
 		{
@@ -151,14 +157,17 @@ public partial class ShopCard : Button
 				Disabled = false;
 				Material = null;
 				Animations.Play("scale");
+				Animations.Queue("call");
 				break;
 			case CardState.Unaffordable:
 				Disabled = true;
 				Material = UnaffordableMaterial;
+				Animations.Play("RESET");
 				break;
 			case CardState.Maxed:
 				Disabled = true;
 				Material = null;
+				Animations.Play("RESET");
 				break;
 		}
 
@@ -193,6 +202,10 @@ public partial class ShopCard : Button
 		else
 		{
 			Animations.PlayBackwards("hover");
+			if (_state == CardState.Affordable)
+			{
+				Animations.Queue("call");
+			}
 		}
 	}
 

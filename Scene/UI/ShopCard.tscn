@@ -9,7 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://5b04ldglw3ro" path="res://Art/UI/Shop/Counters/UI_counter_cash_icon.png" id="6_cash"]
 [ext_resource type="Texture2D" uid="uid://dkl2l4a08x308" path="res://Art/UI/Shop/Upgrades/UI_Upgrade_Background_Pink_Hover.png" id="7_pink"]
 [ext_resource type="Texture2D" uid="uid://dsgiv6oqhq2j4" path="res://Art/UI/Shop/Upgrades/UI_Upgrade_Icon_Background_Hover.png" id="9_diamond"]
-
+[ext_resource type="PackedScene" uid="uid://bkrvvmeq25e1h" path="res://Scene/UI/InputPrompt.tscn" id="10_prompt"]
+[ext_resource type="Script" uid="uid://cer5kx8m2v4j0" path="res://Script/UI/PurchaseHint.cs" id="11_hint"]
+[ext_resource type="Texture2D" uid="uid://bi1wwryydqkyy" path="res://Art/UI/Inputs/UI_Prompt_Click_Released.png" id="12_released"]
+[ext_resource type="Texture2D" uid="uid://5yspwtv0xrry" path="res://Art/UI/Inputs/UI_Prompt_Click_Pressed.png" id="13_pressed"]
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_card"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gray"]
@@ -64,6 +67,18 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:offset_transform_position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_ei0hm"]
@@ -132,6 +147,18 @@ tracks/2/keys = {
 "update": 0,
 "values": [0.0]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:offset_transform_position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_majrk"]
 resource_name = "scale"
@@ -161,9 +188,39 @@ tracks/1/keys = {
 "values": [0.0, -0.08726646259971647, 0.08726646259971647, -0.08726646259971647, 0.0]
 }
 
+[sub_resource type="Animation" id="Animation_call"]
+resource_name = "call"
+length = 2.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6, 1.64, 1.69, 1.74, 1.79, 1.84, 1.89, 1.94, 2.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(6, 0), Vector2(-6, 0), Vector2(6, 0), Vector2(-5, 0), Vector2(4, 0), Vector2(-3, 0), Vector2(2, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.6, 1.64, 1.69, 1.74, 1.79, 1.84, 1.89, 1.94, 2.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.014, -0.014, 0.014, -0.012, 0.01, -0.007, 0.004, 0.0]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ei0hm"]
 _data = {
 &"RESET": SubResource("Animation_t72ko"),
+&"call": SubResource("Animation_call"),
 &"clear": SubResource("Animation_ei0hm"),
 &"hover": SubResource("Animation_f12tl"),
 &"scale": SubResource("Animation_majrk")
@@ -377,3 +434,15 @@ pivot_offset = Vector2(23, 23)
 mouse_filter = 2
 texture = ExtResource("6_cash")
 expand_mode = 1
+
+[node name="ClickPrompt" parent="." unique_id=1365399530 instance=ExtResource("10_prompt")]
+position = Vector2(558, 48)
+rotation = -0.14
+scale = Vector2(1.18, 1.18)
+ReleasedTexture = ExtResource("12_released")
+PressedTexture = ExtResource("13_pressed")
+
+[node name="PurchaseHint" type="Node" parent="." unique_id=1365399531 node_paths=PackedStringArray("Card", "Prompt")]
+script = ExtResource("11_hint")
+Card = NodePath("..")
+Prompt = NodePath("../ClickPrompt")

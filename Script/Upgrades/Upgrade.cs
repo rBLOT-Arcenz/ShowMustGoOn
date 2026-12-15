@@ -12,5 +12,6 @@ public partial class Upgrade : Resource
 	[Export] public UpgradeCategory Category { get; private set; }
 	[Export] public UpgradeStat Target { get; private set; }
 	[Export] public float BaseMultiplier { get; private set; } = 1f;
+	[Export] public bool HasPurchaseHint { get; private set; }
 	[Export] public Godot.Collections.Array<UpgradeLevel> Levels { get; private set; } = new();
 }
