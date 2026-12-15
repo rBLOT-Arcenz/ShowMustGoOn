@@ -150,6 +150,7 @@ public partial class ShopCard : Button
 			case CardState.Affordable:
 				Disabled = false;
 				Material = null;
+				Animations.Play("scale");
 				break;
 			case CardState.Unaffordable:
 				Disabled = true;

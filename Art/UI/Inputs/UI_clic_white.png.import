@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bm7xhubrl2l65"
-path="res://.godot/imported/UI_Icon_Drums_placeholder.png-8433850e31524a1ae70f353c0607fbc7.ctex"
+uid="uid://bkjpmk5w2yuhr"
+path="res://.godot/imported/UI_clic_white.png-413237c882bc8d98a0dadddb9f70e292.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/UI/Musician/Icons/UI_Icon_Drums_placeholder.png"
-dest_files=["res://.godot/imported/UI_Icon_Drums_placeholder.png-8433850e31524a1ae70f353c0607fbc7.ctex"]
+source_file="res://Art/UI/Inputs/UI_clic_white.png"
+dest_files=["res://.godot/imported/UI_clic_white.png-413237c882bc8d98a0dadddb9f70e292.ctex"]
 
 [params]
 

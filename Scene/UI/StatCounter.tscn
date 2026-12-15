@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://bitv4q4shmbkt" path="res://Art/UI/Shop/Counters/UI_Cash_Title.png" id="3_title"]
 [ext_resource type="Texture2D" uid="uid://d3iix5nrkfk3s" path="res://Art/UI/Shop/Counters/UI_Cash_Bubble.png" id="4_bubble"]
 
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gevjs"]
+
 [node name="StatCounter" type="Control" unique_id=271843752 node_paths=PackedStringArray("RateBubble", "IconRect", "ValueLabel", "RateLabel")]
 layout_mode = 3
 anchors_preset = 0
@@ -77,3 +79,6 @@ theme_type_variation = &"CounterRate"
 text = "+0/s"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=466324940]
+libraries/ = SubResource("AnimationLibrary_gevjs")
