@@ -35,7 +35,7 @@ public partial class HitFeedback : Node
 		}
 	}
 
-	private void OnNoteJudged(Judgement judgement)
+	private void OnNoteJudged(Judgement judgement, Instruments musician)
 	{
 		switch (judgement)
 		{

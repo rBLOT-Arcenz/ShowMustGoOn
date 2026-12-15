@@ -64,7 +64,7 @@ public partial class Combo : Node
 		}
 	}
 
-	private void OnNoteJudged(Judgement judgement)
+	private void OnNoteJudged(Judgement judgement, Instruments musician)
 	{
 		int previousTier = Tier;
 
@@ -79,7 +79,7 @@ public partial class Combo : Node
 				break;
 		}
 		UpdateTier();
-		GameEvents.Instance.EmitNoteScored(judgement, Multiplier);
+		GameEvents.Instance.EmitNoteScored(judgement, musician, Multiplier);
 		GameEvents.Instance.EmitComboChanged((int)_streak.Value, GetTier(Tier), GetTier(Tier + 1));
 
 		if (Tier > previousTier)

@@ -86,7 +86,7 @@ public partial class Fame : Node
 		_isLossPaused = true;
 	}
 
-	private void OnNoteScored(Judgement judgement, float comboMultiplier)
+	private void OnNoteScored(Judgement judgement, Instruments musician, float comboMultiplier)
 	{
 		_isMusicTransition = false;
 		_isLossPaused = false;

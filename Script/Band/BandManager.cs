@@ -147,14 +147,14 @@ public partial class BandManager : Node
 		GameEvents.Instance.EmitInstrumentChanged(Current);
 	}
 
-	private void OnNoteScored(Judgement judgement, float comboMultiplier)
+	private void OnNoteScored(Judgement judgement, Instruments musician, float comboMultiplier)
 	{
 		if (judgement == Judgement.Miss)
 		{
 			return;
 		}
 
-		if (!_progresses.TryGetValue(Current, out MusicianProgress progress))
+		if (!_progresses.TryGetValue(musician, out MusicianProgress progress))
 		{
 			return;
 		}
@@ -163,12 +163,11 @@ public partial class BandManager : Node
 
 		progress.AddXp(GetXpGain(judgement, comboMultiplier));
 
-		EmitXpChanged(Current);
+		EmitXpChanged(musician);
 
 		if (progress.Level != lastLevel)
 		{
-			GameEvents.Instance.EmitMusicianLevelChanged(Current, progress.Level);
-			GD.Print("Leveling : ", Current, " ", progress.Level);
+			GameEvents.Instance.EmitMusicianLevelChanged(musician, progress.Level);
 		}
 	}
 
