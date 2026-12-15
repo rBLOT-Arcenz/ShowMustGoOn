@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bm7xhubrl2l65"
-path="res://.godot/imported/UI_Icon_Drums_placeholder.png-8433850e31524a1ae70f353c0607fbc7.ctex"
+uid="uid://bapifxpj8ptrv"
+path="res://.godot/imported/UI_Icon_Guitar.png-e34c6cb5c5013afa0937c5559ca466ea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/UI/Musician/Icons/UI_Icon_Drums_placeholder.png"
-dest_files=["res://.godot/imported/UI_Icon_Drums_placeholder.png-8433850e31524a1ae70f353c0607fbc7.ctex"]
+source_file="res://Art/UI/Musician/Icons/UI_Icon_Guitar.png"
+dest_files=["res://.godot/imported/UI_Icon_Guitar.png-e34c6cb5c5013afa0937c5559ca466ea.ctex"]
 
 [params]
 

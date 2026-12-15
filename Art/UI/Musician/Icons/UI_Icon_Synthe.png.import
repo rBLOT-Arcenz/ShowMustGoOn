@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b18yu4p5xtgdu"
-path="res://.godot/imported/UI_Icon_Synth_placeholder.png-2e1c15537c948db559a96b2b62d1f3b4.ctex"
+uid="uid://dagqh8bb7vreo"
+path="res://.godot/imported/UI_Icon_Synthe.png-db8ba97c2d0dfc2be5cba3bfbd336b26.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/UI/Musician/Icons/UI_Icon_Synth_placeholder.png"
-dest_files=["res://.godot/imported/UI_Icon_Synth_placeholder.png-2e1c15537c948db559a96b2b62d1f3b4.ctex"]
+source_file="res://Art/UI/Musician/Icons/UI_Icon_Synthe.png"
+dest_files=["res://.godot/imported/UI_Icon_Synthe.png-db8ba97c2d0dfc2be5cba3bfbd336b26.ctex"]
 
 [params]
 
