@@ -19,6 +19,9 @@
 [ext_resource type="PackedScene" uid="uid://b68axfvt7evo" path="res://Scene/NoteBurst.tscn" id="13_sc"]
 [ext_resource type="Script" uid="uid://cq55400n0at87" path="res://Script/UI/NotePainter.cs" id="14_painter"]
 [ext_resource type="Resource" uid="uid://dmcqxotm3mqde" path="res://Data/Band/BandLook.tres" id="15_look"]
+[ext_resource type="AudioStream" uid="uid://br8466awnsmb1" path="res://Audio/SFX_Timing_Perfect-001.wav" id="20_xp4ct"]
+[ext_resource type="AudioStream" uid="uid://cag7wb5c4dr4h" path="res://Audio/SFX_Timing_Perfect-002.wav" id="21_wwuub"]
+[ext_resource type="AudioStream" uid="uid://kdbhuxajxjqq" path="res://Audio/SFX_Timing_Perfect-003.wav" id="22_nqcpm"]
 
 [sub_resource type="Animation" id="Animation_feiir"]
 resource_name = "RESET"
@@ -310,6 +313,18 @@ _data = {
 &"press": SubResource("P_p")
 }
 
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_xp4ct"]
+clip_count = 3
+clip_0/name = &"0"
+clip_0/stream = ExtResource("20_xp4ct")
+clip_0/auto_advance = 0
+clip_1/name = &"1"
+clip_1/stream = ExtResource("21_wwuub")
+clip_1/auto_advance = 0
+clip_2/name = &"2"
+clip_2/stream = ExtResource("22_nqcpm")
+clip_2/auto_advance = 0
+
 [node name="RythmBar" type="Node2D" unique_id=1587697778]
 
 [node name="HitAnimations" type="AnimationPlayer" parent="." unique_id=750062017]
@@ -380,13 +395,14 @@ rotation = 3.1415927
 
 [node name="FmodManager" parent="." unique_id=477925380 instance=ExtResource("2_cvkcg")]
 
-[node name="RythmManager" type="Node" parent="." unique_id=642756938 node_paths=PackedStringArray("fmodManager", "noteSpawn", "noteLine")]
+[node name="RythmManager" type="Node" parent="." unique_id=642756938 node_paths=PackedStringArray("fmodManager", "noteSpawn", "noteLine", "perfectPlayer")]
 script = ExtResource("3_nvtjw")
 fmodManager = NodePath("../FmodManager")
 noteSpawn = NodePath("../Note Spawn Anchor")
 noteLine = NodePath("../HitRing")
 musics = Array[ExtResource("7_tc07l")]([ExtResource("8_f5wde"), ExtResource("9_wtuyk"), ExtResource("10_wt157")])
 debugMode = false
+perfectPlayer = NodePath("../PerfectSound")
 
 [node name="RhythmBarZone" type="ReferenceRect" parent="." unique_id=1622970896]
 offset_left = 150.0
@@ -415,3 +431,8 @@ NotesParent = NodePath("../Note Spawn Anchor")
 script = ExtResource("14_painter")
 Look = ExtResource("15_look")
 NotesParent = NodePath("../Note Spawn Anchor")
+
+[node name="PerfectSound" type="AudioStreamPlayer2D" parent="." unique_id=573422367]
+stream = SubResource("AudioStreamInteractive_xp4ct")
+volume_db = 20.0
+attenuation = 1e-05
