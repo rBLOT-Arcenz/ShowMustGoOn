@@ -24,6 +24,9 @@
 [ext_resource type="AudioStream" uid="uid://cag7wb5c4dr4h" path="res://Audio/SFX_Timing_Perfect-002.wav" id="21_wwuub"]
 [ext_resource type="AudioStream" uid="uid://kdbhuxajxjqq" path="res://Audio/SFX_Timing_Perfect-003.wav" id="22_nqcpm"]
 [ext_resource type="Script" uid="uid://cljjm12ehx047" path="res://Script/UI/NoteTutorial.cs" id="23_notetuto"]
+[ext_resource type="Script" uid="uid://c714aj35bmubf" path="res://Script/UI/ConcertReveal.cs" id="30_reveal"]
+[ext_resource type="PackedScene" uid="uid://bqd222nvsgm3r" path="res://Scene/UI/Countdown.tscn" id="31_countdown"]
+[ext_resource type="Script" uid="uid://r4evrsw67acy" path="res://Script/UI/CountdownTrigger.cs" id="32_trigger"]
 
 [sub_resource type="Animation" id="Animation_feiir"]
 resource_name = "RESET"
@@ -445,3 +448,17 @@ Prompt = NodePath("../SpacePrompt")
 stream = SubResource("AudioStreamInteractive_xp4ct")
 volume_db = 20.0
 attenuation = 1e-05
+
+[node name="ConcertReveal" type="Node" parent="." unique_id=1070546236 node_paths=PackedStringArray("Items")]
+script = ExtResource("30_reveal")
+Items = [NodePath("..")]
+
+[node name="Countdown" parent="." unique_id=1311840201 instance=ExtResource("31_countdown")]
+offset_left = 1100.0
+offset_top = 930.0
+offset_right = 1100.0
+offset_bottom = 930.0
+
+[node name="CountdownTrigger" type="Node" parent="." unique_id=1070546237 node_paths=PackedStringArray("Countdown")]
+script = ExtResource("32_trigger")
+Countdown = NodePath("../Countdown")
