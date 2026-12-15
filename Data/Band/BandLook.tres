@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bm7xhubrl2l65" path="res://Art/UI/Musician/Icons/UI_Icon_Drums_placeholder.png" id="5_drums"]
 [ext_resource type="Texture2D" uid="uid://dvd1nf68exoss" path="res://Art/UI/Musician/Icons/UI_Icon_Bass_placeholder.png" id="6_bass"]
 [ext_resource type="Texture2D" uid="uid://b18yu4p5xtgdu" path="res://Art/UI/Musician/Icons/UI_Icon_Synth_placeholder.png" id="7_synth"]
+[ext_resource type="Texture2D" uid="uid://dix23481wljpw" path="res://Art/Sprites/Musician/Splash/SP_splash_bassist.png" id="8_splash_bass"]
 
 [sub_resource type="Resource" id="Resource_Guitar"]
 script = ExtResource("2_musician")
@@ -20,14 +21,14 @@ script = ExtResource("2_musician")
 DisplayName = "BATTERIE"
 Color = Color(0.9372549, 0.90588236, 0.12156863, 1)
 Icon = ExtResource("5_drums")
-Splash = ExtResource("3_splash")
+Splash = ExtResource("8_splash_bass")
 
 [sub_resource type="Resource" id="Resource_Bass"]
 script = ExtResource("2_musician")
 DisplayName = "BASSE ELECTRIQUE"
 Color = Color(0.64, 0.4, 1, 1)
 Icon = ExtResource("6_bass")
-Splash = ExtResource("3_splash")
+Splash = ExtResource("8_splash_bass")
 
 [sub_resource type="Resource" id="Resource_Synth"]
 script = ExtResource("2_musician")

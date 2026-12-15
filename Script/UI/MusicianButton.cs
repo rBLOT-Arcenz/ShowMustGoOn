@@ -41,21 +41,12 @@ public partial class MusicianButton : TextureButton
 	{
 		Pressed += OnPressed;
 		ApplyState();
-		PlayIdle();
 	}
 
 	public override bool _HasPoint(Vector2 point)
 	{
 		Rect2 hitArea = new Rect2(HitInset, 0f, Size.X - HitInset * 2f, Size.Y);
 		return hitArea.HasPoint(point);
-	}
-
-	private void PlayIdle()
-	{
-		if (Material is ShaderMaterial idleMaterial)
-		{
-			idleMaterial.SetShaderParameter("is_playing", true);
-		}
 	}
 
 	private void OnPressed()

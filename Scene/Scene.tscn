@@ -15,56 +15,11 @@
 [ext_resource type="Texture2D" uid="uid://b8ni5mrb03gqo" path="res://Art/Sprites/Sp_spotlight/Sp_light3.PNG" id="12_light3"]
 [ext_resource type="Texture2D" uid="uid://o1hwqe48as5h" path="res://Art/Sprites/Sp_spotlight/Sp_spotlight3.PNG" id="13_lamp3"]
 [ext_resource type="Script" uid="uid://bev0qttoaml3r" path="res://Script/UI/MusicianSpotlight.cs" id="14_spotlight"]
-[ext_resource type="Shader" uid="uid://cdkm0cy5g6w02" path="res://Art/Sprites/Neon.gdshader" id="16_neon"]
 [ext_resource type="Texture2D" uid="uid://dilcn3lbn30va" path="res://Art/Sprites/Sp_speaker/Sp_speaker_left.PNG" id="17_speaker_left"]
 [ext_resource type="Texture2D" uid="uid://dsigj45c74msh" path="res://Art/Sprites/Sp_speaker/Sp_speaker_right.PNG" id="18_speaker_right"]
 [ext_resource type="Texture2D" uid="uid://qhk8g06vc7es" path="res://Art/Sprites/Sp_speaker/Sp_speaker_top.PNG" id="19_speaker_top"]
 [ext_resource type="Script" uid="uid://kbyw3xr7ql86" path="res://Script/UI/HitFeedback.cs" id="20_hitfb"]
 [ext_resource type="PackedScene" uid="uid://moi4a0q61rry" path="res://Scene/UI/MusicianHoverPanel.tscn" id="21_hoverpanel"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_neon"]
-shader = ExtResource("16_neon")
-shader_parameter/glow_color = Color(0.55, 0.93, 0.95, 1)
-shader_parameter/strength = 0.5
-shader_parameter/glow_pixels = 22.0
-
-[sub_resource type="Animation" id="Animation_neon_reset"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:material:shader_parameter/strength")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.5]
-}
-
-[sub_resource type="Animation" id="Animation_neon"]
-resource_name = "neon"
-length = 9.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:material:shader_parameter/strength")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.6, 3.2, 4.1, 4.18, 4.26, 4.34, 4.5, 6, 7.2, 7.28, 7.4, 9),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.35, 0.85, 0.35, 0.6, 0.08, 0.65, 0.15, 0.7, 0.35, 0.8, 0.12, 0.75, 0.35]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_neon"]
-_data = {
-&"RESET": SubResource("Animation_neon_reset"),
-&"neon": SubResource("Animation_neon")
-}
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_beam"]
 blend_mode = 1
@@ -441,18 +396,6 @@ libraries/ = SubResource("AnimationLibrary_speaker")
 [node name="SpeakerFeedback" type="Node" parent="Speakers" unique_id=1402117915 node_paths=PackedStringArray("Animations")]
 script = ExtResource("20_hitfb")
 Animations = NodePath("../SpeakerAnimations")
-
-[node name="NeonGlow" type="Sprite2D" parent="." unique_id=1402117900]
-material = SubResource("ShaderMaterial_neon")
-position = Vector2(1290, 70)
-texture = ExtResource("1_xr0te")
-centered = false
-region_enabled = true
-region_rect = Rect2(1290, 70, 550, 290)
-
-[node name="NeonAnimation" type="AnimationPlayer" parent="NeonGlow" unique_id=1402117901]
-libraries/ = SubResource("AnimationLibrary_neon")
-autoplay = &"neon"
 
 [node name="StageLights" type="Node2D" parent="." unique_id=1402117731]
 position = Vector2(883, 0)
