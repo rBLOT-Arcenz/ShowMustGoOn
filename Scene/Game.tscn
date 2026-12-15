@@ -47,10 +47,11 @@ script = ExtResource("2_mopgc")
 Tuning = ExtResource("16_tuning")
 Fame = NodePath("../Fame")
 
-[node name="Shop" type="Node" parent="." unique_id=731549256 node_paths=PackedStringArray("Money", "Inventory")]
+[node name="Shop" type="Node" parent="." unique_id=731549256 node_paths=PackedStringArray("Money", "Inventory", "BandManager")]
 script = ExtResource("8_shop")
 Money = NodePath("../Money")
 Inventory = NodePath("../UpgradeInventory")
+BandManager = NodePath("../BandManager")
 OpeningUpgrade = ExtResource("22_opening")
 Upgrades = Array[ExtResource("9_upgrade")]([ExtResource("11_fame"), ExtResource("12_perfect"), ExtResource("13_musicians"), ExtResource("19_musics")])
 

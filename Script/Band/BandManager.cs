@@ -99,6 +99,20 @@ public partial class BandManager : Node
 		return total;
 	}
 
+	public int CountMusiciansAtLevel(int level)
+	{
+		int count = 0;
+		foreach (Instruments instrument in _unlocked)
+		{
+			if (GetLevel(instrument) >= level)
+			{
+				count++;
+			}
+		}
+
+		return count;
+	}
+
 	private void CreateProgress(Instruments instrument)
 	{
 		if (!Tuning.StartingLevelPerMusician.TryGetValue(instrument, out int startingLevel))
