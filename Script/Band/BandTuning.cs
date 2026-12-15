@@ -20,7 +20,7 @@ public partial class BandTuning : Resource
 		for (int i = 0; i < xpPerLevel.Length; i++)
 		{
 			int level = i + 1;
-			xpPerLevel[i] = Mathf.RoundToInt(Mathf.Pow(BaseExp, IncExp * level));
+			xpPerLevel[i] = Mathf.RoundToInt(Mathf.Pow(BaseExp, 1+IncExp * (level-1)));
 		}
 
 		return xpPerLevel;
