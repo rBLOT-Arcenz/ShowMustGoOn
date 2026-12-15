@@ -24,6 +24,7 @@ script = ExtResource("1_button")
 XpBar = NodePath("XpBar")
 
 [node name="XpBar" parent="." instance=ExtResource("2_xpbar")]
+z_index = 1
 offset_left = 44.0
 offset_top = 335.0
 offset_right = 215.0

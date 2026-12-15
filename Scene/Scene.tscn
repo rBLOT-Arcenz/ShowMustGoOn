@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://bi1wwryydqkyy" path="res://Art/UI/Inputs/UI_Prompt_Click_Released.png" id="24_released"]
 [ext_resource type="Texture2D" uid="uid://5yspwtv0xrry" path="res://Art/UI/Inputs/UI_Prompt_Click_Pressed.png" id="25_pressed"]
 [ext_resource type="Script" uid="uid://c8s0q42nhsyna" path="res://Script/UI/StageLights.cs" id="26_lights"]
+[ext_resource type="PackedScene" uid="uid://c2o3xmxraowwl" path="res://Scene/UI/Crowd.tscn" id="27_crowd"]
 
 [sub_resource type="Animation" id="Animation_speaker_RESET"]
 length = 0.001
@@ -595,6 +596,7 @@ shader_parameter/outline_color = Color(1, 1, 1, 1)
 shader_parameter/outline_width = 0.0
 
 [node name="Scene" type="Node2D" unique_id=1959257404]
+z_index = -1
 
 [node name="SpScene" type="Sprite2D" parent="." unique_id=1206097481]
 texture = ExtResource("1_xr0te")
@@ -765,7 +767,10 @@ offset_bottom = 719.0
 texture_normal = ExtResource("2_drhhl")
 Instrument = 2
 
+[node name="Crowd" parent="." unique_id=1504287947 instance=ExtResource("27_crowd")]
+
 [node name="MusicianHoverPanel" parent="." unique_id=1754479357 node_paths=PackedStringArray("Musicians") instance=ExtResource("21_hoverpanel")]
+z_index = 1
 Musicians = [NodePath("../MusicianButton_guitarist"), NodePath("../MusicianButton_drum"), NodePath("../MusicianButton_bassist"), NodePath("../MusicianButton_synthe")]
 
 [node name="DrumPrompt" parent="." unique_id=1754479358 instance=ExtResource("22_prompt")]
