@@ -14,10 +14,11 @@ public partial class MusicianHint : Node
 		if (GameEvents.Instance != null)
 		{
 			GameEvents.Instance.InstrumentUnlocked += OnInstrumentUnlocked;
+			GameEvents.Instance.InstrumentChanged += OnInstrumentChanged;
 		}
 		else
 		{
-			GD.PushError("MusicianHint: GameEvents.Instance is null, InstrumentUnlocked not connected");
+			GD.PushError("MusicianHint: GameEvents.Instance is null, signals not connected");
 		}
 	}
 
@@ -26,12 +27,8 @@ public partial class MusicianHint : Node
 		if (GameEvents.Instance != null)
 		{
 			GameEvents.Instance.InstrumentUnlocked -= OnInstrumentUnlocked;
+			GameEvents.Instance.InstrumentChanged -= OnInstrumentChanged;
 		}
-	}
-
-	public override void _Ready()
-	{
-		Musician.MouseEntered += Prompt.Leave;
 	}
 
 	private void OnInstrumentUnlocked(Instruments instrument)
@@ -39,6 +36,14 @@ public partial class MusicianHint : Node
 		if (instrument == Musician.Instrument)
 		{
 			Prompt.Appear();
+		}
+	}
+
+	private void OnInstrumentChanged(Instruments instrument)
+	{
+		if (instrument == Musician.Instrument)
+		{
+			Prompt.Leave();
 		}
 	}
 }

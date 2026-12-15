@@ -14,33 +14,13 @@ public partial class MusicianSpotlight : Node2D
 
 	private Tween _tween;
 
-	public override void _EnterTree()
-	{
-		if (GameEvents.Instance != null)
-		{
-			GameEvents.Instance.InstrumentChanged += OnInstrumentChanged;
-		}
-		else
-		{
-			GD.PushError("MusicianSpotlight: GameEvents.Instance is null, InstrumentChanged not connected");
-		}
-	}
-
-	public override void _ExitTree()
-	{
-		if (GameEvents.Instance != null)
-		{
-			GameEvents.Instance.InstrumentChanged -= OnInstrumentChanged;
-		}
-	}
-
-	private void OnInstrumentChanged(Instruments instrument)
+	public void PointAt(Instruments instrument, float duration)
 	{
 		foreach (MusicianButton musician in Musicians)
 		{
 			if (musician.Instrument == instrument)
 			{
-				AimAt(GetCenter(musician));
+				AimAt(GetCenter(musician), duration);
 				return;
 			}
 		}
@@ -51,19 +31,19 @@ public partial class MusicianSpotlight : Node2D
 		return musician.GlobalPosition + musician.Size * 0.5f;
 	}
 
-	private void AimAt(Vector2 target)
+	private void AimAt(Vector2 target, float duration)
 	{
 		Vector2 direction = target - GlobalPosition;
 		float rotation = Mathf.Wrap(direction.Angle() - BeamEnd.Angle(), -Mathf.Pi, Mathf.Pi);
 		float length = direction.Length() / BeamEnd.Length() * BeamOvershoot;
 
 		_tween?.Kill();
-		_tween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
-		_tween.TweenProperty(this, "rotation", rotation, MoveDuration);
+		_tween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.InOut);
+		_tween.TweenProperty(this, "rotation", rotation, duration);
 
 		if (BeamPivot != null)
 		{
-			_tween.TweenProperty(BeamPivot, "scale", new Vector2(BeamWidth, length), MoveDuration);
+			_tween.TweenProperty(BeamPivot, "scale", new Vector2(BeamWidth, length), duration);
 		}
 	}
 }

@@ -13,11 +13,14 @@ public partial class MusicianHoverPanel : Control
 	[Export] public Label LevelLabel { get; private set; }
 	[Export] public TextureRect IconRect { get; private set; }
 	[Export] public Control SwitchHint { get; private set; }
+	[Export] public Label SwitchLabel { get; private set; }
+	[Export] public string PlayText { get; private set; } = "CLIC POUR JOUER";
+	[Export] public string SwitchText { get; private set; } = "CLIC POUR SWITCH";
 	[Export] public AnimationPlayer Animations { get; private set; }
 
 	private readonly Dictionary<Instruments, int> _levels = new();
 	private MusicianButton _hovered;
-	private Instruments _selected;
+	private Instruments? _selected;
 
 	public override void _EnterTree()
 	{
@@ -64,6 +67,7 @@ public partial class MusicianHoverPanel : Control
 		NameLabel.Text = look.DisplayName;
 		IconRect.Texture = look.Icon;
 		SwitchHint.Visible = musician.Instrument != _selected;
+		SwitchLabel.Text = _selected == null ? PlayText : SwitchText;
 		ShowLevel();
 
 		Position = musician.Position + new Vector2(musician.Size.X * 0.5f, 0f);

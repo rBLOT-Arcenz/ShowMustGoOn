@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://chpkos6xra07c" path="res://Script/UI/MusicianHint.cs" id="23_hint"]
 [ext_resource type="Texture2D" uid="uid://bi1wwryydqkyy" path="res://Art/UI/Inputs/UI_Prompt_Click_Released.png" id="24_released"]
 [ext_resource type="Texture2D" uid="uid://5yspwtv0xrry" path="res://Art/UI/Inputs/UI_Prompt_Click_Pressed.png" id="25_pressed"]
+[ext_resource type="Script" uid="uid://c8s0q42nhsyna" path="res://Script/UI/StageLights.cs" id="26_lights"]
 
 [sub_resource type="Animation" id="Animation_speaker_RESET"]
 length = 0.001
@@ -271,6 +272,140 @@ tracks/5/keys = {
 "update": 0,
 "values": [1.0]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("MusicianSpotlight/BeamPivot/Beam:modulate:a")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.9]
+}
+
+[sub_resource type="Animation" id="Animation_off"]
+resource_name = "off"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MusicianSpotlight/BeamPivot/Beam:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Light1/Beam:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Light2/Beam:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Light4/Beam:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_main_on"]
+resource_name = "main_on"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MusicianSpotlight/BeamPivot/Beam:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.16, 0.3, 0.85),
+"transitions": PackedFloat32Array(1, 1, 1, -2, 1),
+"update": 0,
+"values": [0.0, 0.5, 0.06, 0.06, 0.9]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"AimMainLight"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_others_on"]
+resource_name = "others_on"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Light4/Beam:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Light2/Beam:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.25, 0.75),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [0.0, 0.4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Light1/Beam:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.5, 1),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [0.0, 0.85]
+}
 
 [sub_resource type="Animation" id="Animation_idle"]
 resource_name = "idle"
@@ -352,7 +487,72 @@ tracks/5/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_lights"]
 _data = {
 &"RESET": SubResource("Animation_reset"),
-&"idle": SubResource("Animation_idle")
+&"idle": SubResource("Animation_idle"),
+&"main_on": SubResource("Animation_main_on"),
+&"off": SubResource("Animation_off"),
+&"others_on": SubResource("Animation_others_on")
+}
+
+[sub_resource type="Animation" id="Animation_sway_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BeamPivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.4078]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BeamPivot/Beam:self_modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_sway"]
+resource_name = "sway"
+length = 8.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BeamPivot:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4.5, 6.5, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.4078, 0.4578, 0.3878, 0.3578, 0.4078]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BeamPivot/Beam:self_modulate:a")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.5, 5, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.82, 0.95, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sway"]
+_data = {
+&"RESET": SubResource("Animation_sway_reset"),
+&"sway": SubResource("Animation_sway")
 }
 
 [sub_resource type="Gradient" id="Gradient_dust_dot"]
@@ -427,8 +627,11 @@ libraries/ = SubResource("AnimationLibrary_speaker")
 script = ExtResource("20_hitfb")
 Animations = NodePath("../SpeakerAnimations")
 
-[node name="StageLights" type="Node2D" parent="." unique_id=1402117731]
+[node name="StageLights" type="Node2D" parent="." unique_id=1402117731 node_paths=PackedStringArray("Animations", "MainLight")]
 position = Vector2(883, 0)
+script = ExtResource("26_lights")
+Animations = NodePath("LightsAnimation")
+MainLight = NodePath("MusicianSpotlight")
 
 [node name="Bar" type="Sprite2D" parent="StageLights" unique_id=1402117790]
 texture = ExtResource("11_bar")
@@ -488,6 +691,10 @@ texture = ExtResource("13_lamp3")
 centered = false
 offset = Vector2(-565, -30)
 
+[node name="SwayAnimation" type="AnimationPlayer" parent="StageLights/MusicianSpotlight" unique_id=1402117834]
+libraries/ = SubResource("AnimationLibrary_sway")
+autoplay = &"sway"
+
 [node name="Light4" type="Node2D" parent="StageLights" unique_id=1402117840]
 position = Vector2(765, 50)
 
@@ -504,7 +711,6 @@ offset = Vector2(-517, -165)
 
 [node name="LightsAnimation" type="AnimationPlayer" parent="StageLights" unique_id=1402117795]
 libraries/ = SubResource("AnimationLibrary_lights")
-autoplay = &"idle"
 
 [node name="Dust" type="CPUParticles2D" parent="." unique_id=1402117902]
 material = SubResource("CanvasItemMaterial_beam")
@@ -562,14 +768,26 @@ Instrument = 2
 [node name="MusicianHoverPanel" parent="." unique_id=1754479357 node_paths=PackedStringArray("Musicians") instance=ExtResource("21_hoverpanel")]
 Musicians = [NodePath("../MusicianButton_guitarist"), NodePath("../MusicianButton_drum"), NodePath("../MusicianButton_bassist"), NodePath("../MusicianButton_synthe")]
 
-[node name="MusicianPrompt" parent="." unique_id=1754479358 instance=ExtResource("22_prompt")]
-position = Vector2(1150, 225)
+[node name="DrumPrompt" parent="." unique_id=1754479358 instance=ExtResource("22_prompt")]
+position = Vector2(1110, 222)
 rotation = -0.14
 scale = Vector2(1.3, 1.3)
 ReleasedTexture = ExtResource("24_released")
 PressedTexture = ExtResource("25_pressed")
 
-[node name="MusicianHint" type="Node" parent="." unique_id=1754479359 node_paths=PackedStringArray("Musician", "Prompt")]
+[node name="DrumHint" type="Node" parent="." unique_id=1754479359 node_paths=PackedStringArray("Musician", "Prompt")]
 script = ExtResource("23_hint")
 Musician = NodePath("../MusicianButton_drum")
-Prompt = NodePath("../MusicianPrompt")
+Prompt = NodePath("../DrumPrompt")
+
+[node name="GuitarPrompt" parent="." unique_id=1754479361 instance=ExtResource("22_prompt")]
+position = Vector2(900, 185)
+rotation = -0.14
+scale = Vector2(1.3, 1.3)
+ReleasedTexture = ExtResource("24_released")
+PressedTexture = ExtResource("25_pressed")
+
+[node name="GuitarHint" type="Node" parent="." unique_id=1754479362 node_paths=PackedStringArray("Musician", "Prompt")]
+script = ExtResource("23_hint")
+Musician = NodePath("../MusicianButton_guitarist")
+Prompt = NodePath("../GuitarPrompt")
