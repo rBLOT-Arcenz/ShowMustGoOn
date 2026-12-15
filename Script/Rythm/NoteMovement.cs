@@ -8,11 +8,13 @@ public partial class NoteMovement : Node2D
 	public float speed = 0f;
 	public float perfectTiming;
 	public bool isRightNote;
+	public Instruments instrument;
 
-	public void Init(float noteSpeed, float PerfectTiming, bool useTwoInputs)
+	public void Init(float noteSpeed, float PerfectTiming, bool useTwoInputs, Instruments Instrument)
 	{
 		speed = noteSpeed;
 		perfectTiming = PerfectTiming;
+		instrument = Instrument;
 		if (useTwoInputs)
 			SetIsRightNote();
 	}

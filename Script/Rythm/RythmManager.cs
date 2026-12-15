@@ -199,7 +199,7 @@ public partial class RythmManager : Node
 
 			if (nm.perfectTiming < 0 - judgementsTimings[Judgement.Good])
 			{
-				GameEvents.Instance.EmitNoteJudged(Judgement.Miss);
+				GameEvents.Instance.EmitNoteJudged(Judgement.Miss, nm.instrument);
 				DestroyNoteZero();
 			}
 
@@ -212,19 +212,19 @@ public partial class RythmManager : Node
 				{
 					fmodManager.Call("PlayPerfectSound");
 
-					GameEvents.Instance.EmitNoteJudged(Judgement.Perfect);
+					GameEvents.Instance.EmitNoteJudged(Judgement.Perfect, nm.instrument);
 					DestroyNoteZero();
 				}
 				else if (IsGoodTiming(nm, Judgement.Good, rightInput))
 				{
 					fmodManager.Call("PlayGoodSound");
 
-					GameEvents.Instance.EmitNoteJudged(Judgement.Good);
+					GameEvents.Instance.EmitNoteJudged(Judgement.Good, nm.instrument);
 					DestroyNoteZero();
 				}
 				else if (IsGoodTiming(nm, Judgement.Miss, rightInput))
 				{
-					GameEvents.Instance.EmitNoteJudged(Judgement.Miss);
+					GameEvents.Instance.EmitNoteJudged(Judgement.Miss, nm.instrument);
 					DestroyNoteZero();
 				}
 			}
@@ -279,7 +279,7 @@ public partial class RythmManager : Node
 		NoteMovement noteInstance = notePackedScene.Instantiate() as NoteMovement;
 		noteSpawn.AddChild(noteInstance);
 		notesToArrive.Add(noteInstance);
-		noteInstance.Init(currentMusic.noteSpeed, timeForNoteToReachJudgement, useTwoInputs);
+		noteInstance.Init(currentMusic.noteSpeed, timeForNoteToReachJudgement, useTwoInputs, currentlyPlayerInstrument);
 	}
 }
 

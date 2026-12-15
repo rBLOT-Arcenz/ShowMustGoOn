@@ -9,7 +9,7 @@ public partial class GameEvents : Node
 	public static GameEvents Instance { get; private set; }
 
 	[Signal]
-	public delegate void NoteJudgedEventHandler(Judgement judgement);
+	public delegate void NoteJudgedEventHandler(Judgement judgement, Instruments musician);
 	
 	[Signal] 
 	public delegate void NoteScoredEventHandler(Judgement judgement, float comboMultiplier);
@@ -64,9 +64,9 @@ public partial class GameEvents : Node
 			Instance = null;
 	}
 
-	public void EmitNoteJudged(Judgement judgement)
+	public void EmitNoteJudged(Judgement judgement, Instruments musician)
 	{
-		EmitSignal(SignalName.NoteJudged, Variant.From(judgement));
+		EmitSignal(SignalName.NoteJudged, Variant.From(judgement), Variant.From(musician));
 	}
 
 	public void EmitNoteScored(Judgement judgement, float comboMultiplier)
