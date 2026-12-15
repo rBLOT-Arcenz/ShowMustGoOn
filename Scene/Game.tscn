@@ -27,8 +27,7 @@
 
 [node name="Scene" parent="." unique_id=1959257404 instance=ExtResource("1_ilbig")]
 
-[node name="ComboSplash" parent="." unique_id=1185291623 node_paths=PackedStringArray("StarBorders") instance=ExtResource("21_splash")]
-StarBorders = []
+[node name="ComboSplash" parent="." unique_id=1185291623 instance=ExtResource("21_splash")]
 
 [node name="Combo" type="Node" parent="." unique_id=350403554]
 script = ExtResource("7_combo")
