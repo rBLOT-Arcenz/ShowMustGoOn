@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://b68axfvt7evo" path="res://Scene/NoteBurst.tscn" id="13_sc"]
 [ext_resource type="Script" uid="uid://cq55400n0at87" path="res://Script/UI/NotePainter.cs" id="14_painter"]
 [ext_resource type="Resource" uid="uid://dmcqxotm3mqde" path="res://Data/Band/BandLook.tres" id="15_look"]
+[ext_resource type="PackedScene" uid="uid://cwqyhwv6f1eo7" path="res://Scene/UI/InputTuto.tscn" id="20_g7bxp"]
 
 [sub_resource type="Animation" id="Animation_feiir"]
 resource_name = "RESET"
@@ -415,3 +416,6 @@ NotesParent = NodePath("../Note Spawn Anchor")
 script = ExtResource("14_painter")
 Look = ExtResource("15_look")
 NotesParent = NodePath("../Note Spawn Anchor")
+
+[node name="InputTuto" parent="." unique_id=1070546234 instance=ExtResource("20_g7bxp")]
+position = Vector2(210, 928)
