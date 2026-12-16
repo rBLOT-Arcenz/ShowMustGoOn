@@ -24,9 +24,6 @@ public partial class GameEvents : Node
 	public delegate void ComboSplashShownEventHandler(Instruments instrument);
 
 	[Signal]
-	public delegate void ComboSplashHiddenEventHandler();
-
-	[Signal]
 	public delegate void UpgradePurchasedEventHandler(Upgrade upgrade, int level);
 
 	[Signal]
@@ -58,6 +55,9 @@ public partial class GameEvents : Node
 
 	[Signal]
 	public delegate void MusicianXpChangedEventHandler(Instruments instrument, int level, int xpInLevel, int xpToNextLevel);
+
+	[Signal]
+	public delegate void MusicianXpGainedEventHandler(Instruments instrument, int amount);
 
 	[Signal]
 	public delegate void MusicChangedEventHandler(int music);
@@ -108,11 +108,6 @@ public partial class GameEvents : Node
 	public void EmitComboSplashShown(Instruments instrument)
 	{
 		EmitSignal(SignalName.ComboSplashShown, Variant.From(instrument));
-	}
-
-	public void EmitComboSplashHidden()
-	{
-		EmitSignal(SignalName.ComboSplashHidden);
 	}
 
 	public void EmitUpgradePurchased(Upgrade upgrade, int level)
@@ -168,6 +163,11 @@ public partial class GameEvents : Node
 	public void EmitMusicianXpChanged(Instruments instrument, int level, int xpInLevel, int xpToNextLevel)
 	{
 		EmitSignal(SignalName.MusicianXpChanged, Variant.From(instrument), level, xpInLevel, xpToNextLevel);
+	}
+
+	public void EmitMusicianXpGained(Instruments instrument, int amount)
+	{
+		EmitSignal(SignalName.MusicianXpGained, Variant.From(instrument), amount);
 	}
 
 	public void EmitMusicChanged(int music)

@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://c5kqkmnbegw6l"]
 
-[ext_resource type="Script" uid="uid://d2bk1yjpqpn57" path="res://Script/UI/ComboSplash.cs" id="1_script"]
+[ext_resource type="Script" uid="uid://d2bk1yjpqpn57" path="res://Script/UI/LevelUpSplash.cs" id="1_script"]
 [ext_resource type="Resource" uid="uid://dmcqxotm3mqde" path="res://Data/Band/BandLook.tres" id="2_look"]
 [ext_resource type="Texture2D" uid="uid://74afba6a5h7t" path="res://Art/Sprites/Musician/Splash/SP_splash_guitarist.png" id="3_splash"]
 [ext_resource type="Texture2D" uid="uid://po5sn8tewpou" path="res://Art/Sprites/Musician/Splash/SP_splash_bg_guitarist.png" id="4_bg"]
 [ext_resource type="FontFile" uid="uid://dbbbiedxoravu" path="res://Art/UI/Fonts/Phonk_Regular_DEMO.otf" id="5_phonk"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_combo"]
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
 font = ExtResource("5_phonk")
 font_size = 92
 outline_size = 28
@@ -15,6 +15,13 @@ stacked_shadow_count = 1
 stacked_shadow_0/offset = Vector2(-9, 9)
 stacked_shadow_0/color = Color(1, 0.11, 0.17, 1)
 stacked_shadow_0/outline_size = 28
+
+[sub_resource type="LabelSettings" id="LabelSettings_level"]
+font = ExtResource("5_phonk")
+font_size = 56
+font_color = Color(0.937, 0.906, 0.122, 1)
+outline_size = 22
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Animation" id="Animation_reset"]
 resource_name = "RESET"
@@ -204,7 +211,7 @@ _data = {
 &"show": SubResource("Animation_show")
 }
 
-[node name="ComboSplash" type="Control" unique_id=1136999444 node_paths=PackedStringArray("Portrait", "Background", "ComboLabel", "Animations", "Cooldown")]
+[node name="LevelUpSplash" type="Control" unique_id=1136999444 node_paths=PackedStringArray("Portrait", "Background", "TitleLabel", "LevelLabel", "Animations")]
 visible = false
 clip_contents = true
 layout_mode = 3
@@ -216,9 +223,9 @@ script = ExtResource("1_script")
 Look = ExtResource("2_look")
 Portrait = NodePath("Burst/Portrait")
 Background = NodePath("Burst/Background")
-ComboLabel = NodePath("Burst/ComboLabel")
+TitleLabel = NodePath("Burst/TitleLabel")
+LevelLabel = NodePath("Burst/LevelLabel")
 Animations = NodePath("Animations")
-Cooldown = NodePath("Cooldown")
 
 [node name="Burst" type="Node2D" parent="." unique_id=1245308202]
 position = Vector2(1500, 470)
@@ -244,22 +251,31 @@ texture = ExtResource("3_splash")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ComboLabel" type="Label" parent="Burst" unique_id=1754480420]
-offset_left = -600.0
-offset_top = 225.0
-offset_right = 100.0
-offset_bottom = 345.0
+[node name="TitleLabel" type="Label" parent="Burst" unique_id=1754480420]
+offset_left = -640.0
+offset_top = 160.0
+offset_right = 120.0
+offset_bottom = 280.0
 rotation = -0.07
-pivot_offset = Vector2(350, 60)
+pivot_offset = Vector2(380, 60)
 mouse_filter = 2
-text = "COMBO x5"
-label_settings = SubResource("LabelSettings_combo")
+text = "LEVEL UP"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="Burst" unique_id=1754480421]
+offset_left = -440.0
+offset_top = 262.0
+offset_right = -60.0
+offset_bottom = 342.0
+rotation = -0.07
+pivot_offset = Vector2(190, 40)
+mouse_filter = 2
+text = "LVL 2"
+label_settings = SubResource("LabelSettings_level")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Animations" type="AnimationPlayer" parent="." unique_id=1643680239]
 libraries/ = SubResource("AnimationLibrary_splash")
-
-[node name="Cooldown" type="Timer" parent="." unique_id=1382500279]
-wait_time = 15.0
-one_shot = true

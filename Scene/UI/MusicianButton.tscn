@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://c71rk0cag0iog" path="res://Script/UI/HoverScale.cs" id="4_hover"]
 [ext_resource type="Script" uid="uid://c31ggqa0u41i1" path="res://Script/UI/MusicianOutline.cs" id="5_outline"]
 [ext_resource type="Resource" uid="uid://dmcqxotm3mqde" path="res://Data/Band/BandLook.tres" id="6_look"]
+[ext_resource type="Script" uid="uid://5jcd2klc4sub" path="res://Script/UI/XpBarHighlight.cs" id="7_highlight"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_outline"]
 resource_local_to_scene = true
@@ -25,10 +26,10 @@ XpBar = NodePath("XpBar")
 
 [node name="XpBar" parent="." instance=ExtResource("2_xpbar")]
 z_index = 1
-offset_left = 44.0
-offset_top = 335.0
-offset_right = 215.0
-offset_bottom = 355.0
+offset_left = 36.0
+offset_top = 318.0
+offset_right = 228.0
+offset_bottom = 366.0
 
 [node name="HoverScale" type="Node" parent="." node_paths=PackedStringArray("Target")]
 script = ExtResource("4_hover")
@@ -37,4 +38,10 @@ Target = NodePath("..")
 [node name="Outline" type="Node" parent="." node_paths=PackedStringArray("Musician")]
 script = ExtResource("5_outline")
 Musician = NodePath("..")
+Look = ExtResource("6_look")
+
+[node name="XpBarHighlight" type="Node" parent="." node_paths=PackedStringArray("Musician", "Bar")]
+script = ExtResource("7_highlight")
+Musician = NodePath("..")
+Bar = NodePath("../XpBar")
 Look = ExtResource("6_look")

@@ -19,7 +19,7 @@
 [ext_resource type="Resource" uid="uid://cyvbg3hp02isv" path="res://Data/Band/BandTuning.tres" id="18_kfjtm"]
 [ext_resource type="Resource" uid="uid://bwbvki430d7r" path="res://Data/Upgrades/Musics.tres" id="19_musics"]
 [ext_resource type="Script" uid="uid://cgvl0ebic6jjv" path="res://Script/Band/MusicManager.cs" id="20_musmgr"]
-[ext_resource type="PackedScene" uid="uid://c5kqkmnbegw6l" path="res://Scene/UI/ComboSplash.tscn" id="21_splash"]
+[ext_resource type="PackedScene" uid="uid://c5kqkmnbegw6l" path="res://Scene/UI/LevelUpSplash.tscn" id="21_splash"]
 [ext_resource type="Resource" uid="uid://chtbpsx4ghmo5" path="res://Data/Upgrades/FirstConcert.tres" id="22_opening"]
 [ext_resource type="Script" uid="uid://boeguycmh7qgi" path="res://Script/Economy/CrowdLevel.cs" id="30_crowdlevel"]
 [ext_resource type="Script" uid="uid://l0ryx83tf8c1" path="res://Script/Economy/ShowGoal.cs" id="31_showgoal"]
@@ -29,7 +29,7 @@
 
 [node name="Scene" parent="." unique_id=1959257404 instance=ExtResource("1_ilbig")]
 
-[node name="ComboSplash" parent="." unique_id=1185291623 instance=ExtResource("21_splash")]
+[node name="LevelUpSplash" parent="." unique_id=1185291623 instance=ExtResource("21_splash")]
 
 [node name="Combo" type="Node" parent="." unique_id=350403554]
 script = ExtResource("7_combo")

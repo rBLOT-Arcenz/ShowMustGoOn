@@ -20,6 +20,7 @@ public partial class MusicianButton : TextureButton
 			GameEvents.Instance.InstrumentChanged += OnInstrumentChanged;
 			GameEvents.Instance.InstrumentUnlocked += OnInstrumentUnlocked;
 			GameEvents.Instance.MusicianXpChanged += OnMusicianXpChanged;
+			GameEvents.Instance.MusicianXpGained += OnMusicianXpGained;
 		}
 		else
 		{
@@ -34,6 +35,7 @@ public partial class MusicianButton : TextureButton
 			GameEvents.Instance.InstrumentChanged -= OnInstrumentChanged;
 			GameEvents.Instance.InstrumentUnlocked -= OnInstrumentUnlocked;
 			GameEvents.Instance.MusicianXpChanged -= OnMusicianXpChanged;
+			GameEvents.Instance.MusicianXpGained -= OnMusicianXpGained;
 		}
 	}
 
@@ -79,6 +81,16 @@ public partial class MusicianButton : TextureButton
 		}
 
 		XpBar.SetProgress(level, xpInLevel, xpToNextLevel);
+	}
+
+	private void OnMusicianXpGained(Instruments instrument, int amount)
+	{
+		if (instrument != Instrument || XpBar == null)
+		{
+			return;
+		}
+
+		XpBar.ShowGain(amount);
 	}
 
 	private void ApplyState()

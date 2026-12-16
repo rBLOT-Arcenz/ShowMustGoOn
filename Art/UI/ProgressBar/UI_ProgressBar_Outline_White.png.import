@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3pw5qlw71ll6"
-path="res://.godot/imported/UI_ProgressBar_fill.png-bbbe33aa80ef87ff78b87b89b10d229a.ctex"
+uid="uid://dse3pj1642jtk"
+path="res://.godot/imported/UI_ProgressBar_Outline_White.png-cd09666bb920d67f0d607e7411b987eb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/UI/ProgressBar/UI_ProgressBar_fill.png"
-dest_files=["res://.godot/imported/UI_ProgressBar_fill.png-bbbe33aa80ef87ff78b87b89b10d229a.ctex"]
+source_file="res://Art/UI/ProgressBar/UI_ProgressBar_Outline_White.png"
+dest_files=["res://.godot/imported/UI_ProgressBar_Outline_White.png-cd09666bb920d67f0d607e7411b987eb.ctex"]
 
 [params]
 
