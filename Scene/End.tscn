@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dq4prafppeuac"]
+
+[ext_resource type="Texture2D" uid="uid://4s72vivt4fkf" path="res://Art/Sprites/SP_scene.PNG" id="1_picture"]
+[ext_resource type="FontFile" uid="uid://dbbbiedxoravu" path="res://Art/UI/Fonts/Phonk_Regular_DEMO.otf" id="2_phonk"]
+[ext_resource type="Script" uid="uid://du1axdw1j705w" path="res://Script/UI/ChangeSceneButton.cs" id="3_button"]
+
+[sub_resource type="Animation" id="Animation_fade_in"]
+resource_name = "fade_in"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Black:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_end"]
+_data = {
+&"fade_in": SubResource("Animation_fade_in")
+}
+
+[node name="End" type="Control" unique_id=1754480201]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Picture" type="TextureRect" parent="." unique_id=1754480202]
+modulate = Color(0.35, 0.35, 0.35, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_picture")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="EndLavel" type="Label" parent="." unique_id=1754480203]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_phonk")
+theme_override_font_sizes/font_size = 160
+text = "FIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReplayButton" type="Button" parent="." unique_id=1754480206]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -260.0
+offset_right = 150.0
+offset_bottom = -180.0
+grow_horizontal = 2
+grow_vertical = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 32
+text = "Rejouer"
+script = ExtResource("3_button")
+ScenePath = "res://Scene/Game.tscn"
+
+[node name="Black" type="ColorRect" parent="." unique_id=1754480204]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Animations" type="AnimationPlayer" parent="." unique_id=1754480205]
+libraries/ = SubResource("AnimationLibrary_end")
+autoplay = &"fade_in"
