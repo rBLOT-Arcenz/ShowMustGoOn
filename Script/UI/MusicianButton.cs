@@ -42,6 +42,7 @@ public partial class MusicianButton : TextureButton
 	public override void _Ready()
 	{
 		Pressed += OnPressed;
+		MouseEntered += OnMouseEntered;
 		ApplyState();
 	}
 
@@ -49,6 +50,14 @@ public partial class MusicianButton : TextureButton
 	{
 		Rect2 hitArea = new Rect2(HitInset, 0f, Size.X - HitInset * 2f, Size.Y);
 		return hitArea.HasPoint(point);
+	}
+
+	private void OnMouseEntered()
+	{
+		if (!Disabled)
+		{
+			GameEvents.Instance?.EmitInstrumentHovered(Instrument);
+		}
 	}
 
 	private void OnPressed()

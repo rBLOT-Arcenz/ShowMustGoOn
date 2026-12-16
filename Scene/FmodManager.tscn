@@ -9,7 +9,7 @@
 [ext_resource type="Resource" uid="uid://bho2meiutt1ke" path="res://Data/Upgrades/Musicians.tres" id="6_musicians"]
 [ext_resource type="Resource" uid="uid://bwbvki430d7r" path="res://Data/Upgrades/Musics.tres" id="7_musics"]
 
-[node name="FmodManager" type="Node2D" unique_id=477925380 node_paths=PackedStringArray("musicPlayerFmodEmitter", "competenceUnlockable", "crowdFmodEmitter", "selectDrummer", "selectSynth", "selectBassist", "selectGuitarist", "clickCompetence", "hoverCompetence", "comboBassist", "comboSynth", "comboGuitarist", "comboDrummer", "openingConcert", "fameUnlockable", "perfectUnlockable", "musiciansUnlockable", "musicsUnlockable")]
+[node name="FmodManager" type="Node2D" unique_id=477925380 node_paths=PackedStringArray("musicPlayerFmodEmitter", "competenceUnlockable", "crowdFmodEmitter", "selectDrummer", "selectSynth", "selectBassist", "selectGuitarist", "clickCompetence", "hoverCompetence", "comboBassist", "comboSynth", "comboGuitarist", "comboDrummer", "openingConcert", "fameUnlockable", "perfectUnlockable", "musiciansUnlockable", "musicsUnlockable", "nameGuitarist", "nameDrummer", "nameBassist", "nameSynth", "killingIt", "hoverMusician", "menuMusic", "levelUpGuitarist", "levelUpDrummer", "levelUpBassist", "levelUpSynth")]
 script = ExtResource("1_p7yxd")
 musicPlayerFmodEmitter = NodePath("MusicEmitter")
 competenceUnlockable = NodePath("CompetenceUnlockable")
@@ -34,6 +34,19 @@ fameUnlockable = NodePath("FameUnlockable")
 perfectUnlockable = NodePath("PerfectUnlockable")
 musiciansUnlockable = NodePath("MusiciansUnlockable")
 musicsUnlockable = NodePath("MusicsUnlockable")
+nameGuitarist = NodePath("NameGuitarist")
+nameDrummer = NodePath("NameDrummer")
+nameBassist = NodePath("NameBassist")
+nameSynth = NodePath("NameSynth")
+killingIt = NodePath("KillingIt")
+hoverMusician = NodePath("HoverMusician")
+menuMusic = NodePath("MenuMusic")
+levelUpGuitarist = NodePath("LevelUpGuitarist")
+levelUpDrummer = NodePath("LevelUpDrummer")
+levelUpBassist = NodePath("LevelUpBassist")
+levelUpSynth = NodePath("LevelUpSynth")
+gameScene = "res://Scene/Game.tscn"
+menuScene = "res://Scene/GameMenu.tscn"
 
 [node name="FmodListener2D" type="FmodListener2D" parent="." unique_id=1635994401]
 
@@ -98,17 +111,45 @@ parameters/Music = 0.0
 event = Vector4i(1647293635, 1296973237, 2065738408, -490736293)
 
 [node name="FameUnlockable" type="FmodEventEmitter2D" parent="." unique_id=1293847562]
-event = Vector4i(334793381, 1177781671, -1092235888, -1553862588)
-parameters/Music = 0.0
+event = Vector4i(1813956952, 1336199442, -2030660716, -228294054)
 
 [node name="PerfectUnlockable" type="FmodEventEmitter2D" parent="." unique_id=1675920348]
-event = Vector4i(334793381, 1177781671, -1092235888, -1553862588)
-parameters/Music = 0.0
+event = Vector4i(-1092338046, 1196392711, 485252797, 2143757487)
 
 [node name="MusiciansUnlockable" type="FmodEventEmitter2D" parent="." unique_id=1408273915]
-event = Vector4i(334793381, 1177781671, -1092235888, -1553862588)
-parameters/Music = 0.0
+event = Vector4i(203517392, 1099209889, 648152506, 1003349702)
 
 [node name="MusicsUnlockable" type="FmodEventEmitter2D" parent="." unique_id=1762039481]
-event = Vector4i(334793381, 1177781671, -1092235888, -1553862588)
-parameters/Music = 0.0
+event = Vector4i(174049981, 1089682461, 2125772160, -946659997)
+
+[node name="NameGuitarist" type="FmodEventEmitter2D" parent="." unique_id=1119132783]
+event = Vector4i(-1118589682, 1178801552, 737624723, -983123313)
+
+[node name="NameDrummer" type="FmodEventEmitter2D" parent="." unique_id=677662261]
+event = Vector4i(-1250173280, 1138690465, -1326109824, 756052047)
+
+[node name="NameBassist" type="FmodEventEmitter2D" parent="." unique_id=1511911446]
+event = Vector4i(-894578256, 1118212520, 725462432, 346665407)
+
+[node name="NameSynth" type="FmodEventEmitter2D" parent="." unique_id=1236299686]
+event = Vector4i(-648855333, 1287489564, 1378770855, -1652219769)
+
+[node name="KillingIt" type="FmodEventEmitter2D" parent="." unique_id=1531105596]
+event = Vector4i(722863291, 1105349045, -1703739723, 35280982)
+
+[node name="HoverMusician" type="FmodEventEmitter2D" parent="." unique_id=1754480616]
+event = Vector4i(253203646, 1104729597, 276789951, 980333823)
+
+[node name="MenuMusic" type="FmodEventEmitter2D" parent="." unique_id=548781869]
+
+[node name="LevelUpGuitarist" type="FmodEventEmitter2D" parent="." unique_id=125028263]
+event = Vector4i(808622565, 1255965422, 679023035, 773079079)
+
+[node name="LevelUpDrummer" type="FmodEventEmitter2D" parent="." unique_id=1219519504]
+event = Vector4i(2114599944, 1124719137, -762691935, -781320455)
+
+[node name="LevelUpBassist" type="FmodEventEmitter2D" parent="." unique_id=1680529970]
+event = Vector4i(2006759272, 1309829603, -1063704431, 1574695056)
+
+[node name="LevelUpSynth" type="FmodEventEmitter2D" parent="." unique_id=177688323]
+event = Vector4i(-1829550120, 1240538985, 120806053, 2027281712)

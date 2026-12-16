@@ -42,6 +42,9 @@ public partial class GameEvents : Node
 	public delegate void MultiplierAppliedEventHandler(UpgradeStat stat, float multiplier);
 
 	[Signal]
+	public delegate void InstrumentHoveredEventHandler(Instruments instrument);
+
+	[Signal]
 	public delegate void InstrumentSelectedEventHandler(Instruments instrument);
 
 	[Signal]
@@ -138,6 +141,11 @@ public partial class GameEvents : Node
 	public void EmitMultiplierApplied(UpgradeStat stat, float multiplier)
 	{
 		EmitSignal(SignalName.MultiplierApplied, Variant.From(stat), multiplier);
+	}
+
+	public void EmitInstrumentHovered(Instruments instrument)
+	{
+		EmitSignal(SignalName.InstrumentHovered, Variant.From(instrument));
 	}
 
 	public void EmitInstrumentSelected(Instruments instrument)

@@ -26,30 +26,54 @@ extends Node2D
 @export var perfectUnlockable : FmodEventEmitter2D
 @export var musiciansUnlockable : FmodEventEmitter2D
 @export var musicsUnlockable : FmodEventEmitter2D
+@export var nameGuitarist : FmodEventEmitter2D
+@export var nameDrummer : FmodEventEmitter2D
+@export var nameBassist : FmodEventEmitter2D
+@export var nameSynth : FmodEventEmitter2D
+@export var killingIt : FmodEventEmitter2D
+@export var hoverMusician : FmodEventEmitter2D
+@export var menuMusic : FmodEventEmitter2D
+@export var levelUpGuitarist : FmodEventEmitter2D
+@export var levelUpDrummer : FmodEventEmitter2D
+@export var levelUpBassist : FmodEventEmitter2D
+@export var levelUpSynth : FmodEventEmitter2D
+@export_file("*.tscn") var gameScene : String
+@export_file("*.tscn") var menuScene : String
 
 var lastCrowdness : int = 0
 var alreadyAffordable : Array[Resource] = []
+var alreadyLeveledUp : Array[int] = []
+var killingItPlayed : bool = false
 
 func _ready() -> void :
 	GameEvents.SpectatorsChanged.connect(OnSpectatorsChanged)
+	GameEvents.InstrumentHovered.connect(OnInstrumentHovered)
 	GameEvents.InstrumentSelected.connect(OnInstrumentSelected)
 	GameEvents.InstrumentUnlocked.connect(OnInstrumentUnlocked)
 	GameEvents.UpgradePurchased.connect(OnUpgradePurchased)
 	GameEvents.UpgradeHovered.connect(OnUpgradeHovered)
 	GameEvents.UpgradeAffordable.connect(OnUpgradeAffordable)
 	GameEvents.ComboSplashShown.connect(OnComboSplashShown)
+	GameEvents.ComboChanged.connect(OnComboChanged)
+	GameEvents.MusicianLevelChanged.connect(OnMusicianLevelChanged)
+	get_tree().scene_changed.connect(OnSceneChanged)
+	OnSceneChanged.call_deferred()
 	setMusicVCAvalue(1)
 	setVoiceVCAvalue(1)
 	setSFXVCAvalue(1)
 
 func _exit_tree() -> void :
 	GameEvents.SpectatorsChanged.disconnect(OnSpectatorsChanged)
+	GameEvents.InstrumentHovered.disconnect(OnInstrumentHovered)
 	GameEvents.InstrumentSelected.disconnect(OnInstrumentSelected)
 	GameEvents.InstrumentUnlocked.disconnect(OnInstrumentUnlocked)
 	GameEvents.UpgradePurchased.disconnect(OnUpgradePurchased)
 	GameEvents.UpgradeHovered.disconnect(OnUpgradeHovered)
 	GameEvents.UpgradeAffordable.disconnect(OnUpgradeAffordable)
 	GameEvents.ComboSplashShown.disconnect(OnComboSplashShown)
+	GameEvents.ComboChanged.disconnect(OnComboChanged)
+	GameEvents.MusicianLevelChanged.disconnect(OnMusicianLevelChanged)
+	get_tree().scene_changed.disconnect(OnSceneChanged)
 
 func setMusicVCAvalue(value : float) -> void:
 	StudioVCA.set_volume(FmodAudioServer.get_vca_by_path("vca:/MUSIC"), value)
@@ -67,6 +91,9 @@ func OnSpectatorsChanged(spectators: float) -> void :
 	lastCrowdness = crowdness
 	ChangeCrowdness(crowdness)
 
+func OnInstrumentHovered(_instrument: int) -> void :
+	hoverMusician.start()
+
 func OnInstrumentSelected(instrument: int) -> void :
 	match instrument :
 		0 : SelectGuitarist()
@@ -83,6 +110,47 @@ func OnComboSplashShown(instrument: int) -> void :
 
 func OnInstrumentUnlocked(instrument: int) -> void :
 	ChangeUnlockInstrumentLevel(instrument)
+	PlayMusicianName(instrument)
+
+func OnComboChanged(_streak: int, _tier: Resource, nextTier: Resource) -> void :
+	if killingItPlayed or nextTier != null :
+		return
+	killingItPlayed = true
+	killingIt.start()
+
+func OnMusicianLevelChanged(instrument: int, _level: int) -> void :
+	if alreadyLeveledUp.has(instrument) :
+		return
+	alreadyLeveledUp.append(instrument)
+	PlayFirstLevelUp(instrument)
+
+func OnSceneChanged() -> void :
+	if get_tree().current_scene == null :
+		return
+
+	match get_tree().current_scene.scene_file_path :
+		menuScene :
+			ResetConcert()
+			menuMusic.start()
+		gameScene :
+			ResetConcert()
+			menuMusic.stop()
+
+func ResetConcert() -> void :
+	musicPlayerFmodEmitter.stop()
+	crowdFmodEmitter.stop()
+	ChangeMusic(0)
+	ChangeUnlockInstrumentLevel(0)
+	ChangeGuitarLevel(1)
+	ChangeDrumsLevel(1)
+	ChangeBassLevel(1)
+	ChangeSynthLevel(1)
+	musicPlayerFmodEmitter.set_parameter("Synchronicity", 0)
+	ChangeCrowdness(0)
+	lastCrowdness = 0
+	alreadyAffordable.clear()
+	alreadyLeveledUp.clear()
+	killingItPlayed = false
 
 func OnUpgradePurchased(upgrade: Resource, _level: int) -> void :
 	if upgrade == openingUpgrade :
@@ -161,6 +229,20 @@ func SelectSynth() -> void :
 	
 func SelectBassist() -> void :
 	selectBassist.start()
+
+func PlayFirstLevelUp(instrument: int) -> void :
+	match instrument :
+		0 : levelUpGuitarist.start()
+		1 : levelUpDrummer.start()
+		2 : levelUpBassist.start()
+		3 : levelUpSynth.start()
+
+func PlayMusicianName(instrument: int) -> void :
+	match instrument :
+		0 : nameGuitarist.start()
+		1 : nameDrummer.start()
+		2 : nameBassist.start()
+		3 : nameSynth.start()
 
 func ClickCompetence() -> void :
 	clickCompetence.start()
