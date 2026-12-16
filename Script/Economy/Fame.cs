@@ -101,17 +101,16 @@ public partial class Fame : Node
 		{
 			case Judgement.Perfect:
 			case Judgement.Good:
-				AnnounceMusicians();
-				float gain = GetBaseGain();
-				gain = Multiply(GainSource.Combo, gain, comboMultiplier);
-				gain = Multiply(GainSource.Fame, gain, GetMultiplier(UpgradeStat.SpectatorGain));
-				gain = Multiply(GainSource.Music, gain, GetMultiplier(UpgradeStat.MusicGain));
+				float multiplier = comboMultiplier;
+				multiplier *= ApplyMultiplier(UpgradeStat.SpectatorGain);
+				multiplier *= ApplyMultiplier(UpgradeStat.MusicGain);
 				if (judgement == Judgement.Perfect)
 				{
-					gain = Multiply(GainSource.Perfect, gain, GetMultiplier(UpgradeStat.PerfectGain));
+					multiplier *= ApplyMultiplier(UpgradeStat.PerfectGain);
 				}
 
-				_spectators.Add(gain);
+				AnnounceMusicians(multiplier);
+				_spectators.Add(GetBaseGain() * multiplier);
 				break;
 			case Judgement.Miss:
 				_spectators.Remove(Tuning.SpectatorsLostOnMiss);
@@ -134,7 +133,7 @@ public partial class Fame : Node
 		return BandManager.GetTotalLevel();
 	}
 
-	private void AnnounceMusicians()
+	private void AnnounceMusicians(float multiplier)
 	{
 		if (BandManager == null)
 		{
@@ -145,25 +144,20 @@ public partial class Fame : Node
 		{
 			if (BandManager.IsUnlocked(instrument))
 			{
-				Announce((GainSource)instrument, BandManager.GetLevel(instrument));
+				GameEvents.Instance?.EmitSpectatorsGained(instrument, BandManager.GetLevel(instrument) * multiplier);
 			}
 		}
 	}
 
-	private float Multiply(GainSource source, float gain, float multiplier)
+	private float ApplyMultiplier(UpgradeStat stat)
 	{
-		float multiplied = gain * multiplier;
-		Announce(source, multiplied - gain);
-
-		return multiplied;
-	}
-
-	private void Announce(GainSource source, float amount)
-	{
-		if (amount > 0f)
+		float multiplier = GetMultiplier(stat);
+		if (multiplier > 1f)
 		{
-			GameEvents.Instance?.EmitSpectatorsGained(source, amount);
+			GameEvents.Instance?.EmitMultiplierApplied(stat, multiplier);
 		}
+
+		return multiplier;
 	}
 
 	private float GetMultiplier(UpgradeStat stat)

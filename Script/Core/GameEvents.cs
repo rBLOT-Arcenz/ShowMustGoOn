@@ -39,7 +39,10 @@ public partial class GameEvents : Node
 	public delegate void SpectatorsChangedEventHandler(float spectators);
 
 	[Signal]
-	public delegate void SpectatorsGainedEventHandler(GainSource source, float amount);
+	public delegate void SpectatorsGainedEventHandler(Instruments musician, float amount);
+
+	[Signal]
+	public delegate void MultiplierAppliedEventHandler(UpgradeStat stat, float multiplier);
 
 	[Signal]
 	public delegate void InstrumentSelectedEventHandler(Instruments instrument);
@@ -132,9 +135,14 @@ public partial class GameEvents : Node
 		EmitSignal(SignalName.SpectatorsChanged, spectators);
 	}
 
-	public void EmitSpectatorsGained(GainSource source, float amount)
+	public void EmitSpectatorsGained(Instruments musician, float amount)
 	{
-		EmitSignal(SignalName.SpectatorsGained, Variant.From(source), amount);
+		EmitSignal(SignalName.SpectatorsGained, Variant.From(musician), amount);
+	}
+
+	public void EmitMultiplierApplied(UpgradeStat stat, float multiplier)
+	{
+		EmitSignal(SignalName.MultiplierApplied, Variant.From(stat), multiplier);
 	}
 
 	public void EmitInstrumentSelected(Instruments instrument)

@@ -16,18 +16,10 @@ public partial class GainPopup : PathFollow2D
 		Animations.AnimationFinished += OnAnimationFinished;
 	}
 
-	public void Fly(float amount, bool isBonus)
+	public void Fly(float amount)
 	{
 		AmountLabel.Text = "+" + NumberFormat.FormatGain(amount);
-
-		if (isBonus)
-		{
-			Animations.Play("bonus");
-		}
-		else
-		{
-			Animations.Play("base");
-		}
+		Animations.Play("fly");
 	}
 
 	private void OnAnimationFinished(StringName animation)

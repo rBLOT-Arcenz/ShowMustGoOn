@@ -4,6 +4,17 @@
 [ext_resource type="Resource" uid="uid://dmcqxotm3mqde" path="res://Data/Band/BandLook.tres" id="2_look"]
 [ext_resource type="Texture2D" uid="uid://74afba6a5h7t" path="res://Art/Sprites/Musician/Splash/SP_splash_guitarist.png" id="3_splash"]
 [ext_resource type="Texture2D" uid="uid://po5sn8tewpou" path="res://Art/Sprites/Musician/Splash/SP_splash_bg_guitarist.png" id="4_bg"]
+[ext_resource type="FontFile" uid="uid://dbbbiedxoravu" path="res://Art/UI/Fonts/Phonk_Regular_DEMO.otf" id="5_phonk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_combo"]
+font = ExtResource("5_phonk")
+font_size = 92
+outline_size = 28
+outline_color = Color(0, 0, 0, 1)
+stacked_shadow_count = 1
+stacked_shadow_0/offset = Vector2(-9, 9)
+stacked_shadow_0/color = Color(1, 0.11, 0.17, 1)
+stacked_shadow_0/outline_size = 28
 
 [sub_resource type="Animation" id="Animation_reset"]
 resource_name = "RESET"
@@ -193,7 +204,7 @@ _data = {
 &"show": SubResource("Animation_show")
 }
 
-[node name="ComboSplash" type="Control" unique_id=1136999444 node_paths=PackedStringArray("Portrait", "Background", "Animations", "Cooldown")]
+[node name="ComboSplash" type="Control" unique_id=1136999444 node_paths=PackedStringArray("Portrait", "Background", "ComboLabel", "Animations", "Cooldown")]
 visible = false
 clip_contents = true
 layout_mode = 3
@@ -205,6 +216,7 @@ script = ExtResource("1_script")
 Look = ExtResource("2_look")
 Portrait = NodePath("Burst/Portrait")
 Background = NodePath("Burst/Background")
+ComboLabel = NodePath("Burst/ComboLabel")
 Animations = NodePath("Animations")
 Cooldown = NodePath("Cooldown")
 
@@ -231,6 +243,19 @@ mouse_filter = 2
 texture = ExtResource("3_splash")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="ComboLabel" type="Label" parent="Burst" unique_id=1754480420]
+offset_left = -600.0
+offset_top = 225.0
+offset_right = 100.0
+offset_bottom = 345.0
+rotation = -0.07
+pivot_offset = Vector2(350, 60)
+mouse_filter = 2
+text = "COMBO x5"
+label_settings = SubResource("LabelSettings_combo")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Animations" type="AnimationPlayer" parent="." unique_id=1643680239]
 libraries/ = SubResource("AnimationLibrary_splash")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2x4w6bjavw04"
-path="res://.godot/imported/UI_Key_Line.png-cadad5a9c9a84d18f6e17b27bb597e5a.ctex"
+uid="uid://0v4asvk0ctx1"
+path="res://.godot/imported/UI_Wheel_Outline_White.png-b78d07e7a14acb8d8ddbea9c54696f61.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/UI/RythmBar/UI_Key_Line.png"
-dest_files=["res://.godot/imported/UI_Key_Line.png-cadad5a9c9a84d18f6e17b27bb597e5a.ctex"]
+source_file="res://Art/UI/RythmBar/UI_Wheel_Outline_White.png"
+dest_files=["res://.godot/imported/UI_Wheel_Outline_White.png-b78d07e7a14acb8d8ddbea9c54696f61.ctex"]
 
 [params]
 
