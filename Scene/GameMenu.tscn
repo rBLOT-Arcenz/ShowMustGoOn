@@ -6,8 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://5ca5gb5b7po" path="res://Art/UI/GameMenu/UI_GameMenu_BackIcon_Yellow.png" id="3_psmp7"]
 [ext_resource type="Texture2D" uid="uid://c5t1cures5o18" path="res://Art/UI/GameMenu/UI_GameMenu_BackIcon_White.png" id="4_qaly5"]
 [ext_resource type="Texture2D" uid="uid://cf8gm83emq3i2" path="res://Art/UI/GameMenu/UI_GameMenu_BackIcon_Pink.png" id="5_pvmhy"]
+[ext_resource type="Texture2D" uid="uid://dxrc5uwgv8drx" path="res://Art/UI/GameMenu/Title.png" id="7_kv58a"]
 [ext_resource type="Script" uid="uid://dcvj5c32jhbxk" path="res://Script/UI/credits.gd" id="7_pvmhy"]
 [ext_resource type="FontFile" uid="uid://v1qdgmxlfp4f" path="res://Art/UI/GameMenu/Phonk Regular DEMO.otf" id="7_qaly5"]
+[ext_resource type="Script" uid="uid://86g3wtotbcic" path="res://Script/UI/settings.gd" id="10_yvn6i"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvmhy"]
 content_margin_left = 0.0
@@ -21,9 +23,46 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="GameMenu" type="Node2D" unique_id=318201008 node_paths=PackedStringArray("credits")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yvn6i"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.6)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p4bfs"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.6)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16v1h"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.6)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
+[node name="GameMenu" type="Node2D" unique_id=318201008 node_paths=PackedStringArray("credits", "settings")]
 script = ExtResource("1_2l4ar")
 credits = NodePath("CanvasLayer/Credits")
+settings = NodePath("CanvasLayer/Settings")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=970669700]
 
@@ -75,7 +114,6 @@ offset_left = 166.0
 offset_top = -110.0
 offset_right = 744.0
 offset_bottom = 101.0
-disabled = true
 text = Object(Label,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":2,"auto_translate_mode":0,"editor_description":"","visible":true,"modulate":Color(1, 1, 1, 1),"self_modulate":Color(1, 1, 1, 1),"show_behind_parent":false,"top_level":false,"clip_children":0,"oversampling_with_scale":0,"light_mask":1,"visibility_layer":1,"z_index":0,"z_as_relative":true,"y_sort_enabled":false,"texture_filter":0,"texture_repeat":0,"material":null,"use_parent_material":false,"custom_minimum_size":Vector2(0, 0),"custom_maximum_size":Vector2(-1, -1),"propagate_maximum_size":false,"clip_contents":false,"layout_mode":2,"size_flags_horizontal":1,"size_flags_vertical":4,"size_flags_stretch_ratio":1.0,"offset_transform_enabled":false,"offset_transform_position":Vector2(0, 0),"offset_transform_position_ratio":Vector2(0, 0),"offset_transform_scale":Vector2(1, 1),"offset_transform_rotation":0.0,"offset_transform_pivot":Vector2(0, 0),"offset_transform_pivot_ratio":Vector2(0.5, 0.5),"offset_transform_visual_only":true,"localize_numeral_system":true,"layout_direction":0,"translation_context":&"","tooltip_text":"","tooltip_auto_translate_mode":0,"focus_neighbor_left":NodePath(""),"focus_neighbor_top":NodePath(""),"focus_neighbor_right":NodePath(""),"focus_neighbor_bottom":NodePath(""),"focus_next":NodePath(""),"focus_previous":NodePath(""),"focus_mode":0,"focus_behavior_recursive":0,"mouse_filter":1,"mouse_behavior_recursive":0,"mouse_force_pass_scroll_events":true,"mouse_default_cursor_shape":0,"shortcut_context":null,"accessibility_name":"","accessibility_description":"","accessibility_live":0,"accessibility_controls_nodes":Array[NodePath]([]),"accessibility_described_by_nodes":Array[NodePath]([]),"accessibility_labeled_by_nodes":Array[NodePath]([]),"accessibility_flow_to_nodes":Array[NodePath]([]),"theme":null,"theme_type_variation":&"","theme_override_colors/font_color":Color(0, 0, 0, 1),"theme_override_fonts/font":ExtResource("7_qaly5"),"theme_override_font_sizes/font_size":64,"text":"TEXT","label_settings":null,"horizontal_alignment":0,"vertical_alignment":0,"autowrap_mode":0,"autowrap_trim_flags":192,"justification_flags":163,"paragraph_separator":"\\n","clip_text":false,"text_overrun_behavior":0,"ellipsis_char":"…","uppercase":false,"tab_stops":PackedFloat32Array(),"lines_skipped":0,"max_lines_visible":-1,"visible_characters":-1,"visible_characters_behavior":0,"visible_ratio":1.0,"text_direction":0,"language":"","structured_text_bidi_override":0,"structured_text_bidi_override_options":[],"script":null)
 
 textToShow = "SETTINGS"
@@ -103,7 +141,16 @@ offset_bottom = 40.0
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("5_pvmhy")
 
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Root" unique_id=1106811413]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 377.0
+offset_right = 850.0
+offset_bottom = 701.0
+texture = ExtResource("7_kv58a")
+
 [node name="Credits" type="Panel" parent="CanvasLayer" unique_id=1163306871]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -190,7 +237,138 @@ theme_override_fonts/font = ExtResource("7_qaly5")
 theme_override_font_sizes/font_size = 35
 text = "CLOSE"
 
+[node name="Settings" type="Panel" parent="CanvasLayer" unique_id=1528889552]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_pvmhy")
+script = ExtResource("10_yvn6i")
+
+[node name="Label" type="Label" parent="CanvasLayer/Settings" unique_id=1051468268]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -178.5
+offset_top = 150.0
+offset_right = 178.5
+offset_bottom = 233.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0)
+theme_override_fonts/font = ExtResource("7_qaly5")
+theme_override_font_sizes/font_size = 64
+text = "SETTINGS"
+
+[node name="Button" type="Button" parent="CanvasLayer/Settings" unique_id=106891583]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -78.5
+offset_top = -130.0
+offset_right = 78.5
+offset_bottom = -76.99945
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 1)
+theme_override_fonts/font = ExtResource("7_qaly5")
+theme_override_font_sizes/font_size = 35
+text = "CLOSE"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Settings" unique_id=1536765417]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -273.5
+offset_bottom = 273.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_right = 300
+
+[node name="VSplitContainer" type="VSplitContainer" parent="CanvasLayer/Settings/MarginContainer" unique_id=33591199]
+layout_mode = 2
+split_offsets = PackedInt32Array(0, 0)
+
+[node name="HSplitContainer" type="HSplitContainer" parent="CanvasLayer/Settings/MarginContainer/VSplitContainer" unique_id=710952843]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label2" type="Label" parent="CanvasLayer/Settings/MarginContainer/VSplitContainer/HSplitContainer" unique_id=795691398]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_qaly5")
+theme_override_font_sizes/font_size = 42
+text = "MUSIC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="CanvasLayer/Settings/MarginContainer/VSplitContainer/HSplitContainer" unique_id=1697694548]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBoxFlat_yvn6i")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="HSplitContainer2" type="HSplitContainer" parent="CanvasLayer/Settings/MarginContainer/VSplitContainer" unique_id=694941684]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label2" type="Label" parent="CanvasLayer/Settings/MarginContainer/VSplitContainer/HSplitContainer2" unique_id=314433791]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_qaly5")
+theme_override_font_sizes/font_size = 42
+text = "SFX"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="CanvasLayer/Settings/MarginContainer/VSplitContainer/HSplitContainer2" unique_id=1260770786]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBoxFlat_p4bfs")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="HSplitContainer3" type="HSplitContainer" parent="CanvasLayer/Settings/MarginContainer/VSplitContainer" unique_id=295599695]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label2" type="Label" parent="CanvasLayer/Settings/MarginContainer/VSplitContainer/HSplitContainer3" unique_id=1239635005]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_qaly5")
+theme_override_font_sizes/font_size = 42
+text = "VOICE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VoiceSlider" type="HSlider" parent="CanvasLayer/Settings/MarginContainer/VSplitContainer/HSplitContainer3" unique_id=1139404593]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBoxFlat_16v1h")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
 [connection signal="pressed" from="CanvasLayer/Root/CreditsButton" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="CanvasLayer/Root/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="CanvasLayer/Root/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="CanvasLayer/Credits/Button" to="CanvasLayer/Credits" method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Settings/Button" to="CanvasLayer/Settings" method="_on_button_pressed"]
+[connection signal="value_changed" from="CanvasLayer/Settings/MarginContainer/VSplitContainer/HSplitContainer/MusicSlider" to="CanvasLayer/Settings" method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Settings/MarginContainer/VSplitContainer/HSplitContainer2/SFXSlider" to="CanvasLayer/Settings" method="_on_sfx_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Settings/MarginContainer/VSplitContainer/HSplitContainer3/VoiceSlider" to="CanvasLayer/Settings" method="_on_voice_slider_value_changed"]

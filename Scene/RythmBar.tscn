@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://bgwcdsv0uar5j" path="res://Art/UI/RythmBar/UI_RythmBar_Background_Rythm_Rose.png" id="1_txnr5"]
 [ext_resource type="Texture2D" uid="uid://d2x4w6bjavw04" path="res://Art/UI/RythmBar/UI_Key_Line.png" id="1_uafcg"]
-[ext_resource type="PackedScene" uid="uid://cik7ffc2jtp7h" path="res://Scene/FmodManager.tscn" id="2_cvkcg"]
 [ext_resource type="Texture2D" uid="uid://3pl8wl5vtog5" path="res://Art/UI/RythmBar/UI_RythmBar_Background_Rythm_Yellow.png" id="2_meib4"]
 [ext_resource type="Texture2D" uid="uid://cnq7ih3nk0nmy" path="res://Art/UI/RythmBar/UI_RythmBar_Background_Rythm_Blue.png" id="3_feiir"]
 [ext_resource type="Script" uid="uid://bbtlyl0dw324y" path="res://Script/Rythm/RythmManager.cs" id="3_nvtjw"]
@@ -23,19 +22,19 @@
 [ext_resource type="AudioStream" uid="uid://br8466awnsmb1" path="res://Audio/SFX_Timing_Perfect-001.wav" id="20_xp4ct"]
 [ext_resource type="AudioStream" uid="uid://cag7wb5c4dr4h" path="res://Audio/SFX_Timing_Perfect-002.wav" id="21_wwuub"]
 [ext_resource type="AudioStream" uid="uid://kdbhuxajxjqq" path="res://Audio/SFX_Timing_Perfect-003.wav" id="22_nqcpm"]
-[ext_resource type="Script" uid="uid://cljjm12ehx047" path="res://Script/UI/NoteTutorial.cs" id="23_notetuto"]
-[ext_resource type="Script" uid="uid://c714aj35bmubf" path="res://Script/UI/ConcertReveal.cs" id="30_reveal"]
-[ext_resource type="PackedScene" uid="uid://bqd222nvsgm3r" path="res://Scene/UI/Countdown.tscn" id="31_countdown"]
-[ext_resource type="Script" uid="uid://r4evrsw67acy" path="res://Script/UI/CountdownTrigger.cs" id="32_trigger"]
 [ext_resource type="AudioStream" uid="uid://dyisfi4irvnmr" path="res://Audio/SFX_Timing_Perfect-011.wav" id="23_hsufo"]
+[ext_resource type="Script" uid="uid://cljjm12ehx047" path="res://Script/UI/NoteTutorial.cs" id="23_notetuto"]
 [ext_resource type="AudioStream" uid="uid://ba1j45ke4c0xw" path="res://Audio/SFX_Timing_Perfect-012.wav" id="24_niwlf"]
 [ext_resource type="AudioStream" uid="uid://bb2i4rhdrij13" path="res://Audio/SFX_Timing_Perfect-013.wav" id="25_krbsf"]
 [ext_resource type="AudioStream" uid="uid://bf3gj82e4bcdo" path="res://Audio/SFX_Timing_Perfect-004.wav" id="27_re0jh"]
 [ext_resource type="AudioStream" uid="uid://boerut1814o6h" path="res://Audio/SFX_Timing_Perfect-005.wav" id="28_crwb4"]
 [ext_resource type="AudioStream" uid="uid://b8nqecxun675o" path="res://Audio/SFX_Timing_Perfect-006.wav" id="29_ckj5m"]
 [ext_resource type="AudioStream" uid="uid://c6bp5hs4csfb6" path="res://Audio/SFX_Timing_Perfect-007.wav" id="30_dwp33"]
+[ext_resource type="Script" uid="uid://c714aj35bmubf" path="res://Script/UI/ConcertReveal.cs" id="30_reveal"]
+[ext_resource type="PackedScene" uid="uid://bqd222nvsgm3r" path="res://Scene/UI/Countdown.tscn" id="31_countdown"]
 [ext_resource type="AudioStream" uid="uid://etwqocojc5ya" path="res://Audio/SFX_Timing_Perfect-008.wav" id="31_jx582"]
 [ext_resource type="AudioStream" uid="uid://stpcmtrh28r3" path="res://Audio/SFX_Timing_Perfect-009.wav" id="32_8vn77"]
+[ext_resource type="Script" uid="uid://r4evrsw67acy" path="res://Script/UI/CountdownTrigger.cs" id="32_trigger"]
 [ext_resource type="AudioStream" uid="uid://bsrr77uaehh5l" path="res://Audio/SFX_Timing_Perfect-010.wav" id="33_wowyp"]
 [ext_resource type="AudioStream" uid="uid://dha2t71wx4jr7" path="res://Audio/SFX_Timing_Good-001.wav" id="34_wowyp"]
 [ext_resource type="AudioStream" uid="uid://cte04e1vgusom" path="res://Audio/SFX_Timing_Good-002.wav" id="35_8yn6g"]
@@ -513,11 +512,9 @@ texture = ExtResource("4_meib4")
 position = Vector2(1790, 928)
 rotation = 3.1415927
 
-[node name="FmodManager" parent="." unique_id=477925380 instance=ExtResource("2_cvkcg")]
-
 [node name="RythmManager" type="Node" parent="." unique_id=642756938 node_paths=PackedStringArray("fmodManager", "noteSpawn", "noteLine", "perfectPlayer", "goodPlayer")]
 script = ExtResource("3_nvtjw")
-fmodManager = NodePath("../FmodManager")
+fmodManager = NodePath("")
 noteSpawn = NodePath("../Note Spawn Anchor")
 noteLine = NodePath("../HitRing")
 musics = Array[ExtResource("7_tc07l")]([ExtResource("8_f5wde"), ExtResource("9_wtuyk"), ExtResource("10_wt157")])
@@ -564,11 +561,13 @@ Prompt = NodePath("../SpacePrompt")
 stream = SubResource("AudioStreamInteractive_xp4ct")
 volume_db = 9.0
 attenuation = 1e-05
+bus = &"SFX"
 
 [node name="GoodSound" type="AudioStreamPlayer2D" parent="." unique_id=1139280220]
 stream = SubResource("AudioStreamInteractive_ps3wb")
 volume_db = 6.0
 attenuation = 1e-05
+bus = &"SFX"
 
 [node name="ConcertReveal" type="Node" parent="." unique_id=1070546236 node_paths=PackedStringArray("Items")]
 script = ExtResource("30_reveal")
