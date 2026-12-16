@@ -1,6 +1,7 @@
 using FMOD;
 using Godot;
 using ShowMustGoOn.Core;
+using ShowMustGoOn.Economy;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -61,6 +62,7 @@ public partial class RythmManager : Node
 		GameEvents.Instance.MusicianLevelChanged += InstrumentLevelUp;
 		GameEvents.Instance.InstrumentUnlocked += InstrumentUnlocked;
 		GameEvents.Instance.ConcertStarted += LaunchConcert;
+		GameEvents.Instance.ComboChanged += onComboChanged;
 		notePackedScene = GD.Load<PackedScene>(noteRessource);
 		debugNotePackedScene = GD.Load<PackedScene>(debugNoteResource);
 		currentMusic = musics[0];
@@ -88,8 +90,26 @@ public partial class RythmManager : Node
 		GameEvents.Instance.MusicianLevelChanged -= InstrumentLevelUp;
 		GameEvents.Instance.InstrumentUnlocked -= InstrumentUnlocked;
 		GameEvents.Instance.ConcertStarted -= LaunchConcert;
+		GameEvents.Instance.ComboChanged -= onComboChanged;
 	}
 
+	public void onComboChanged(int streak, ComboTier tier, ComboTier nextTier)
+	{
+		if (tier.Multiplier >= 5)
+		{
+			fmodManager.Call("ChangeGuitarLevel", musicLevels[currentMusicId] + 1);
+			fmodManager.Call("ChangeDrumsLevel", musicLevels[currentMusicId] + 1);
+			fmodManager.Call("ChangeBassLevel", musicLevels[currentMusicId] + 1);
+			fmodManager.Call("ChangeSynthLevel", musicLevels[currentMusicId] + 1);
+		}
+		else
+		{
+			fmodManager.Call("ChangeGuitarLevel", musicLevels[currentMusicId]);
+			fmodManager.Call("ChangeDrumsLevel", musicLevels[currentMusicId]);
+			fmodManager.Call("ChangeBassLevel", musicLevels[currentMusicId]);
+			fmodManager.Call("ChangeSynthLevel", musicLevels[currentMusicId]);
+		}
+	}
 
 	public void InstrumentUnlocked(Instruments instruments)
 	{
@@ -99,6 +119,7 @@ public partial class RythmManager : Node
 
 	public void InstrumentLevelUp(Instruments instrument, int level)
 	{
+		return;
 		switch (instrument)
 		{
 			case Instruments.Guitar:
