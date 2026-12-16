@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bpub1icg0a1cd"]
+
+[ext_resource type="PackedScene" uid="uid://bpub1icg0a1ba" path="res://Scene/UI/PublicGoalBar.tscn" id="1_goalbar"]
+[ext_resource type="PackedScene" uid="uid://cgainp0pup3w7" path="res://Scene/UI/GainPopup.tscn" id="2_gain"]
+[ext_resource type="Script" uid="uid://ladrufusaafn" path="res://Script/UI/GainPath.cs" id="3_gainpath"]
+
+[sub_resource type="Curve2D" id="Curve2D_guitar"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -15, 493, 0, 0, 0, 0, 40, 113)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_drums"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 190, 503, 0, 0, 0, 0, 52, 109)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_bass"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 365, 538, 0, 0, 0, 0, 60, 105)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_synth"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 550, 613, 0, 0, 0, 0, 68, 101)
+}
+point_count = 2
+
+[node name="PublicGoal" type="Control" unique_id=1841200320]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 744.0
+offset_bottom = 100.0
+mouse_filter = 2
+
+[node name="PublicGoalBar" parent="." unique_id=1841200321 instance=ExtResource("1_goalbar")]
+layout_mode = 0
+
+[node name="GainPaths" type="Node2D" parent="." unique_id=1992988850]
+
+[node name="Guitar" type="Path2D" parent="GainPaths" unique_id=1992988851 node_paths=PackedStringArray("GoalBar")]
+curve = SubResource("Curve2D_guitar")
+script = ExtResource("3_gainpath")
+PopupScene = ExtResource("2_gain")
+GoalBar = NodePath("../../PublicGoalBar")
+
+[node name="Drums" type="Path2D" parent="GainPaths" unique_id=1992988852 node_paths=PackedStringArray("GoalBar")]
+curve = SubResource("Curve2D_drums")
+script = ExtResource("3_gainpath")
+Musician = 1
+PopupScene = ExtResource("2_gain")
+GoalBar = NodePath("../../PublicGoalBar")
+
+[node name="Bass" type="Path2D" parent="GainPaths" unique_id=1992988853 node_paths=PackedStringArray("GoalBar")]
+curve = SubResource("Curve2D_bass")
+script = ExtResource("3_gainpath")
+Musician = 2
+PopupScene = ExtResource("2_gain")
+GoalBar = NodePath("../../PublicGoalBar")
+
+[node name="Synth" type="Path2D" parent="GainPaths" unique_id=1992988854 node_paths=PackedStringArray("GoalBar")]
+curve = SubResource("Curve2D_synth")
+script = ExtResource("3_gainpath")
+Musician = 3
+PopupScene = ExtResource("2_gain")
+GoalBar = NodePath("../../PublicGoalBar")

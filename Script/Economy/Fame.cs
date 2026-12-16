@@ -16,6 +16,7 @@ public partial class Fame : Node
 	private bool _isLossPaused;
 	private bool _isMusicTransition;
 	private bool _hasHitSincePause;
+	private bool _isShowEnded;
 
 	public IReadOnlyStat Spectators { get { return _spectators; } }
 
@@ -26,6 +27,7 @@ public partial class Fame : Node
 			GameEvents.Instance.NoteScored += OnNoteScored;
 			GameEvents.Instance.InstrumentChanged += OnInstrumentChanged;
 			GameEvents.Instance.MusicTransitionStarted += OnMusicTransitionStarted;
+			GameEvents.Instance.ShowEnded += OnShowEnded;
 		}
 		else
 		{
@@ -40,6 +42,7 @@ public partial class Fame : Node
 			GameEvents.Instance.NoteScored -= OnNoteScored;
 			GameEvents.Instance.InstrumentChanged -= OnInstrumentChanged;
 			GameEvents.Instance.MusicTransitionStarted -= OnMusicTransitionStarted;
+			GameEvents.Instance.ShowEnded -= OnShowEnded;
 		}
 	}
 
@@ -62,7 +65,7 @@ public partial class Fame : Node
 
 	public override void _Process(double delta)
 	{
-		if (_isLossPaused)
+		if (_isLossPaused || _isShowEnded)
 		{
 			return;
 		}
@@ -85,6 +88,11 @@ public partial class Fame : Node
 	{
 		_isMusicTransition = true;
 		_isLossPaused = true;
+	}
+
+	private void OnShowEnded()
+	{
+		_isShowEnded = true;
 	}
 
 	private void OnNoteScored(Judgement judgement, Instruments musician, float comboMultiplier)
@@ -113,7 +121,11 @@ public partial class Fame : Node
 				_spectators.Add(GetBaseGain() * multiplier);
 				break;
 			case Judgement.Miss:
-				_spectators.Remove(Tuning.SpectatorsLostOnMiss);
+				if (!_isShowEnded)
+				{
+					_spectators.Remove(Tuning.SpectatorsLostOnMiss);
+				}
+
 				break;
 		}
 	}

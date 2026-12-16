@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qe6m6sjqslfi"
-path="res://.godot/imported/UI_Public_Title.png-830cc2c1b7c2adac7c877b687aaa44f2.ctex"
+uid="uid://bfa4qrr2k5wr5"
+path="res://.godot/imported/UI_Public_Bar_Background.png-4c80f2cc99b90baf9ca318b2b5bcf340.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/UI/Shop/Counters/UI_Public_Title.png"
-dest_files=["res://.godot/imported/UI_Public_Title.png-830cc2c1b7c2adac7c877b687aaa44f2.ctex"]
+source_file="res://Art/UI/Shop/Counters/UI_Public_Bar_Background.png"
+dest_files=["res://.godot/imported/UI_Public_Bar_Background.png-4c80f2cc99b90baf9ca318b2b5bcf340.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

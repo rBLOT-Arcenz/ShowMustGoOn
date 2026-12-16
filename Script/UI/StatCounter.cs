@@ -5,11 +5,9 @@ namespace ShowMustGoOn.UI;
 public partial class StatCounter : Control
 {
 	[Export] public Texture2D Icon { get; private set; }
-	[Export] public Control RateBubble { get; private set; }
 	[Export] public TextureRect IconRect { get; private set; }
 	[Export] public Label ValueLabel { get; private set; }
 	[Export] public Label RateLabel { get; private set; }
-	[Export] public AnimationPlayer Animations { get; private set; }
 	
 	public override void _Ready()
 	{
@@ -26,18 +24,6 @@ public partial class StatCounter : Control
 
 	public void SetRate(string text)
 	{
-		if (text == "")
-		{
-			RateBubble.Visible = false;
-			return;
-		}
-		RateBubble.Visible = true;
 		RateLabel.Text = text;
-	}
-
-	public void Bump()
-	{
-		Animations.Stop();
-		Animations.Play("bump");
 	}
 }

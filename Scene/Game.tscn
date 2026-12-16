@@ -23,11 +23,18 @@
 [ext_resource type="Resource" uid="uid://chtbpsx4ghmo5" path="res://Data/Upgrades/FirstConcert.tres" id="22_opening"]
 [ext_resource type="Script" uid="uid://boeguycmh7qgi" path="res://Script/Economy/CrowdLevel.cs" id="30_crowdlevel"]
 [ext_resource type="Script" uid="uid://l0ryx83tf8c1" path="res://Script/Economy/ShowGoal.cs" id="31_showgoal"]
-[ext_resource type="PackedScene" uid="uid://dsbom0itqrf0b" path="res://Scene/UI/EndTransition.tscn" id="32_end"]
+[ext_resource type="PackedScene" uid="uid://dsbom0itqrf0b" path="res://Scene/UI/ShowTransition.tscn" id="32_transition"]
+[ext_resource type="PackedScene" uid="uid://bpub1icg0a1cd" path="res://Scene/UI/PublicGoal.tscn" id="33_goal"]
 
 [node name="Game" type="Node2D" unique_id=818771416]
 
 [node name="Scene" parent="." unique_id=1959257404 instance=ExtResource("1_ilbig")]
+
+[node name="PublicGoal" parent="." unique_id=1841200310 instance=ExtResource("33_goal")]
+offset_left = 840.0
+offset_top = 27.0
+offset_right = 1584.0
+offset_bottom = 127.0
 
 [node name="LevelUpSplash" parent="." unique_id=1185291623 instance=ExtResource("21_splash")]
 
@@ -80,9 +87,8 @@ Inventory = NodePath("../UpgradeInventory")
 script = ExtResource("4_dbgin")
 BandManager = NodePath("../BandManager")
 
-[node name="Hud" parent="." unique_id=398687034 node_paths=PackedStringArray("Money", "Fame", "Shop", "Inventory") instance=ExtResource("14_hud")]
+[node name="Hud" parent="." unique_id=398687034 node_paths=PackedStringArray("Money", "Shop", "Inventory") instance=ExtResource("14_hud")]
 Money = NodePath("../Money")
-Fame = NodePath("../Fame")
 Shop = NodePath("../Shop")
 Inventory = NodePath("../UpgradeInventory")
 
@@ -102,4 +108,4 @@ script = ExtResource("20_musmgr")
 MusicUpgrade = ExtResource("19_musics")
 metadata/_custom_type_script = "uid://cgvl0ebic6jjv"
 
-[node name="EndTransition" parent="." unique_id=1754480002 instance=ExtResource("32_end")]
+[node name="ShowTransition" parent="." unique_id=1754480002 instance=ExtResource("32_transition")]

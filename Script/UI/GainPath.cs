@@ -8,7 +8,7 @@ public partial class GainPath : Path2D
 {
 	[Export] public Instruments Musician { get; private set; }
 	[Export] public PackedScene PopupScene { get; private set; }
-	[Export] public StatCounter Counter { get; private set; }
+	[Export] public PublicGoalBar GoalBar { get; private set; }
 
 	public override void _EnterTree()
 	{
@@ -39,7 +39,7 @@ public partial class GainPath : Path2D
 
 		GainPopup popup = PopupScene.Instantiate<GainPopup>();
 		AddChild(popup);
-		popup.Arrived += Counter.Bump;
+		popup.Arrived += GoalBar.Bump;
 		popup.Fly(amount);
 	}
 }

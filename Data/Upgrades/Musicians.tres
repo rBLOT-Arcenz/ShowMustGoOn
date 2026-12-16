@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bkf386tk7lhb4" path="res://Script/Upgrades/UpgradeLevel.cs" id="1_level"]
 [ext_resource type="Script" uid="uid://bi6j3qfhcfpow" path="res://Script/Upgrades/Upgrade.cs" id="2_upgrade"]
-[ext_resource type="Texture2D" uid="uid://bwh14ou6854lo" path="res://Art/UI/Musician/Icons/UI_Icon_Drum_Tilted.png" id="icon_drum"]
-[ext_resource type="Texture2D" uid="uid://bdmc2d2uy82ev" path="res://Art/UI/Musician/Icons/UI_Icon_Bass_Tilted.png" id="icon_bass"]
-[ext_resource type="Texture2D" uid="uid://jdidyolap6dr" path="res://Art/UI/Musician/Icons/UI_Icon_Synthe_Tilted.png" id="icon_synthe"]
 [ext_resource type="Texture2D" uid="uid://c3j1gfbysqj81" path="res://Art/UI/Musician/Icons/UI_Icon_Band.png" id="icon_band"]
+[ext_resource type="Texture2D" uid="uid://bdmc2d2uy82ev" path="res://Art/UI/Musician/Icons/UI_Icon_Bass_Tilted.png" id="icon_bass"]
+[ext_resource type="Texture2D" uid="uid://bwh14ou6854lo" path="res://Art/UI/Musician/Icons/UI_Icon_Drum_Tilted.png" id="icon_drum"]
+[ext_resource type="Texture2D" uid="uid://jdidyolap6dr" path="res://Art/UI/Musician/Icons/UI_Icon_Synthe_Tilted.png" id="icon_synthe"]
 
 [sub_resource type="Resource" id="Resource_lvl01"]
 script = ExtResource("1_level")

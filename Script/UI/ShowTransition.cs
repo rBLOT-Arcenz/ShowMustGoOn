@@ -4,7 +4,7 @@ using ShowMustGoOn.Core;
 namespace ShowMustGoOn.UI;
 
 [GlobalClass]
-public partial class EndTransition : CanvasLayer
+public partial class ShowTransition : CanvasLayer
 {
 	[Export] public AnimationPlayer Animations { get; private set; }
 	[Export] public PackedScene EndScene { get; private set; }
@@ -17,7 +17,7 @@ public partial class EndTransition : CanvasLayer
 		}
 		else
 		{
-			GD.PushError("EndTransition: GameEvents.Instance is null, ShowEnded not connected");
+			GD.PushError("ShowTransition: GameEvents.Instance is null, ShowEnded not connected");
 		}
 	}
 
@@ -33,7 +33,7 @@ public partial class EndTransition : CanvasLayer
 	{
 		if (EndScene == null)
 		{
-			GD.PushError("EndTransition: EndScene is null, the game will stay on a black screen");
+			GD.PushError("ShowTransition: EndScene is null, the game will stay on a black screen");
 		}
 
 		Animations.AnimationFinished += OnAnimationFinished;
@@ -41,12 +41,12 @@ public partial class EndTransition : CanvasLayer
 
 	private void OnShowEnded()
 	{
-		Animations.Play("fade_out");
+		Animations.Play("outro");
 	}
 
 	private void OnAnimationFinished(StringName animation)
 	{
-		if (animation == "fade_out" && EndScene != null)
+		if (animation == "outro" && EndScene != null)
 		{
 			GetTree().ChangeSceneToPacked(EndScene);
 		}
