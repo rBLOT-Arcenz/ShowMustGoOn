@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bkf386tk7lhb4" path="res://Script/Upgrades/UpgradeLevel.cs" id="1_level"]
 [ext_resource type="Script" uid="uid://bi6j3qfhcfpow" path="res://Script/Upgrades/Upgrade.cs" id="2_upgrade"]
+[ext_resource type="Texture2D" uid="uid://n5fjqy1jubc" path="res://Art/UI/Shop/Upgrades/UI_Upgrade_Icon_Notes.png" id="20_icon"]
 
 [sub_resource type="Resource" id="Resource_lvl01"]
 script = ExtResource("1_level")
@@ -10,6 +11,7 @@ Cost = 100.0
 [resource]
 script = ExtResource("2_upgrade")
 DisplayName = "En piste"
+Icon = ExtResource("20_icon")
 EffectText = "Premier concert"
 HasPurchaseHint = true
 Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01")])

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bi6j3qfhcfpow" path="res://Script/Upgrades/Upgrade.cs" id="2_upgrade"]
 [ext_resource type="Texture2D" uid="uid://dnr2genula8ft" path="res://Data/Upgrades/PublicIcon.tres" id="9_public"]
 [ext_resource type="Texture2D" uid="uid://oavcfvftiqcf" path="res://Art/UI/RythmBar/UI_Perfect_Icon.png" id="17_perfect"]
+[ext_resource type="Texture2D" uid="uid://28b8i40q0e82" path="res://Art/UI/Shop/Upgrades/UI_Upgrade_Icon_Star.png" id="20_icon"]
 
 [sub_resource type="Resource" id="Resource_lvl01"]
 script = ExtResource("1_level")
@@ -92,6 +93,7 @@ metadata/_custom_type_script = "uid://bkf386tk7lhb4"
 [resource]
 script = ExtResource("2_upgrade")
 DisplayName = "Aura"
+Icon = ExtResource("20_icon")
 EffectIcon = ExtResource("9_public")
 EffectTriggerIcon = ExtResource("17_perfect")
 Target = 3
