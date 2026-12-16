@@ -436,9 +436,8 @@ texture = ExtResource("6_cash")
 expand_mode = 1
 
 [node name="ClickPrompt" parent="." unique_id=1365399530 instance=ExtResource("10_prompt")]
-position = Vector2(558, 48)
-rotation = -0.14
-scale = Vector2(1.18, 1.18)
+position = Vector2(558, 44)
+scale = Vector2(0.85, 0.85)
 ReleasedTexture = ExtResource("12_released")
 PressedTexture = ExtResource("13_pressed")
 

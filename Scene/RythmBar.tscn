@@ -589,7 +589,7 @@ Look = ExtResource("15_look")
 NotesParent = NodePath("../Note Spawn Anchor")
 
 [node name="SpacePrompt" parent="." unique_id=1070546234 instance=ExtResource("20_prompt")]
-position = Vector2(70, 930)
+position = Vector2(112, 822)
 
 [node name="NoteTutorial" type="Node" parent="." unique_id=1070546235 node_paths=PackedStringArray("Prompt")]
 script = ExtResource("23_notetuto")
