@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bywte57aq6arf"]
 
-[ext_resource type="Texture2D" uid="uid://4bvbarnsbeo2" path="res://Art/Reference/HudMockup.png" id="1_fdlei"]
 [ext_resource type="Script" uid="uid://duyiufok1knir" path="res://Script/UI/Hud.cs" id="1_kg3yh"]
 [ext_resource type="PackedScene" uid="uid://c22d0uuw61ej0" path="res://Scene/UI/StatCounter.tscn" id="2_8kb8o"]
 [ext_resource type="Texture2D" uid="uid://5b04ldglw3ro" path="res://Art/UI/Shop/Counters/UI_counter_cash_icon.png" id="4_fifv7"]
@@ -54,19 +53,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="UIMockupOverlay" type="TextureRect" parent="Root" unique_id=505249779]
-visible = false
-modulate = Color(1, 1, 1, 0.09019608)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("1_fdlei")
-expand_mode = 2
 
 [node name="StatsBar" type="Control" parent="Root" unique_id=1097471773]
 anchors_preset = 0
