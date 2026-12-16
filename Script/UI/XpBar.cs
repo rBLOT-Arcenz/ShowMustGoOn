@@ -5,7 +5,9 @@ namespace ShowMustGoOn.UI;
 public partial class XpBar : Control
 {
 	[Export] public TextureProgressBar Bar { get; private set; }
+	[Export] public Control LevelText { get; private set; }
 	[Export] public Label LevelLabel { get; private set; }
+	[Export] public Label MaxLabel { get; private set; }
 	[Export] public TextureRect Outline { get; private set; }
 	[Export] public Label GainLabel { get; private set; }
 	[Export] public AnimationPlayer Animations { get; private set; }
@@ -20,6 +22,16 @@ public partial class XpBar : Control
 		if (LevelLabel == null)
 		{
 			GD.PushError("XpBar: LevelLabel is null");
+		}
+
+		if (LevelText == null)
+		{
+			GD.PushError("XpBar: LevelText is null");
+		}
+
+		if (MaxLabel == null)
+		{
+			GD.PushError("XpBar: MaxLabel is null");
 		}
 
 		if (Outline == null)
@@ -50,6 +62,11 @@ public partial class XpBar : Control
 			LevelLabel.SelfModulate = color;
 		}
 
+		if (MaxLabel != null)
+		{
+			MaxLabel.SelfModulate = color;
+		}
+
 		if (Outline != null)
 		{
 			Outline.SelfModulate = color;
@@ -71,9 +88,11 @@ public partial class XpBar : Control
 
 	public void SetProgress(int level, int xpInLevel, int xpToNextLevel)
 	{
+		bool isMax = xpToNextLevel == 0;
+
 		if (Bar != null)
 		{
-			if (xpToNextLevel == 0)
+			if (isMax)
 			{
 				Bar.MaxValue = 1;
 				Bar.Value = 1;
@@ -88,6 +107,16 @@ public partial class XpBar : Control
 		if (LevelLabel != null)
 		{
 			LevelLabel.Text = level.ToString();
+		}
+
+		if (LevelText != null)
+		{
+			LevelText.Visible = !isMax;
+		}
+
+		if (MaxLabel != null)
+		{
+			MaxLabel.Visible = isMax;
 		}
 	}
 

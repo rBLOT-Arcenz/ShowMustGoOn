@@ -11,6 +11,7 @@ public partial class MusicianHoverPanel : Control
 	[Export] public Godot.Collections.Array<MusicianButton> Musicians { get; private set; } = new();
 	[Export] public Label NameLabel { get; private set; }
 	[Export] public Label LevelLabel { get; private set; }
+	[Export] public Control LevelStar { get; private set; }
 	[Export] public TextureRect IconRect { get; private set; }
 	[Export] public Control SwitchHint { get; private set; }
 	[Export] public Label SwitchLabel { get; private set; }
@@ -19,6 +20,7 @@ public partial class MusicianHoverPanel : Control
 	[Export] public AnimationPlayer Animations { get; private set; }
 
 	private readonly Dictionary<Instruments, int> _levels = new();
+	private readonly HashSet<Instruments> _atMaxLevel = new();
 	private MusicianButton _hovered;
 	private Instruments? _selected;
 
@@ -88,10 +90,14 @@ public partial class MusicianHoverPanel : Control
 
 	private void ShowLevel()
 	{
-		if (_levels.TryGetValue(_hovered.Instrument, out int level))
+		if (!_levels.TryGetValue(_hovered.Instrument, out int level))
 		{
-			LevelLabel.Text = "LVL " + level;
+			return;
 		}
+
+		bool isMax = _atMaxLevel.Contains(_hovered.Instrument);
+		LevelLabel.Text = NumberFormat.FormatLevel(level, isMax);
+		LevelStar.Visible = !isMax;
 	}
 
 	private void OnInstrumentChanged(Instruments instrument)
@@ -103,6 +109,11 @@ public partial class MusicianHoverPanel : Control
 	private void OnMusicianXpChanged(Instruments instrument, int level, int xpInLevel, int xpToNextLevel)
 	{
 		_levels[instrument] = level;
+
+		if (xpToNextLevel == 0)
+		{
+			_atMaxLevel.Add(instrument);
+		}
 
 		if (_hovered != null && _hovered.Instrument == instrument)
 		{

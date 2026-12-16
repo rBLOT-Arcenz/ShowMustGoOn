@@ -58,7 +58,7 @@ _data = {
 &"gain": SubResource("Animation_gain")
 }
 
-[node name="XpBar" type="Control" unique_id=309029695 node_paths=PackedStringArray("Bar", "LevelLabel", "Outline", "GainLabel", "Animations")]
+[node name="XpBar" type="Control" unique_id=309029695 node_paths=PackedStringArray("Bar", "LevelText", "LevelLabel", "MaxLabel", "Outline", "GainLabel", "Animations")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 192.0
@@ -67,7 +67,9 @@ pivot_offset = Vector2(93, 32)
 mouse_filter = 2
 script = ExtResource("1_xpbar")
 Bar = NodePath("Body/TextureProgressBar")
-LevelLabel = NodePath("Body/LevelLabel")
+LevelText = NodePath("Body/LevelText")
+LevelLabel = NodePath("Body/LevelText/LevelLabel")
+MaxLabel = NodePath("Body/MaxLabel")
 Outline = NodePath("Body/Outline")
 GainLabel = NodePath("GainLabel")
 Animations = NodePath("Animations")
@@ -106,7 +108,13 @@ texture_under = ExtResource("4_fill")
 texture_progress = ExtResource("4_fill")
 tint_under = Color(0.22352941, 0.1882353, 0.24705882, 1)
 
-[node name="LevelPrefix" type="Label" parent="Body" unique_id=968004028]
+[node name="LevelText" type="Control" parent="Body" unique_id=1754480613]
+anchors_preset = 0
+offset_right = 192.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="LevelPrefix" type="Label" parent="Body/LevelText" unique_id=968004028]
 layout_mode = 0
 offset_left = 9.0
 offset_top = 11.0
@@ -116,7 +124,7 @@ theme_override_fonts/font = ExtResource("5_phonk")
 theme_override_font_sizes/font_size = 13
 text = "LVL"
 
-[node name="LevelLabel" type="Label" parent="Body" unique_id=722200001]
+[node name="LevelLabel" type="Label" parent="Body/LevelText" unique_id=722200001]
 layout_mode = 0
 offset_left = 43.0
 offset_top = 4.0
@@ -126,6 +134,19 @@ theme_override_fonts/font = ExtResource("5_phonk")
 theme_override_font_sizes/font_size = 20
 text = "1"
 horizontal_alignment = 1
+
+[node name="MaxLabel" type="Label" parent="Body" unique_id=1754480614]
+visible = false
+layout_mode = 0
+offset_left = 9.0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("5_phonk")
+theme_override_font_sizes/font_size = 18
+text = "MAX"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="GainLabel" type="Label" parent="." unique_id=1754480611]
 modulate = Color(1, 1, 1, 0)

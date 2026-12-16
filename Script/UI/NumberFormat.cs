@@ -44,6 +44,16 @@ public static class NumberFormat
 		return FormatCompact(value);
 	}
 
+	public static string FormatLevel(int level, bool isMax)
+	{
+		if (isMax)
+		{
+			return "LVL MAX";
+		}
+
+		return "LVL " + level;
+	}
+
 	public static string FormatMultiplier(float multiplier)
 	{
 		return "x" + multiplier.ToString("0.##", FormatInfo);

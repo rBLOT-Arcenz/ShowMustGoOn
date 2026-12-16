@@ -7,6 +7,7 @@ namespace ShowMustGoOn.UI;
 public partial class LevelUpSplash : Control
 {
 	[Export] public BandLook Look { get; private set; }
+	[Export] public BandTuning Tuning { get; private set; }
 	[Export] public TextureRect Portrait { get; private set; }
 	[Export] public TextureRect Background { get; private set; }
 	[Export] public Label TitleLabel { get; private set; }
@@ -37,6 +38,12 @@ public partial class LevelUpSplash : Control
 
 	public override void _Ready()
 	{
+		if (Tuning == null)
+		{
+			GD.PushError("LevelUpSplash: Tuning is null, creating one...");
+			Tuning = new BandTuning();
+		}
+
 		Visible = false;
 	}
 
@@ -50,7 +57,7 @@ public partial class LevelUpSplash : Control
 
 		Portrait.Texture = musician.Splash;
 		Background.Texture = musician.SplashBackground;
-		LevelLabel.Text = "LVL " + level;
+		LevelLabel.Text = NumberFormat.FormatLevel(level, level >= Tuning.MaxLevel);
 		TitleLabel.LabelSettings.SetStackedShadowColor(0, musician.Color);
 
 		Animations.Stop();

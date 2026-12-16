@@ -147,7 +147,7 @@ _data = {
 &"show": SubResource("Animation_show")
 }
 
-[node name="MusicianHoverPanel" type="Control" unique_id=1847113753 node_paths=PackedStringArray("NameLabel", "LevelLabel", "IconRect", "SwitchHint", "SwitchLabel", "Animations")]
+[node name="MusicianHoverPanel" type="Control" unique_id=1847113753 node_paths=PackedStringArray("NameLabel", "LevelLabel", "LevelStar", "IconRect", "SwitchHint", "SwitchLabel", "Animations")]
 layout_mode = 3
 anchors_preset = 0
 scale = Vector2(1.1, 1.1)
@@ -155,7 +155,8 @@ mouse_filter = 2
 script = ExtResource("1_script")
 Look = ExtResource("2_look")
 NameLabel = NodePath("Content/NameLabel")
-LevelLabel = NodePath("Content/LevelLabel")
+LevelLabel = NodePath("Content/LevelTag/LevelLabel")
+LevelStar = NodePath("Content/LevelTag/LevelStar")
 IconRect = NodePath("Content/Icon")
 SwitchHint = NodePath("Content/SwitchHint")
 SwitchLabel = NodePath("Content/SwitchHint/Label")
@@ -212,27 +213,29 @@ text = "SYNTHETISEUR RETRO"
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="LevelLabel" type="Label" parent="Content" unique_id=1002758260]
+[node name="LevelTag" type="HBoxContainer" parent="Content" unique_id=1754480615]
 layout_mode = 0
-offset_left = 272.0
-offset_top = 8.0
-offset_right = 332.0
-offset_bottom = 32.0
+offset_left = 273.0
+offset_top = 6.0
+offset_right = 353.0
+offset_bottom = 30.0
 rotation = -0.07
-pivot_offset = Vector2(30, 12)
+pivot_offset = Vector2(40, 12)
+mouse_filter = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="LevelLabel" type="Label" parent="Content/LevelTag" unique_id=1002758260]
+layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("6_phonk")
 theme_override_font_sizes/font_size = 13
 text = "LVL 1"
-horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LevelStar" type="TextureRect" parent="Content" unique_id=901808887]
-layout_mode = 0
-offset_left = 332.0
-offset_top = 9.0
-offset_right = 348.0
-offset_bottom = 25.0
+[node name="LevelStar" type="TextureRect" parent="Content/LevelTag" unique_id=901808887]
+layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 2
 texture = ExtResource("5_star")
 
