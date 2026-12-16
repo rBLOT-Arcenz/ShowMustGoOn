@@ -83,10 +83,40 @@ Cost = 491720.0
 Multiplier = 4.0
 metadata/_custom_type_script = "uid://bkf386tk7lhb4"
 
+[sub_resource type="Resource" id="Resource_eatdf"]
+script = ExtResource("1_level")
+Cost = 983000.0
+Multiplier = 4.2
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
+[sub_resource type="Resource" id="Resource_cqa8n"]
+script = ExtResource("1_level")
+Cost = 1966000.0
+Multiplier = 4.4
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
+[sub_resource type="Resource" id="Resource_45bfs"]
+script = ExtResource("1_level")
+Cost = 3932000.0
+Multiplier = 4.6
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
+[sub_resource type="Resource" id="Resource_6bnbs"]
+script = ExtResource("1_level")
+Cost = 7864000.0
+Multiplier = 4.8
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
+[sub_resource type="Resource" id="Resource_x7upy"]
+script = ExtResource("1_level")
+Cost = 15728000.0
+Multiplier = 5.0
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
 [resource]
 script = ExtResource("2_upgrade")
 DisplayName = "Fame"
 Description = "Plus de public à chaque note réussie."
 Target = 1
 HasPurchaseHint = true
-Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03"), SubResource("Resource_lvl04"), SubResource("Resource_lvl05"), SubResource("Resource_lvl06"), SubResource("Resource_lvl07"), SubResource("Resource_lvl08"), SubResource("Resource_lvl09"), SubResource("Resource_lvl10"), SubResource("Resource_cxuy7"), SubResource("Resource_uy54x"), SubResource("Resource_gfgq0"), SubResource("Resource_58fep"), SubResource("Resource_ll3jw")])
+Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03"), SubResource("Resource_lvl04"), SubResource("Resource_lvl05"), SubResource("Resource_lvl06"), SubResource("Resource_lvl07"), SubResource("Resource_lvl08"), SubResource("Resource_lvl09"), SubResource("Resource_lvl10"), SubResource("Resource_cxuy7"), SubResource("Resource_uy54x"), SubResource("Resource_gfgq0"), SubResource("Resource_58fep"), SubResource("Resource_ll3jw"), SubResource("Resource_eatdf"), SubResource("Resource_cqa8n"), SubResource("Resource_45bfs"), SubResource("Resource_6bnbs"), SubResource("Resource_x7upy")])
