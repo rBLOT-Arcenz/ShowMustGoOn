@@ -33,6 +33,8 @@ extends Node2D
 @export var killingIt : FmodEventEmitter2D
 @export var hoverMusician : FmodEventEmitter2D
 @export var menuMusic : FmodEventEmitter2D
+@export var menuHover : FmodEventEmitter2D
+@export var menuClick : FmodEventEmitter2D
 @export var levelUpGuitarist : FmodEventEmitter2D
 @export var levelUpDrummer : FmodEventEmitter2D
 @export var levelUpBassist : FmodEventEmitter2D
@@ -58,6 +60,8 @@ func _ready() -> void :
 	GameEvents.ComboSplashShown.connect(OnComboSplashShown)
 	GameEvents.ComboChanged.connect(OnComboChanged)
 	GameEvents.MusicianLevelChanged.connect(OnMusicianLevelChanged)
+	GameEvents.MenuButtonHovered.connect(OnMenuButtonHovered)
+	GameEvents.MenuButtonPressed.connect(OnMenuButtonPressed)
 	get_tree().scene_changed.connect(OnSceneChanged)
 	OnSceneChanged.call_deferred()
 	setMusicVCAvalue(1)
@@ -75,6 +79,8 @@ func _exit_tree() -> void :
 	GameEvents.ComboSplashShown.disconnect(OnComboSplashShown)
 	GameEvents.ComboChanged.disconnect(OnComboChanged)
 	GameEvents.MusicianLevelChanged.disconnect(OnMusicianLevelChanged)
+	GameEvents.MenuButtonHovered.disconnect(OnMenuButtonHovered)
+	GameEvents.MenuButtonPressed.disconnect(OnMenuButtonPressed)
 	get_tree().scene_changed.disconnect(OnSceneChanged)
 
 func setMusicVCAvalue(value : float) -> void:
@@ -125,6 +131,12 @@ func OnMusicianLevelChanged(instrument: int, _level: int) -> void :
 		return
 	alreadyLeveledUp.append(instrument)
 	PlayFirstLevelUp(instrument)
+
+func OnMenuButtonHovered() -> void :
+	menuHover.start()
+
+func OnMenuButtonPressed() -> void :
+	menuClick.start()
 
 func OnSceneChanged() -> void :
 	if get_tree().current_scene == null :

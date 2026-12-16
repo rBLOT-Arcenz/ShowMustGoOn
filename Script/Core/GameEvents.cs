@@ -77,6 +77,12 @@ public partial class GameEvents : Node
 	[Signal]
 	public delegate void ShowEndedEventHandler();
 
+	[Signal]
+	public delegate void MenuButtonHoveredEventHandler();
+
+	[Signal]
+	public delegate void MenuButtonPressedEventHandler();
+
 	public override void _EnterTree()
 	{
 		Instance = this;
@@ -196,6 +202,16 @@ public partial class GameEvents : Node
 	public void EmitCrowdLevelChanged(int level, int maxLevel)
 	{
 		EmitSignal(SignalName.CrowdLevelChanged, level, maxLevel);
+	}
+
+	public void EmitMenuButtonHovered()
+	{
+		EmitSignal(SignalName.MenuButtonHovered);
+	}
+
+	public void EmitMenuButtonPressed()
+	{
+		EmitSignal(SignalName.MenuButtonPressed);
 	}
 
 	public void EmitShowEnded()

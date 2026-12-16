@@ -11,6 +11,7 @@
 [ext_resource type="FontFile" uid="uid://v1qdgmxlfp4f" path="res://Art/UI/GameMenu/Phonk Regular DEMO.otf" id="7_qaly5"]
 [ext_resource type="Script" uid="uid://86g3wtotbcic" path="res://Script/UI/settings.gd" id="10_yvn6i"]
 [ext_resource type="Texture2D" uid="uid://bdv1gd4q07do2" path="res://Art/UI/GameMenu/note.png" id="11_p4bfs"]
+[ext_resource type="Script" uid="uid://dkn18sjnkqp1j" path="res://Script/UI/ButtonSound.cs" id="20_btnsound"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvmhy"]
 content_margin_left = 0.0
@@ -238,6 +239,10 @@ theme_override_fonts/font = ExtResource("7_qaly5")
 theme_override_font_sizes/font_size = 35
 text = "CLOSE"
 
+[node name="ButtonSound" type="Node" parent="CanvasLayer/Credits/Button" unique_id=1754480812 node_paths=PackedStringArray("Button")]
+script = ExtResource("20_btnsound")
+Button = NodePath("..")
+
 [node name="Settings" type="Panel" parent="CanvasLayer" unique_id=1528889552]
 anchors_preset = 15
 anchor_right = 1.0
@@ -280,6 +285,10 @@ pivot_offset_ratio = Vector2(0.5, 1)
 theme_override_fonts/font = ExtResource("7_qaly5")
 theme_override_font_sizes/font_size = 35
 text = "CLOSE"
+
+[node name="ButtonSound" type="Node" parent="CanvasLayer/Settings/Button" unique_id=1754480813 node_paths=PackedStringArray("Button")]
+script = ExtResource("20_btnsound")
+Button = NodePath("..")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Settings" unique_id=1536765417]
 layout_mode = 1

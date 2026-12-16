@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cnkaco2mc1rl7" path="res://Art/UI/GameMenu/UI_GameMenu_Button_White.png" id="2_uxa32"]
 [ext_resource type="Texture2D" uid="uid://bfhngfsot1qu3" path="res://Art/UI/GameMenu/UI_GameMenu_Button_Triangle.png" id="3_6vvp3"]
 [ext_resource type="FontFile" uid="uid://v1qdgmxlfp4f" path="res://Art/UI/GameMenu/Phonk Regular DEMO.otf" id="4_evf0p"]
+[ext_resource type="Script" uid="uid://dkn18sjnkqp1j" path="res://Script/UI/ButtonSound.cs" id="20_btnsound"]
 
 [node name="MenuButton" type="Button" unique_id=1339057263 node_paths=PackedStringArray("text", "whiteBackground")]
 self_modulate = Color(1, 1, 1, 0)
@@ -83,3 +84,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_evf0p")
 theme_override_font_sizes/font_size = 64
 text = "TEXT"
+
+[node name="ButtonSound" type="Node" parent="." unique_id=1754480814 node_paths=PackedStringArray("Button")]
+script = ExtResource("20_btnsound")
+Button = NodePath("..")
