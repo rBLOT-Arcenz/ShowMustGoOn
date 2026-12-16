@@ -5,53 +5,83 @@
 
 [sub_resource type="Resource" id="Resource_lvl01"]
 script = ExtResource("1_level")
-Cost = 500.0
+Cost = 30.0
 Multiplier = 1.2
 
 [sub_resource type="Resource" id="Resource_lvl02"]
 script = ExtResource("1_level")
-Cost = 1000.0
+Cost = 60.0
 Multiplier = 1.4
 
 [sub_resource type="Resource" id="Resource_lvl03"]
 script = ExtResource("1_level")
-Cost = 2000.0
+Cost = 120.0
 Multiplier = 1.6
 
 [sub_resource type="Resource" id="Resource_lvl04"]
 script = ExtResource("1_level")
-Cost = 4000.0
+Cost = 240.0
 Multiplier = 1.8
 
 [sub_resource type="Resource" id="Resource_lvl05"]
 script = ExtResource("1_level")
-Cost = 8000.0
+Cost = 480.0
 Multiplier = 2.0
 
 [sub_resource type="Resource" id="Resource_lvl06"]
 script = ExtResource("1_level")
-Cost = 16000.0
+Cost = 960.0
 Multiplier = 2.2
 
 [sub_resource type="Resource" id="Resource_lvl07"]
 script = ExtResource("1_level")
-Cost = 32000.0
+Cost = 1920.0
 Multiplier = 2.4
 
 [sub_resource type="Resource" id="Resource_lvl08"]
 script = ExtResource("1_level")
-Cost = 64000.0
+Cost = 3840.0
 Multiplier = 2.6
 
 [sub_resource type="Resource" id="Resource_lvl09"]
 script = ExtResource("1_level")
-Cost = 128000.0
+Cost = 7680.0
 Multiplier = 2.8
 
 [sub_resource type="Resource" id="Resource_lvl10"]
 script = ExtResource("1_level")
-Cost = 256000.0
+Cost = 15360.0
 Multiplier = 3.0
+
+[sub_resource type="Resource" id="Resource_cxuy7"]
+script = ExtResource("1_level")
+Cost = 30720.0
+Multiplier = 3.2
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
+[sub_resource type="Resource" id="Resource_uy54x"]
+script = ExtResource("1_level")
+Cost = 61440.0
+Multiplier = 3.4
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
+[sub_resource type="Resource" id="Resource_gfgq0"]
+script = ExtResource("1_level")
+Cost = 122880.0
+Multiplier = 3.6
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
+[sub_resource type="Resource" id="Resource_58fep"]
+script = ExtResource("1_level")
+Cost = 245760.0
+Multiplier = 3.8
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
+[sub_resource type="Resource" id="Resource_ll3jw"]
+script = ExtResource("1_level")
+Cost = 491720.0
+Multiplier = 4.0
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
 
 [resource]
 script = ExtResource("2_upgrade")
@@ -59,4 +89,4 @@ DisplayName = "Fame"
 Description = "Plus de public à chaque note réussie."
 Target = 1
 HasPurchaseHint = true
-Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03"), SubResource("Resource_lvl04"), SubResource("Resource_lvl05"), SubResource("Resource_lvl06"), SubResource("Resource_lvl07"), SubResource("Resource_lvl08"), SubResource("Resource_lvl09"), SubResource("Resource_lvl10")])
+Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03"), SubResource("Resource_lvl04"), SubResource("Resource_lvl05"), SubResource("Resource_lvl06"), SubResource("Resource_lvl07"), SubResource("Resource_lvl08"), SubResource("Resource_lvl09"), SubResource("Resource_lvl10"), SubResource("Resource_cxuy7"), SubResource("Resource_uy54x"), SubResource("Resource_gfgq0"), SubResource("Resource_58fep"), SubResource("Resource_ll3jw")])
