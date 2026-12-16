@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bkf386tk7lhb4" path="res://Script/Upgrades/UpgradeLevel.cs" id="1_ryfqm"]
 [ext_resource type="Script" uid="uid://bi6j3qfhcfpow" path="res://Script/Upgrades/Upgrade.cs" id="2_jj5lv"]
+[ext_resource type="Texture2D" uid="uid://dnr2genula8ft" path="res://Data/Upgrades/PublicIcon.tres" id="9_public"]
+[ext_resource type="Texture2D" uid="uid://04ya5e1a15xk" path="res://Art/UI/Musician/UI_XP_Icon.png" id="16_xp"]
+[ext_resource type="Texture2D" uid="uid://mbrkprmqw0mf" path="res://Data/Upgrades/NoteIcon.tres" id="18_note"]
 
 [sub_resource type="Resource" id="Resource_lvl01"]
 script = ExtResource("1_ryfqm")
@@ -17,6 +20,9 @@ Multiplier = 3.0
 script = ExtResource("2_jj5lv")
 DisplayName = "Musique"
 Description = "Le groupe joue un nouveau morceau."
+EffectIcon = ExtResource("9_public")
+EffectSecondIcon = ExtResource("16_xp")
+EffectTriggerIcon = ExtResource("18_note")
 Category = 1
 Target = 4
 Levels = Array[ExtResource("1_ryfqm")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02")])

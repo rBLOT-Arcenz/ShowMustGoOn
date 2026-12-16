@@ -6,12 +6,17 @@
 [ext_resource type="Texture2D" uid="uid://fkx110ihjtnq" path="res://Art/UI/ProgressBar/UI_ProgressBar_Fill_White.png" id="4_fill"]
 [ext_resource type="FontFile" uid="uid://dbbbiedxoravu" path="res://Art/UI/Fonts/Phonk_Regular_DEMO.otf" id="5_phonk"]
 [ext_resource type="FontFile" uid="uid://ctou4jfvky0en" path="res://Art/UI/Fonts/Inter_Bold.ttf" id="6_inter"]
+[ext_resource type="Texture2D" uid="uid://04ya5e1a15xk" path="res://Art/UI/Musician/UI_XP_Icon.png" id="16_xp"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_gain"]
 font = ExtResource("6_inter")
-font_size = 19
+font_size = 22
 outline_size = 8
 outline_color = Color(0, 0, 0, 1)
+stacked_shadow_count = 1
+stacked_shadow_0/offset = Vector2(-2, 2)
+stacked_shadow_0/color = Color(0, 0.9411765, 0.9411765, 1)
+stacked_shadow_0/outline_size = 8
 
 [sub_resource type="Animation" id="Animation_gain"]
 resource_name = "gain"
@@ -31,7 +36,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("GainLabel:scale")
+tracks/1/path = NodePath("Gain:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -43,7 +48,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("GainLabel:modulate")
+tracks/2/path = NodePath("Gain:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -71,7 +76,7 @@ LevelText = NodePath("Body/LevelText")
 LevelLabel = NodePath("Body/LevelText/LevelLabel")
 MaxLabel = NodePath("Body/MaxLabel")
 Outline = NodePath("Body/Outline")
-GainLabel = NodePath("GainLabel")
+GainLabel = NodePath("Gain/GainLabel")
 Animations = NodePath("Animations")
 
 [node name="Body" type="Control" parent="." unique_id=1754480610]
@@ -148,16 +153,32 @@ text = "MAX"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="GainLabel" type="Label" parent="." unique_id=1754480611]
+[node name="Gain" type="HBoxContainer" parent="." unique_id=1754480611]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = 76.0
-offset_right = 186.0
-offset_bottom = 24.0
-pivot_offset = Vector2(30, 12)
-text = "+2 XP"
+offset_left = 70.0
+offset_top = -6.0
+offset_right = 190.0
+offset_bottom = 21.0
+pivot_offset = Vector2(40, 14)
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="GainLabel" type="Label" parent="Gain" unique_id=1754480615]
+layout_mode = 2
+text = "+2"
 label_settings = SubResource("LabelSettings_gain")
 vertical_alignment = 1
+
+[node name="XpIcon" type="TextureRect" parent="Gain" unique_id=1754480616]
+texture_filter = 4
+custom_minimum_size = Vector2(48, 27)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("16_xp")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Animations" type="AnimationPlayer" parent="." unique_id=1754480612]
 libraries/ = SubResource("AnimationLibrary_xp")

@@ -9,7 +9,7 @@ Cost = 100.0
 
 [resource]
 script = ExtResource("2_upgrade")
-DisplayName = "Showtime"
+DisplayName = "En piste"
 Description = "Une guitariste monte sur scène."
 EffectText = "Premier concert"
 HasPurchaseHint = true

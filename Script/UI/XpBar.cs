@@ -71,11 +71,6 @@ public partial class XpBar : Control
 		{
 			Outline.SelfModulate = color;
 		}
-
-		if (GainLabel != null)
-		{
-			GainLabel.SelfModulate = color;
-		}
 	}
 
 	public void SetOutlined(bool isOutlined)
@@ -127,7 +122,7 @@ public partial class XpBar : Control
 			return;
 		}
 
-		GainLabel.Text = "+" + amount + " XP";
+		GainLabel.Text = "+" + amount;
 		Animations.Stop();
 		Animations.Play("gain");
 	}
