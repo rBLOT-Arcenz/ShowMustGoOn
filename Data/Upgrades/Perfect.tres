@@ -5,33 +5,57 @@
 
 [sub_resource type="Resource" id="Resource_lvl01"]
 script = ExtResource("1_level")
-Cost = 6000.0
-Multiplier = 4.0
+Cost = 8000.0
+Multiplier = 3.0
 
 [sub_resource type="Resource" id="Resource_lvl02"]
 script = ExtResource("1_level")
 Cost = 12000.0
-Multiplier = 6.0
+Multiplier = 4.0
 
 [sub_resource type="Resource" id="Resource_lvl03"]
 script = ExtResource("1_level")
-Cost = 24000.0
-Multiplier = 8.0
+Cost = 18000.0
+Multiplier = 5.0
 
 [sub_resource type="Resource" id="Resource_lvl04"]
 script = ExtResource("1_level")
-Cost = 48000.0
-Multiplier = 10.0
+Cost = 27000.0
+Multiplier = 6.0
 
 [sub_resource type="Resource" id="Resource_lvl05"]
 script = ExtResource("1_level")
-Cost = 98000.0
-Multiplier = 12.0
+Cost = 40500.0
+Multiplier = 7.0
 
 [sub_resource type="Resource" id="Resource_lvl06"]
 script = ExtResource("1_level")
-Cost = 196000.0
-Multiplier = 14.0
+Cost = 60750.0
+Multiplier = 8.0
+
+[sub_resource type="Resource" id="Resource_x7upy"]
+script = ExtResource("1_level")
+Cost = 91125.0
+Multiplier = 9.0
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
+[sub_resource type="Resource" id="Resource_ky4hu"]
+script = ExtResource("1_level")
+Cost = 136660.0
+Multiplier = 10.0
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
+[sub_resource type="Resource" id="Resource_glquk"]
+script = ExtResource("1_level")
+Cost = 205030.0
+Multiplier = 11.0
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
+[sub_resource type="Resource" id="Resource_afty4"]
+script = ExtResource("1_level")
+Cost = 307500.0
+Multiplier = 12.0
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
 
 [resource]
 script = ExtResource("2_upgrade")
@@ -39,4 +63,4 @@ DisplayName = "Perfect"
 Description = "Les notes Perfect attirent encore plus de public."
 Target = 3
 BaseMultiplier = 2.0
-Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03"), SubResource("Resource_lvl04"), SubResource("Resource_lvl05"), SubResource("Resource_lvl06")])
+Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03"), SubResource("Resource_lvl04"), SubResource("Resource_lvl05"), SubResource("Resource_lvl06"), SubResource("Resource_x7upy"), SubResource("Resource_ky4hu"), SubResource("Resource_glquk"), SubResource("Resource_afty4")])
