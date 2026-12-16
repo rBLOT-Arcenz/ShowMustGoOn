@@ -244,6 +244,7 @@ script = ExtResource("20_btnsound")
 Button = NodePath("..")
 
 [node name="Settings" type="Panel" parent="CanvasLayer" unique_id=1528889552]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
