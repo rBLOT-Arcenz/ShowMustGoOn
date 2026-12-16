@@ -64,8 +64,7 @@ event = Vector4i(-1234477307, 1214476524, 513460876, 1729297614)
 event = Vector4i(253203646, 1104729597, 276789951, 980333823)
 
 [node name="ComboBassist" type="FmodEventEmitter2D" parent="." unique_id=911659308]
-event = Vector4i(-1774847238, 1171016175, 598826119, -1444710957)
-parameters/Music = 0.0
+event = Vector4i(-552112699, 1129951152, 259231618, -933200039)
 
 [node name="ComboSynth" type="FmodEventEmitter2D" parent="." unique_id=1425800765]
 event = Vector4i(591422269, 1109777079, -546047340, -867628875)
