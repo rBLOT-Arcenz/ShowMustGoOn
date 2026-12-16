@@ -19,12 +19,14 @@ public partial class RythmManager : Node
 	Instruments currentlyPlayerInstrument;
 	double elapsedTimeInCurrentMusic = 0;
 	int currentMusicId = 0;
+	bool inTransition = false;
+	bool musicLaunched = false;
 	
 	
 	[Export] public Node2D fmodManager;
 
 
-	[Export] float startTimer = 1f;
+	[Export] float startTimer = 5f;
 	[Export] public Node2D noteSpawn;
 	[Export] public Node2D noteLine;
 	[Export] public string noteRessource = "res://Scene/BasicNote.tscn";
@@ -55,6 +57,7 @@ public partial class RythmManager : Node
 		GameEvents.Instance.MusicChanged += ChangeMusic;
 		GameEvents.Instance.MusicianLevelChanged += InstrumentLevelUp;
 		GameEvents.Instance.InstrumentUnlocked += InstrumentUnlocked;
+		GameEvents.Instance.ConcertStarted += LaunchConcert;
 		notePackedScene = GD.Load<PackedScene>(noteRessource);
 		debugNotePackedScene = GD.Load<PackedScene>(debugNoteResource);
 		currentMusic = musics[0];
@@ -73,10 +76,6 @@ public partial class RythmManager : Node
 		//
 
 		judgementsTimings = MetricsResourceHolder.metrics.judgementsTimings;
-
-		timeForNoteToReachJudgement = Mathf.Abs(noteSpawn.Position.X - noteLine.Position.X) / currentMusic.noteSpeed;
-		ChangeRythm(Instruments.Guitar, true);
-		LaunchMusic();
 	}
 
 	public void InstrumentUnlocked(Instruments instruments)
@@ -125,6 +124,7 @@ public partial class RythmManager : Node
 			currentTimer = -transitionTimeBetweenMusics[music] + timeForNoteToReachJudgement;
 		}
 
+		inTransition = true;
 		elapsedTimeInCurrentMusic = 0;
 
 		GameEvents.Instance.EmitMusicTransitionStarted();
@@ -142,6 +142,7 @@ public partial class RythmManager : Node
 
 		await Task.Delay((int)(Math.Abs(currentTimer) * 1000));
 
+		inTransition = false;
 		elapsedTimeInCurrentMusic = 0;
 	}
 
@@ -166,113 +167,132 @@ public partial class RythmManager : Node
 		{
 			//GD.Print(currentTimer + "%" + currentRythm.duration + "=" + currentTimer % currentRythm.duration);
 			//GD.Print(elapsedTimeInCurrentMusic + "%" + currentRythm.duration + "=" + elapsedTimeInCurrentMusic % currentRythm.duration);
-			currentTimer = elapsedTimeInCurrentMusic % currentRythm.duration;
-			currentSpawnedIndex = currentRythm.findNextNoteId(currentTimer);
+			if (!inTransition)
+			{
+				currentTimer = elapsedTimeInCurrentMusic % currentRythm.duration;
+				currentSpawnedIndex = currentRythm.findNextNoteId(currentTimer);
+			}
+			
 		}
 		else
 		{
-			currentTimer = -timeForNoteToReachJudgement;
+			currentTimer = -startTimer;
 		}
+	}
+
+	void LaunchConcert()
+	{
+		musicLaunched = true;
+		timeForNoteToReachJudgement = Mathf.Abs(noteSpawn.Position.X - noteLine.Position.X) / currentMusic.noteSpeed;
+		ChangeRythm(Instruments.Guitar, true);
+		LaunchMusic();
 	}
 
 	async void LaunchMusic()
 	{
-		await Task.Delay((int)(timeForNoteToReachJudgement * 1000 * 1.9));
+		await Task.Delay((int)(Math.Abs(currentTimer) * 1000));
+		elapsedTimeInCurrentMusic = 0;
+		await Task.Delay((int)(timeForNoteToReachJudgement * 1000 * 0.9));
 		//GD.Print("SAUCISSE");
 		fmodManager.Call("PlayMusic");
-		elapsedTimeInCurrentMusic = 0;
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		//GD.Print(elapsedTimeInCurrentMusic + " " + currentTimer + " " + currentRythm.notesTimings[currentRythm.findNextNoteId(currentTimer)]);
-		currentTimer += delta;
-		elapsedTimeInCurrentMusic += delta;
-		bool DESTROY = false;
-
-		foreach (NoteMovement nm in notesToArrive)
+		if (musicLaunched)
 		{
-			nm.perfectTiming -= (float)delta;
-			/*if (nm.perfectTiming <= 0)
+			GD.Print(elapsedTimeInCurrentMusic + " " + currentTimer + " " + currentRythm.notesTimings[currentRythm.findNextNoteId(currentTimer)]);
+			if (currentTimer >= 0)
+				currentTimer = (currentTimer + delta) % currentRythm.duration;
+			else
+				currentTimer += delta;
+			elapsedTimeInCurrentMusic += delta;
+
+			foreach (NoteMovement nm in notesToArrive)
 			{
-				Node2D noteInstance = debugNotePackedScene.Instantiate() as Node2D;
-				noteSpawn.AddChild(noteInstance);
-				noteInstance.GlobalPosition = nm.GlobalPosition;
-				DESTROY = true;
-			}*/
-		}
-		if (DESTROY)
-		{
-			DestroyNoteZero();
-		}
-
-		if (notesToArrive.Count > 0)
-		{
-			NoteMovement nm = notesToArrive[0];
-
-			if (nm.perfectTiming < 0 - judgementsTimings[Judgement.Good])
-			{
-				GameEvents.Instance.EmitNoteJudged(Judgement.Miss, nm.instrument);
-				DestroyNoteZero();
+				nm.perfectTiming -= (float)delta;
 			}
 
-			else if (Input.IsActionJustPressed("rythmPress_1") || Input.IsActionJustPressed("rythmPress_2"))
+			if (notesToArrive.Count > 0)
 			{
-				bool rightInput = true;
-				if (Input.IsActionJustPressed("rythmPress_1")) { rightInput = false; }
+				NoteMovement nm = notesToArrive[0];
 
-				if (IsGoodTiming(nm, Judgement.Perfect, rightInput))
-				{
-					fmodManager.Call("PlayPerfectSound");
-
-					perfectPlayer.Play();
-					(perfectPlayer.GetStreamPlayback() as AudioStreamPlaybackInteractive).SwitchToClip(currentMusicId);
-
-					GameEvents.Instance.EmitNoteJudged(Judgement.Perfect, nm.instrument);
-					DestroyNoteZero();
-				}
-				else if (IsGoodTiming(nm, Judgement.Good, rightInput))
-				{
-					fmodManager.Call("PlayGoodSound");
-
-					goodPlayer.Play();
-					(goodPlayer.GetStreamPlayback() as AudioStreamPlaybackInteractive).SwitchToClip(currentMusicId);
-
-					GameEvents.Instance.EmitNoteJudged(Judgement.Good, nm.instrument);
-					DestroyNoteZero();
-				}
-				else if (IsGoodTiming(nm, Judgement.Miss, rightInput))
+				if (nm.perfectTiming < 0 - judgementsTimings[Judgement.Good])
 				{
 					GameEvents.Instance.EmitNoteJudged(Judgement.Miss, nm.instrument);
 					DestroyNoteZero();
 				}
+
+				else if (Input.IsActionJustPressed("rythmPress_1") || Input.IsActionJustPressed("rythmPress_2"))
+				{
+					bool rightInput = true;
+					if (Input.IsActionJustPressed("rythmPress_1")) { rightInput = false; }
+
+					if (IsGoodTiming(nm, Judgement.Perfect, rightInput))
+					{
+						fmodManager.Call("PlayPerfectSound");
+
+						perfectPlayer.Play();
+						(perfectPlayer.GetStreamPlayback() as AudioStreamPlaybackInteractive).SwitchToClip(currentMusicId);
+
+						GameEvents.Instance.EmitNoteJudged(Judgement.Perfect, nm.instrument);
+						DestroyNoteZero();
+					}
+					else if (IsGoodTiming(nm, Judgement.Good, rightInput))
+					{
+						fmodManager.Call("PlayGoodSound");
+
+						goodPlayer.Play();
+						(goodPlayer.GetStreamPlayback() as AudioStreamPlaybackInteractive).SwitchToClip(currentMusicId);
+
+						GameEvents.Instance.EmitNoteJudged(Judgement.Good, nm.instrument);
+						DestroyNoteZero();
+					}
+					else if (IsGoodTiming(nm, Judgement.Miss, rightInput))
+					{
+						GameEvents.Instance.EmitNoteJudged(Judgement.Miss, nm.instrument);
+						DestroyNoteZero();
+					}
+				}
 			}
-		}
 		
-		if (currentTimer >= currentRythm.duration)
-		{
-			currentTimer = 0 + (currentTimer - currentRythm.duration);
-			currentSpawnedIndex = 0;
-		}
 
-		if (currentSpawnedIndex < currentRythm.notesTimings.Length && currentTimer <= currentRythm.notesTimings[currentRythm.notesTimings.Length-1])
-		{
-			if (currentTimer >= currentRythm.notesTimings[currentSpawnedIndex])
+			if (currentSpawnedIndex < currentRythm.notesTimings.Length /*&& currentTimer <= currentRythm.notesTimings[currentRythm.notesTimings.Length-1]*/)
 			{
-				SpawnNote();
-				currentSpawnedIndex++;
+				if (currentSpawnedIndex < currentRythm.notesTimings.Length - 1)
+				{
+					if (currentTimer >= currentRythm.notesTimings[currentSpawnedIndex] && currentTimer < currentRythm.notesTimings[currentSpawnedIndex + 1])
+					{
+						SpawnNote();
+						currentSpawnedIndex++;
+					}
+				}
+				else
+				{
+					if (currentTimer >= currentRythm.notesTimings[currentSpawnedIndex])
+					{
+						SpawnNote();
+						currentSpawnedIndex++;
+					}
+				}
 			}
-		}
+
+			if (currentTimer >= currentRythm.notesTimings[currentRythm.notesTimings.Length - 1])
+			{
+				currentSpawnedIndex = 0;
+			}
 
 
-		// Test
-		if (debugMode)
-		{
-			//if (Input.IsActionJustPressed("debug_next_musician")) { ChangeRythm(currentlyPlayerInstrument + 1, false); }
-			if (Input.IsActionJustPressed("debug_next_musician")) { ChangeMusic(1); }
-			if (Input.IsActionJustPressed("debug_previous_musician")) { ChangeRythm(currentlyPlayerInstrument - 1, false); }
+			// Test
+			if (debugMode)
+			{
+				//if (Input.IsActionJustPressed("debug_next_musician")) { ChangeRythm(currentlyPlayerInstrument + 1, false); }
+				if (Input.IsActionJustPressed("debug_next_musician")) { ChangeMusic(1); }
+				if (Input.IsActionJustPressed("debug_previous_musician")) { ChangeRythm(currentlyPlayerInstrument - 1, false); }
+			}
+			//
+
 		}
-		//
 
 	}
 
