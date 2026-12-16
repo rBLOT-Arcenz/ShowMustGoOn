@@ -1,3 +1,4 @@
+using FMOD;
 using Godot;
 using ShowMustGoOn.Core;
 using System;
@@ -78,7 +79,17 @@ public partial class RythmManager : Node
 		judgementsTimings = MetricsResourceHolder.metrics.judgementsTimings;
 	}
 
-	public void InstrumentUnlocked(Instruments instruments)
+    public override void _ExitTree()
+    {
+        GameEvents.Instance.InstrumentChanged -= OnInstrumentChanged;
+        GameEvents.Instance.MusicChanged -= ChangeMusic;
+        GameEvents.Instance.MusicianLevelChanged -= InstrumentLevelUp;
+        GameEvents.Instance.InstrumentUnlocked -= InstrumentUnlocked;
+        GameEvents.Instance.ConcertStarted -= LaunchConcert;
+    }
+
+
+    public void InstrumentUnlocked(Instruments instruments)
 	{
 		fmodManager.Call("ChangeUnlockInstrumentLevel", (int)instruments);
 
@@ -201,7 +212,7 @@ public partial class RythmManager : Node
 	{
 		if (musicLaunched)
 		{
-			GD.Print(elapsedTimeInCurrentMusic + " " + currentTimer + " " + currentRythm.notesTimings[currentRythm.findNextNoteId(currentTimer)]);
+			//GD.Print(elapsedTimeInCurrentMusic + " " + currentTimer + " " + currentRythm.notesTimings[currentRythm.findNextNoteId(currentTimer)]);
 			if (currentTimer >= 0)
 				currentTimer = (currentTimer + delta) % currentRythm.duration;
 			else
