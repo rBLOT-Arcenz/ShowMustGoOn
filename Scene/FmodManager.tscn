@@ -145,6 +145,7 @@ event = Vector4i(722863291, 1105349045, -1703739723, 35280982)
 event = Vector4i(253203646, 1104729597, 276789951, 980333823)
 
 [node name="MenuMusic" type="FmodEventEmitter2D" parent="." unique_id=548781869]
+event = Vector4i(421536287, 1254714378, 1372085419, -1306991785)
 
 [node name="LevelUpGuitarist" type="FmodEventEmitter2D" parent="." unique_id=125028263]
 event = Vector4i(808622565, 1255965422, 679023035, 773079079)
