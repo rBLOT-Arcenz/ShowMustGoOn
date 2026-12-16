@@ -60,29 +60,28 @@ preload_sample_data = true
 
 [node name="MusicEmitter" type="FmodEventEmitter2D" parent="." unique_id=1554490357]
 event = Vector4i(-999996435, 1177305107, 590928826, 2140776056)
-parameters/Music = 0.0
-parameters/Synth_Level = 1.0
-parameters/Guitar_Level = 1.0
-parameters/Synchronicity = 0.0
+parameters/Music = nan
+parameters/Synth_Level = nan
+parameters/Guitar_Level = nan
+parameters/Synchronicity = nan
 "parameters/Drums Level" = 1.0
-"parameters/Enable Players" = 0.0
-parameters/Bass_Level = 1.0
-parameters/Select_Player = 3.0
+"parameters/Enable Players" = nan
+parameters/Bass_Level = nan
+parameters/Select_Player = nan
 
 [node name="CompetenceUnlockable" type="FmodEventEmitter2D" parent="." unique_id=684849117]
 event = Vector4i(334793381, 1177781671, -1092235888, -1553862588)
-parameters/Music = 0.0
+parameters/Music = nan
 
 [node name="CrowdFmodEmitter" type="FmodEventEmitter2D" parent="." unique_id=676559735]
 event = Vector4i(1975402194, 1316397398, -680671098, 1731118919)
-parameters/Crowdness = 0.0
+parameters/Crowdness = nan
 
 [node name="SelectDrummer" type="FmodEventEmitter2D" parent="." unique_id=2127929989]
 event = Vector4i(1133646, 1292503383, -2007542898, 1959703781)
 
 [node name="SelectGuitarist" type="FmodEventEmitter2D" parent="." unique_id=741798074]
 event = Vector4i(-928783803, 1197486377, -429722474, 2061780565)
-"parameters/GATE STARTSOUND" = 0.0
 
 [node name="SelectBassist" type="FmodEventEmitter2D" parent="." unique_id=1207408321]
 event = Vector4i(-552112699, 1129951152, 259231618, -933200039)
@@ -101,15 +100,15 @@ event = Vector4i(-552112699, 1129951152, 259231618, -933200039)
 
 [node name="ComboSynth" type="FmodEventEmitter2D" parent="." unique_id=1425800765]
 event = Vector4i(591422269, 1109777079, -546047340, -867628875)
-parameters/Music = 0.0
+parameters/Music = nan
 
 [node name="ComboGuitarist" type="FmodEventEmitter2D" parent="." unique_id=58215016]
 event = Vector4i(-182965001, 1170828837, 1733514638, -1011544040)
-parameters/Music = 0.0
+parameters/Music = nan
 
 [node name="ComboDrummer" type="FmodEventEmitter2D" parent="." unique_id=1705245454]
 event = Vector4i(-1774847238, 1171016175, 598826119, -1444710957)
-parameters/Music = 0.0
+parameters/Music = nan
 
 [node name="OpeningConcert" type="FmodEventEmitter2D" parent="." unique_id=1847203561]
 event = Vector4i(1647293635, 1296973237, 2065738408, -490736293)
@@ -145,6 +144,7 @@ event = Vector4i(722863291, 1105349045, -1703739723, 35280982)
 event = Vector4i(253203646, 1104729597, 276789951, 980333823)
 
 [node name="MenuMusic" type="FmodEventEmitter2D" parent="." unique_id=548781869]
+event = Vector4i(421536287, 1254714378, 1372085419, -1306991785)
 
 [node name="LevelUpGuitarist" type="FmodEventEmitter2D" parent="." unique_id=125028263]
 event = Vector4i(808622565, 1255965422, 679023035, 773079079)

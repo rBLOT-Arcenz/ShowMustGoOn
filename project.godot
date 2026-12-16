@@ -39,6 +39,7 @@ project/assembly_name="Show Must Go On"
 [fmod]
 
 banks/import/bank_directory="res://banks/Desktop"
+banks/import/fmod_project_path="D:/Enjmin/NanoProjet/Starman_inté/Starman_inté.fspro"
 
 [gui]
 
