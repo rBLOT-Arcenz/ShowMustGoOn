@@ -47,7 +47,7 @@ public partial class Fame : Node
 	{
 		if (Tuning == null)
 		{
-			GD.PushError("Tuning is null, creating one...");
+			GD.PushError("Fame: Tuning is null, creating one...");
 			Tuning = new EconomyTuning();
 		}
 
@@ -121,10 +121,7 @@ public partial class Fame : Node
 
 	private void OnSpectatorsChanged(float oldValue, float newValue)
 	{
-		if (GameEvents.Instance != null)
-		{
-			GameEvents.Instance.EmitSpectatorsChanged(newValue);
-		}
+		GameEvents.Instance?.EmitSpectatorsChanged(newValue);
 	}
 
 	private float GetBaseGain()

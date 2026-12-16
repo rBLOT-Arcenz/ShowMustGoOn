@@ -11,13 +11,13 @@ public partial class Spectator : Sprite2D
 
 	public override void _Ready()
 	{
-		SetVisible(false);
+		Visible = false;
 		Animations.SpeedScale = (float)GD.RandRange(MinSpeed, MaxSpeed);
 	}
 
 	public void Arrive()
 	{
-		SetVisible(true);
+		Visible = true;
 		Animations.Play("arrive");
 		Animations.Queue("idle");
 	}

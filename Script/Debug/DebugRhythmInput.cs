@@ -37,6 +37,6 @@ public partial class DebugRhythmInput : Node
 		}
 
 		_cooldown = RepeatInterval;
-		GameEvents.Instance.EmitNoteJudged(judgement, BandManager.Current);
+		GameEvents.Instance?.EmitNoteJudged(judgement, BandManager.Current);
 	}
 }

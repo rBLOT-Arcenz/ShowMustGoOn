@@ -28,10 +28,10 @@ public partial class StatCounter : Control
 	{
 		if (text == "")
 		{
-			RateBubble.SetVisible(false);
+			RateBubble.Visible = false;
 			return;
 		}
-		RateBubble.SetVisible(true);
+		RateBubble.Visible = true;
 		RateLabel.Text = text;
 	}
 

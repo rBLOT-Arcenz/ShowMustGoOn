@@ -41,7 +41,7 @@ public partial class MusicManager : Node
 	{
 		if (upgrade == MusicUpgrade)
 		{
-			GameEvents.Instance.EmitMusicChanged(level);
+			GameEvents.Instance?.EmitMusicChanged(level);
 		}
 	}
 }

@@ -39,7 +39,7 @@ public partial class Combo : Node
 	{
 		if (Tuning == null)
 		{
-			GD.PushError("Tuning is null, creating one...");
+			GD.PushError("Combo: Tuning is null, creating one...");
 			Tuning = new EconomyTuning();
 		}
 
@@ -79,12 +79,12 @@ public partial class Combo : Node
 				break;
 		}
 		UpdateTier();
-		GameEvents.Instance.EmitNoteScored(judgement, musician, Multiplier);
-		GameEvents.Instance.EmitComboChanged((int)_streak.Value, GetTier(Tier), GetTier(Tier + 1));
+		GameEvents.Instance?.EmitNoteScored(judgement, musician, Multiplier);
+		GameEvents.Instance?.EmitComboChanged((int)_streak.Value, GetTier(Tier), GetTier(Tier + 1));
 
 		if (Tier > previousTier)
 		{
-			GameEvents.Instance.EmitComboTierReached(GetTier(Tier));
+			GameEvents.Instance?.EmitComboTierReached(GetTier(Tier));
 		}
 	}
 

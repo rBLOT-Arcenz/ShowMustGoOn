@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bu01oijlu6gyk"]
 
-[ext_resource type="Script" uid="uid://bhfkeuqam5rqu" path="res://Script/UI/ComboDisplay.cs" id="1_combo"]
+[ext_resource type="Script" uid="uid://bg2xarxgqdvc2" path="res://Script/UI/ComboDisplay.cs" id="1_combo"]
 [ext_resource type="FontFile" uid="uid://dbbbiedxoravu" path="res://Art/UI/Fonts/Phonk_Regular_DEMO.otf" id="2_phonk"]
 [ext_resource type="FontFile" uid="uid://ctou4jfvky0en" path="res://Art/UI/Fonts/Inter_Bold.ttf" id="3_inter"]
 

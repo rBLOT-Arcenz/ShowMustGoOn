@@ -42,27 +42,16 @@ public partial class StageLights : Node2D
 		Animations.Advance(0);
 	}
 
-	public void StartMainLight(Instruments musician)
-	{
-		_firstMusician = musician;
-		Animations.Play("main_on");
-	}
-
 	public void AimMainLight()
 	{
 		MainLight.PointAt(_firstMusician, AimDuration);
 	}
 
-	public void StartOtherLights()
-	{
-		Animations.Queue("others_on");
-		Animations.Queue("idle");
-	}
-
 	private void OnInstrumentUnlocked(Instruments instrument)
 	{
 		GameEvents.Instance.InstrumentUnlocked -= OnInstrumentUnlocked;
-		StartMainLight(instrument);
+		_firstMusician = instrument;
+		Animations.Play("main_on");
 	}
 
 	private void OnInstrumentChanged(Instruments instrument)
@@ -72,6 +61,7 @@ public partial class StageLights : Node2D
 
 	private void OnConcertStarted()
 	{
-		StartOtherLights();
+		Animations.Queue("others_on");
+		Animations.Queue("idle");
 	}
 }

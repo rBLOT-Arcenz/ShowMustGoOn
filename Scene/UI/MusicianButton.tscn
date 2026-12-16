@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cch1fvao5yqxi"]
 
 [ext_resource type="Script" uid="uid://b5wledyaskckd" path="res://Script/UI/MusicianButton.cs" id="1_button"]
 [ext_resource type="PackedScene" uid="uid://domml4xomj1j" path="res://Scene/UI/XpBar.tscn" id="2_xpbar"]

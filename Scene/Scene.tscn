@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://4s72vivt4fkf" path="res://Art/Sprites/SP_scene.PNG" id="1_xr0te"]
 [ext_resource type="Texture2D" uid="uid://dw17gey4i7usm" path="res://Art/Sprites/Musician/SP_bassist.png" id="2_drhhl"]
 [ext_resource type="Texture2D" uid="uid://057roer3nldi" path="res://Art/Sprites/Musician/SP_guitarist.png" id="2_uq00p"]
-[ext_resource type="PackedScene" path="res://Scene/UI/MusicianButton.tscn" id="3_button"]
+[ext_resource type="PackedScene" uid="uid://cch1fvao5yqxi" path="res://Scene/UI/MusicianButton.tscn" id="3_button"]
 [ext_resource type="Texture2D" uid="uid://b257gnkv30pmf" path="res://Art/Sprites/Musician/SP_synthe.png" id="4_mmx3p"]
 [ext_resource type="Texture2D" uid="uid://dth2cmmb7t7p1" path="res://Art/Sprites/Sp_spotlight/Sp_light1.PNG" id="5_light1"]
 [ext_resource type="Texture2D" uid="uid://d00qol1yomogg" path="res://Art/Sprites/Sp_spotlight/Sp_spotlight1.PNG" id="6_lamp1"]

@@ -11,6 +11,14 @@ public partial class DebugEconomyLabel : Label
 	[Export] public Combo Combo { get; private set; }
 	[Export] public UpgradeInventory Inventory { get; private set; }
 
+	public override void _Ready()
+	{
+		if (!OS.IsDebugBuild())
+		{
+			QueueFree();
+		}
+	}
+
 	public override void _Process(double delta)
 	{
 		if (Fame == null || Money == null)

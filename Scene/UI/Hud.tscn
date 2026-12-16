@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bu01oijlu6gyk" path="res://Scene/UI/ComboDisplay.tscn" id="13_combo"]
 [ext_resource type="PackedScene" uid="uid://cgainp0pup3w7" path="res://Scene/UI/GainPopup.tscn" id="14_gain"]
 [ext_resource type="Script" uid="uid://ladrufusaafn" path="res://Script/UI/GainPath.cs" id="15_gainpath"]
+[ext_resource type="Script" uid="uid://c714aj35bmubf" path="res://Script/UI/ConcertReveal.cs" id="16_reveal"]
 
 [sub_resource type="Curve2D" id="Curve2D_guitar"]
 _data = {
@@ -242,5 +243,9 @@ Source = 7
 IsBonus = true
 PopupScene = ExtResource("14_gain")
 Counter = NodePath("../../StatsBar/PublicCounter")
+
+[node name="ConcertReveal" type="Node" parent="." unique_id=1992988870 node_paths=PackedStringArray("Items")]
+script = ExtResource("16_reveal")
+Items = [NodePath("../Root/JudgementText")]
 
 [editable path="Root/StatsBar/PublicCounter"]

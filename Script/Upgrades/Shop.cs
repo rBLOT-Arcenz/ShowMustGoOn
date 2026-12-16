@@ -22,7 +22,7 @@ public partial class Shop : Node
 
 		if (Inventory == null)
 		{
-			GD.PushError("Inventory is null");
+			GD.PushError("Shop: Inventory is null, nothing can be bought");
 			return;
 		}
 
