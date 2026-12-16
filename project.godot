@@ -11,14 +11,19 @@ config_version=5
 [application]
 
 config/name="Show Must Go On"
-run/main_scene="uid://baqk05mltco40"
+run/main_scene="uid://dab3cwagud4p7"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://bedycr4eta28l"
 
 [autoload]
 
 GameEvents="*uid://cnwtoapiamqps"
 MetricsResourceHolder="*uid://bs2dw0f61ssm7"
+FmodManager="*uid://cik7ffc2jtp7h"
 
 [display]
 

@@ -22,7 +22,7 @@ Color = Color(0.9372549, 0.90588236, 0.12156863, 1)
 
 [sub_resource type="Resource" id="Resource_tier3"]
 script = ExtResource("1_cxuy7")
-Threshold = 20
+Threshold = 15
 Multiplier = 5.0
 Label = "LOVE YOU"
 
@@ -30,7 +30,6 @@ Label = "LOVE YOU"
 script = ExtResource("2_uy54x")
 ComboTiers = Array[ExtResource("1_cxuy7")]([SubResource("Resource_tier0"), SubResource("Resource_tier1"), SubResource("Resource_tier2"), SubResource("Resource_tier3")])
 MaxSpectators = 10000000.0
-RetentionPerSecond = 0.5
 StartingMoney = 100.0
 MaxMoney = 10000000.0
 metadata/_custom_type_script = "uid://duf8rkknxq1ad"

@@ -4,4 +4,9 @@
 
 [resource]
 script = ExtResource("1_kupbi")
+judgementsTimings = Dictionary[int, float]({
+0: 0.025,
+1: 0.2,
+2: 0.5
+})
 metadata/_custom_type_script = "uid://3r1vuvpc5rdw"

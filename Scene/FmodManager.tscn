@@ -65,6 +65,7 @@ event = Vector4i(1133646, 1292503383, -2007542898, 1959703781)
 
 [node name="SelectGuitarist" type="FmodEventEmitter2D" parent="." unique_id=741798074]
 event = Vector4i(-928783803, 1197486377, -429722474, 2061780565)
+"parameters/GATE STARTSOUND" = 0.0
 
 [node name="SelectBassist" type="FmodEventEmitter2D" parent="." unique_id=1207408321]
 event = Vector4i(-552112699, 1129951152, 259231618, -933200039)
@@ -94,7 +95,7 @@ event = Vector4i(-1774847238, 1171016175, 598826119, -1444710957)
 parameters/Music = 0.0
 
 [node name="OpeningConcert" type="FmodEventEmitter2D" parent="." unique_id=1847203561]
-event = Vector4i(203517392, 1099209889, 648152506, 1003349702)
+event = Vector4i(1647293635, 1296973237, 2065738408, -490736293)
 
 [node name="FameUnlockable" type="FmodEventEmitter2D" parent="." unique_id=1293847562]
 event = Vector4i(334793381, 1177781671, -1092235888, -1553862588)
