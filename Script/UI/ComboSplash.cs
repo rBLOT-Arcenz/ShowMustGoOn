@@ -41,6 +41,15 @@ public partial class ComboSplash : Control
 	public override void _Ready()
 	{
 		Visible = false;
+		Animations.AnimationFinished += OnAnimationFinished;
+	}
+
+	private void OnAnimationFinished(StringName animation)
+	{
+		if (animation == "show")
+		{
+			GameEvents.Instance?.EmitComboSplashHidden();
+		}
 	}
 
 	private void OnComboChanged(int streak, ComboTier tier, ComboTier nextTier)
@@ -84,6 +93,7 @@ public partial class ComboSplash : Control
 		Cooldown.Start();
 		Animations.Stop();
 		Animations.Play("show");
+		GameEvents.Instance?.EmitComboSplashShown(_instrument);
 	}
 
 	private void Leave()
@@ -91,6 +101,7 @@ public partial class ComboSplash : Control
 		if (Animations.CurrentAnimation == "show")
 		{
 			Animations.Play("leave");
+			GameEvents.Instance?.EmitComboSplashHidden();
 		}
 	}
 }

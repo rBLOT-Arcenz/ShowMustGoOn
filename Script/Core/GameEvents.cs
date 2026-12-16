@@ -21,6 +21,12 @@ public partial class GameEvents : Node
 	public delegate void ComboTierReachedEventHandler(ComboTier tier);
 
 	[Signal]
+	public delegate void ComboSplashShownEventHandler(Instruments instrument);
+
+	[Signal]
+	public delegate void ComboSplashHiddenEventHandler();
+
+	[Signal]
 	public delegate void UpgradePurchasedEventHandler(Upgrade upgrade, int level);
 
 	[Signal]
@@ -91,6 +97,16 @@ public partial class GameEvents : Node
 	public void EmitComboTierReached(ComboTier tier)
 	{
 		EmitSignal(SignalName.ComboTierReached, tier);
+	}
+
+	public void EmitComboSplashShown(Instruments instrument)
+	{
+		EmitSignal(SignalName.ComboSplashShown, Variant.From(instrument));
+	}
+
+	public void EmitComboSplashHidden()
+	{
+		EmitSignal(SignalName.ComboSplashHidden);
 	}
 
 	public void EmitUpgradePurchased(Upgrade upgrade, int level)

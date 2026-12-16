@@ -12,6 +12,10 @@ extends Node2D
 @export var selectGuitarist : FmodEventEmitter2D
 @export var clickCompetence : FmodEventEmitter2D
 @export var hoverCompetence : FmodEventEmitter2D
+@export var comboBassist : FmodEventEmitter2D
+@export var comboSynth : FmodEventEmitter2D
+@export var comboGuitarist : FmodEventEmitter2D
+@export var comboDrummer : FmodEventEmitter2D
 
 var lastCrowdness : int = 0
 
@@ -22,6 +26,7 @@ func _ready() -> void :
 	GameEvents.UpgradePurchased.connect(OnUpgradePurchased)
 	GameEvents.UpgradeHovered.connect(OnUpgradeHovered)
 	GameEvents.UpgradeAffordable.connect(OnUpgradeAffordable)
+	GameEvents.ComboSplashShown.connect(OnComboSplashShown)
 
 func _exit_tree() -> void :
 	GameEvents.SpectatorsChanged.disconnect(OnSpectatorsChanged)
@@ -30,6 +35,7 @@ func _exit_tree() -> void :
 	GameEvents.UpgradePurchased.disconnect(OnUpgradePurchased)
 	GameEvents.UpgradeHovered.disconnect(OnUpgradeHovered)
 	GameEvents.UpgradeAffordable.disconnect(OnUpgradeAffordable)
+	GameEvents.ComboSplashShown.disconnect(OnComboSplashShown)
 
 func OnSpectatorsChanged(spectators: float) -> void :
 	var crowdness : int = clampi(roundi(spectators / spectatorsForMaxCrowdness * maxCrowdness), 0, maxCrowdness)
@@ -44,6 +50,13 @@ func OnInstrumentSelected(instrument: int) -> void :
 		1 : SelectDrummer()
 		2 : SelectBassist()
 		3 : SelectSynth()
+
+func OnComboSplashShown(instrument: int) -> void :
+	match instrument :
+		0 : comboGuitarist.start()
+		1 : comboDrummer.start()
+		2 : comboBassist.start()
+		3 : comboSynth.start()
 
 func OnInstrumentUnlocked(instrument: int) -> void :
 	ChangeUnlockInstrumentLevel(instrument)
@@ -88,6 +101,10 @@ func ChangePlayer(selectplayer: int) -> void :
 
 func ChangeMusic(music: int) -> void :
 	musicPlayerFmodEmitter.set_parameter("Music", music)
+	comboBassist.set_parameter("Music", music)
+	comboGuitarist.set_parameter("Music", music)
+	comboDrummer.set_parameter("Music", music)
+	comboSynth.set_parameter("Music", music)
 	#competenceUnlockable.set_parameter("Music", music)
 
 func ChangeCrowdness(crowdness: int) -> void :
