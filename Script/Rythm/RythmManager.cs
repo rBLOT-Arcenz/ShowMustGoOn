@@ -19,6 +19,7 @@ public partial class RythmManager : Node
 	Instruments currentlyPlayerInstrument;
 	double elapsedTimeInCurrentMusic = 0;
 	int currentMusicId = 0;
+	bool inTransition = false;
 	
 	
 	[Export] public Node2D fmodManager;
@@ -125,6 +126,7 @@ public partial class RythmManager : Node
 			currentTimer = -transitionTimeBetweenMusics[music] + timeForNoteToReachJudgement;
 		}
 
+		inTransition = true;
 		elapsedTimeInCurrentMusic = 0;
 
 		GameEvents.Instance.EmitMusicTransitionStarted();
@@ -142,6 +144,7 @@ public partial class RythmManager : Node
 
 		await Task.Delay((int)(Math.Abs(currentTimer) * 1000));
 
+		inTransition = false;
 		elapsedTimeInCurrentMusic = 0;
 	}
 
@@ -166,8 +169,12 @@ public partial class RythmManager : Node
 		{
 			//GD.Print(currentTimer + "%" + currentRythm.duration + "=" + currentTimer % currentRythm.duration);
 			//GD.Print(elapsedTimeInCurrentMusic + "%" + currentRythm.duration + "=" + elapsedTimeInCurrentMusic % currentRythm.duration);
-			currentTimer = elapsedTimeInCurrentMusic % currentRythm.duration;
-			currentSpawnedIndex = currentRythm.findNextNoteId(currentTimer);
+			if (!inTransition)
+			{
+				currentTimer = elapsedTimeInCurrentMusic % currentRythm.duration;
+				currentSpawnedIndex = currentRythm.findNextNoteId(currentTimer);
+			}
+			
 		}
 		else
 		{
@@ -177,33 +184,25 @@ public partial class RythmManager : Node
 
 	async void LaunchMusic()
 	{
-		await Task.Delay((int)(timeForNoteToReachJudgement * 1000 * 1.9));
+		await Task.Delay((int)(Math.Abs(currentTimer) * 1000));
+		elapsedTimeInCurrentMusic = 0;
+		await Task.Delay((int)(timeForNoteToReachJudgement * 1000 * 0.9));
 		//GD.Print("SAUCISSE");
 		fmodManager.Call("PlayMusic");
-		elapsedTimeInCurrentMusic = 0;
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		//GD.Print(elapsedTimeInCurrentMusic + " " + currentTimer + " " + currentRythm.notesTimings[currentRythm.findNextNoteId(currentTimer)]);
-		currentTimer += delta;
+		GD.Print(elapsedTimeInCurrentMusic + " " + currentTimer + " " + currentRythm.notesTimings[currentRythm.findNextNoteId(currentTimer)]);
+		if (currentTimer >= 0)
+			currentTimer = (currentTimer + delta) % currentRythm.duration;
+		else
+			currentTimer += delta;
 		elapsedTimeInCurrentMusic += delta;
-		bool DESTROY = false;
 
 		foreach (NoteMovement nm in notesToArrive)
 		{
 			nm.perfectTiming -= (float)delta;
-			/*if (nm.perfectTiming <= 0)
-			{
-				Node2D noteInstance = debugNotePackedScene.Instantiate() as Node2D;
-				noteSpawn.AddChild(noteInstance);
-				noteInstance.GlobalPosition = nm.GlobalPosition;
-				DESTROY = true;
-			}*/
-		}
-		if (DESTROY)
-		{
-			DestroyNoteZero();
 		}
 
 		if (notesToArrive.Count > 0)
@@ -249,19 +248,30 @@ public partial class RythmManager : Node
 			}
 		}
 		
-		if (currentTimer >= currentRythm.duration)
+
+		if (currentSpawnedIndex < currentRythm.notesTimings.Length /*&& currentTimer <= currentRythm.notesTimings[currentRythm.notesTimings.Length-1]*/)
 		{
-			currentTimer = 0 + (currentTimer - currentRythm.duration);
-			currentSpawnedIndex = 0;
+			if (currentSpawnedIndex < currentRythm.notesTimings.Length - 1)
+			{
+				if (currentTimer >= currentRythm.notesTimings[currentSpawnedIndex] && currentTimer < currentRythm.notesTimings[currentSpawnedIndex + 1])
+				{
+					SpawnNote();
+					currentSpawnedIndex++;
+				}
+			}
+			else
+			{
+				if (currentTimer >= currentRythm.notesTimings[currentSpawnedIndex])
+				{
+					SpawnNote();
+					currentSpawnedIndex++;
+				}
+			}
 		}
 
-		if (currentSpawnedIndex < currentRythm.notesTimings.Length && currentTimer <= currentRythm.notesTimings[currentRythm.notesTimings.Length-1])
+		if (currentTimer >= currentRythm.notesTimings[currentRythm.notesTimings.Length - 1])
 		{
-			if (currentTimer >= currentRythm.notesTimings[currentSpawnedIndex])
-			{
-				SpawnNote();
-				currentSpawnedIndex++;
-			}
+			currentSpawnedIndex = 0;
 		}
 
 
