@@ -9,6 +9,7 @@ public partial class StatCounter : Control
 	[Export] public TextureRect IconRect { get; private set; }
 	[Export] public Label ValueLabel { get; private set; }
 	[Export] public Label RateLabel { get; private set; }
+	[Export] public AnimationPlayer Animations { get; private set; }
 	
 	public override void _Ready()
 	{
@@ -27,11 +28,16 @@ public partial class StatCounter : Control
 	{
 		if (text == "")
 		{
-			RateBubble.SetVisible(false);
+			RateBubble.Visible = false;
 			return;
 		}
-		RateBubble.SetVisible(true);
+		RateBubble.Visible = true;
 		RateLabel.Text = text;
 	}
-	
+
+	public void Bump()
+	{
+		Animations.Stop();
+		Animations.Play("bump");
+	}
 }

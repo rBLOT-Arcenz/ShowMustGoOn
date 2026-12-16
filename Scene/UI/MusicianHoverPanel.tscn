@@ -147,7 +147,7 @@ _data = {
 &"show": SubResource("Animation_show")
 }
 
-[node name="MusicianHoverPanel" type="Control" unique_id=1847113753 node_paths=PackedStringArray("NameLabel", "LevelLabel", "IconRect", "SwitchHint", "Animations")]
+[node name="MusicianHoverPanel" type="Control" unique_id=1847113753 node_paths=PackedStringArray("NameLabel", "LevelLabel", "IconRect", "SwitchHint", "SwitchLabel", "Animations")]
 layout_mode = 3
 anchors_preset = 0
 scale = Vector2(1.1, 1.1)
@@ -158,6 +158,7 @@ NameLabel = NodePath("Content/NameLabel")
 LevelLabel = NodePath("Content/LevelLabel")
 IconRect = NodePath("Content/Icon")
 SwitchHint = NodePath("Content/SwitchHint")
+SwitchLabel = NodePath("Content/SwitchHint/Label")
 Animations = NodePath("Animations")
 
 [node name="Content" type="Control" parent="." unique_id=599610904]

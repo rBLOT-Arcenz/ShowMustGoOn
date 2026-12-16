@@ -6,6 +6,7 @@ namespace ShowMustGoOn.UI;
 public static class NumberFormat
 {
 	private const double Million = 1_000_000;
+	private const double SmallGain = 10;
 
 	private static readonly NumberFormatInfo FormatInfo = new()
 	{
@@ -31,6 +32,16 @@ public static class NumberFormat
 		double millionsFloored = Math.Floor(value / Million * 100) / 100;
 
 		return millionsFloored.ToString("0.00", FormatInfo) + " M";
+	}
+
+	public static string FormatGain(float value)
+	{
+		if (value < SmallGain)
+		{
+			return value.ToString("0.#", FormatInfo);
+		}
+
+		return FormatCompact(value);
 	}
 
 	public static string FormatMultiplier(float multiplier)

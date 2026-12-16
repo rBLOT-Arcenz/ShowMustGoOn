@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://by7u52ns5ctmr" path="res://Script/Economy/Fame.cs" id="1_ou18a"]
 [ext_resource type="Script" uid="uid://c646pgpefu6s8" path="res://Script/Economy/Money.cs" id="2_mopgc"]
 [ext_resource type="Script" uid="uid://c4qlpjq3tybva" path="res://Script/Debug/DebugEconomyLabel.cs" id="3_ivtx6"]
+[ext_resource type="Script" uid="uid://dep6v3vpana44" path="res://Script/Debug/DebugRhythmInput.cs" id="4_dbgin"]
 [ext_resource type="Script" uid="uid://do3fdcwdtucf4" path="res://Script/Economy/Combo.cs" id="7_combo"]
 [ext_resource type="Script" uid="uid://biwc4poghbpsj" path="res://Script/Upgrades/Shop.cs" id="8_shop"]
 [ext_resource type="Script" uid="uid://bi6j3qfhcfpow" path="res://Script/Upgrades/Upgrade.cs" id="9_upgrade"]
@@ -19,13 +20,14 @@
 [ext_resource type="Resource" uid="uid://bwbvki430d7r" path="res://Data/Upgrades/Musics.tres" id="19_musics"]
 [ext_resource type="Script" uid="uid://cgvl0ebic6jjv" path="res://Script/Band/MusicManager.cs" id="20_musmgr"]
 [ext_resource type="PackedScene" uid="uid://c5kqkmnbegw6l" path="res://Scene/UI/ComboSplash.tscn" id="21_splash"]
+[ext_resource type="Resource" uid="uid://chtbpsx4ghmo5" path="res://Data/Upgrades/FirstConcert.tres" id="22_opening"]
+[ext_resource type="Script" uid="uid://boeguycmh7qgi" path="res://Script/Economy/CrowdLevel.cs" id="30_crowdlevel"]
 
 [node name="Game" type="Node2D" unique_id=818771416]
 
 [node name="Scene" parent="." unique_id=1959257404 instance=ExtResource("1_ilbig")]
 
-[node name="ComboSplash" parent="." unique_id=1185291623 node_paths=PackedStringArray("StarBorders") instance=ExtResource("21_splash")]
-StarBorders = []
+[node name="ComboSplash" parent="." unique_id=1185291623 instance=ExtResource("21_splash")]
 
 [node name="Combo" type="Node" parent="." unique_id=350403554]
 script = ExtResource("7_combo")
@@ -40,15 +42,21 @@ Tuning = ExtResource("16_tuning")
 Inventory = NodePath("../UpgradeInventory")
 BandManager = NodePath("../BandManager")
 
+[node name="CrowdLevel" type="Node" parent="." unique_id=1686809769]
+script = ExtResource("30_crowdlevel")
+Tuning = ExtResource("16_tuning")
+
 [node name="Money" type="Node" parent="." unique_id=1238034997 node_paths=PackedStringArray("Fame")]
 script = ExtResource("2_mopgc")
 Tuning = ExtResource("16_tuning")
 Fame = NodePath("../Fame")
 
-[node name="Shop" type="Node" parent="." unique_id=731549256 node_paths=PackedStringArray("Money", "Inventory")]
+[node name="Shop" type="Node" parent="." unique_id=731549256 node_paths=PackedStringArray("Money", "Inventory", "BandManager")]
 script = ExtResource("8_shop")
 Money = NodePath("../Money")
 Inventory = NodePath("../UpgradeInventory")
+BandManager = NodePath("../BandManager")
+OpeningUpgrade = ExtResource("22_opening")
 Upgrades = Array[ExtResource("9_upgrade")]([ExtResource("11_fame"), ExtResource("12_perfect"), ExtResource("13_musicians"), ExtResource("19_musics")])
 
 [node name="DebugEconomyLabel" type="Label" parent="." unique_id=923845387 node_paths=PackedStringArray("Fame", "Money", "Combo", "Inventory")]
@@ -62,6 +70,10 @@ Money = NodePath("../Money")
 Combo = NodePath("../Combo")
 Inventory = NodePath("../UpgradeInventory")
 
+[node name="DebugRhythmInput" type="Node" parent="." unique_id=1371530720 node_paths=PackedStringArray("BandManager")]
+script = ExtResource("4_dbgin")
+BandManager = NodePath("../BandManager")
+
 [node name="Hud" parent="." unique_id=398687034 node_paths=PackedStringArray("Money", "Fame", "Shop", "Inventory") instance=ExtResource("14_hud")]
 Money = NodePath("../Money")
 Fame = NodePath("../Fame")
@@ -74,6 +86,7 @@ position = Vector2(0, 10)
 [node name="BandManager" type="Node" parent="." unique_id=897611329 node_paths=PackedStringArray("Inventory")]
 script = ExtResource("17_ilbig")
 Tuning = ExtResource("18_kfjtm")
+OpeningUpgrade = ExtResource("22_opening")
 MusicianUpgrade = ExtResource("13_musicians")
 Inventory = NodePath("../UpgradeInventory")
 metadata/_custom_type_script = "uid://cd0ldk0ydm6gx"

@@ -1,3 +1,4 @@
+using System;
 using Godot;
 using ShowMustGoOn.Band;
 using ShowMustGoOn.Core;
@@ -46,7 +47,7 @@ public partial class Fame : Node
 	{
 		if (Tuning == null)
 		{
-			GD.PushError("Tuning is null, creating one...");
+			GD.PushError("Fame: Tuning is null, creating one...");
 			Tuning = new EconomyTuning();
 		}
 
@@ -100,7 +101,17 @@ public partial class Fame : Node
 		{
 			case Judgement.Perfect:
 			case Judgement.Good:
-				_spectators.Add(GetBaseGain() * comboMultiplier * GetSpectatorMultiplier() * GetPerfectMultiplier(judgement));
+				AnnounceMusicians();
+				float gain = GetBaseGain();
+				gain = Multiply(GainSource.Combo, gain, comboMultiplier);
+				gain = Multiply(GainSource.Fame, gain, GetMultiplier(UpgradeStat.SpectatorGain));
+				gain = Multiply(GainSource.Music, gain, GetMultiplier(UpgradeStat.MusicGain));
+				if (judgement == Judgement.Perfect)
+				{
+					gain = Multiply(GainSource.Perfect, gain, GetMultiplier(UpgradeStat.PerfectGain));
+				}
+
+				_spectators.Add(gain);
 				break;
 			case Judgement.Miss:
 				_spectators.Remove(Tuning.SpectatorsLostOnMiss);
@@ -110,10 +121,7 @@ public partial class Fame : Node
 
 	private void OnSpectatorsChanged(float oldValue, float newValue)
 	{
-		if (GameEvents.Instance != null)
-		{
-			GameEvents.Instance.EmitSpectatorsChanged(newValue);
-		}
+		GameEvents.Instance?.EmitSpectatorsChanged(newValue);
 	}
 
 	private float GetBaseGain()
@@ -126,23 +134,45 @@ public partial class Fame : Node
 		return BandManager.GetTotalLevel();
 	}
 
-	private float GetSpectatorMultiplier()
+	private void AnnounceMusicians()
+	{
+		if (BandManager == null)
+		{
+			return;
+		}
+
+		foreach (Instruments instrument in Enum.GetValues<Instruments>())
+		{
+			if (BandManager.IsUnlocked(instrument))
+			{
+				Announce((GainSource)instrument, BandManager.GetLevel(instrument));
+			}
+		}
+	}
+
+	private float Multiply(GainSource source, float gain, float multiplier)
+	{
+		float multiplied = gain * multiplier;
+		Announce(source, multiplied - gain);
+
+		return multiplied;
+	}
+
+	private void Announce(GainSource source, float amount)
+	{
+		if (amount > 0f)
+		{
+			GameEvents.Instance?.EmitSpectatorsGained(source, amount);
+		}
+	}
+
+	private float GetMultiplier(UpgradeStat stat)
 	{
 		if (Inventory == null)
 		{
 			return 1f;
 		}
 
-		return Inventory.GetStat(UpgradeStat.SpectatorGain) * Inventory.GetStat(UpgradeStat.MusicGain);
-	}
-
-	private float GetPerfectMultiplier(Judgement judgement)
-	{
-		if (Inventory == null || judgement != Judgement.Perfect)
-		{
-			return 1f;
-		}
-
-		return Inventory.GetStat(UpgradeStat.PerfectGain);
+		return Inventory.GetStat(stat);
 	}
 }

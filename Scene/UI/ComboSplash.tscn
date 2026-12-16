@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://d2bk1yjpqpn57" path="res://Script/UI/ComboSplash.cs" id="1_script"]
 [ext_resource type="Resource" uid="uid://dmcqxotm3mqde" path="res://Data/Band/BandLook.tres" id="2_look"]
-[ext_resource type="Texture2D" uid="uid://2o445qwc614a" path="res://Art/Sprites/Musician/Splash/SP_splash_placeholder.png" id="3_splash"]
+[ext_resource type="Texture2D" uid="uid://74afba6a5h7t" path="res://Art/Sprites/Musician/Splash/SP_splash_guitarist.png" id="3_splash"]
+[ext_resource type="Texture2D" uid="uid://po5sn8tewpou" path="res://Art/Sprites/Musician/Splash/SP_splash_bg_guitarist.png" id="4_bg"]
 
 [sub_resource type="Animation" id="Animation_reset"]
 resource_name = "RESET"
@@ -41,7 +42,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-1500, -470)]
+"values": [Vector2(-612, -470)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -54,30 +55,6 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.0]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Burst/StarA:visible")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Burst/StarB:visible")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_leave"]
@@ -130,7 +107,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0.2),
 "transitions": PackedFloat32Array(1),
 "update": 2,
-"values": [Vector2(-480, -470)]
+"values": [Vector2(408, -470)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -194,7 +171,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.08, 0.23, 0.32, 1.8, 1.98),
 "transitions": PackedFloat32Array(1, 0.4, 1, 1, 2, 1),
 "update": 0,
-"values": [Vector2(-580, -470), Vector2(-580, -470), Vector2(-1560, -470), Vector2(-1500, -470), Vector2(-1500, -470), Vector2(-480, -470)]
+"values": [Vector2(308, -470), Vector2(308, -470), Vector2(-672, -470), Vector2(-612, -470), Vector2(-612, -470), Vector2(408, -470)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -208,30 +185,6 @@ tracks/4/keys = {
 "update": 0,
 "values": [0.0, 0.0, 0.035, 0.0, -0.035, 0.0, 0.035, 0.0, -0.035, 0.0]
 }
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Burst/StarA:visible")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.32, 0.69, 1.06, 1.43),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 1,
-"values": [true, false, true, false, true]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Burst/StarB:visible")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.32, 0.69, 1.06, 1.43),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 1,
-"values": [false, true, false, true, false]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_splash"]
 _data = {
@@ -240,7 +193,7 @@ _data = {
 &"show": SubResource("Animation_show")
 }
 
-[node name="ComboSplash" type="Control" unique_id=1136999444 node_paths=PackedStringArray("Portrait", "StarBorders", "Animations", "Cooldown")]
+[node name="ComboSplash" type="Control" unique_id=1136999444 node_paths=PackedStringArray("Portrait", "Background", "Animations", "Cooldown")]
 visible = false
 clip_contents = true
 layout_mode = 3
@@ -251,44 +204,29 @@ mouse_filter = 2
 script = ExtResource("1_script")
 Look = ExtResource("2_look")
 Portrait = NodePath("Burst/Portrait")
-StarBorders = [NodePath("Burst/StarA/Border"), NodePath("Burst/StarB/Border")]
+Background = NodePath("Burst/Background")
 Animations = NodePath("Animations")
 Cooldown = NodePath("Cooldown")
 
 [node name="Burst" type="Node2D" parent="." unique_id=1245308202]
 position = Vector2(1500, 470)
 
-[node name="StarA" type="Node2D" parent="Burst" unique_id=1447255832]
-
-[node name="Border" type="Polygon2D" parent="Burst/StarA" unique_id=162659790]
-color = Color(1, 0.11, 0.17, 1)
-antialiased = true
-polygon = PackedVector2Array(651, -5, 377, 114, 574, 340, 280, 238, 321, 528, 148, 358, 80, 655, -50, 420, -246, 680, -222, 329, -442, 420, -330, 174, -656, 137, -388, 19, -527, -162, -346, -182, -415, -355, -211, -320, -176, -536, -51, -383, 56, -639, 142, -343, 304, -492, 287, -244, 507, -307, 390, -120)
-
-[node name="Fill" type="Polygon2D" parent="Burst/StarA" unique_id=1542234657]
-color = Color(1, 0.89411765, 0.8627451, 1)
-antialiased = true
-polygon = PackedVector2Array(581, -4, 336, 102, 513, 303, 250, 212, 286, 471, 132, 320, 71, 585, -44, 375, -220, 607, -198, 294, -395, 375, -294, 155, -585, 123, -347, 17, -471, -144, -309, -163, -370, -317, -189, -285, -157, -478, -46, -342, 50, -570, 127, -306, 272, -439, 257, -217, 452, -274, 348, -108)
-
-[node name="StarB" type="Node2D" parent="Burst" unique_id=2111473879]
-visible = false
-
-[node name="Border" type="Polygon2D" parent="Burst/StarB" unique_id=1123346877]
-color = Color(1, 0.11, 0.17, 1)
-antialiased = true
-polygon = PackedVector2Array(635, -5, 350, 80, 587, 328, 283, 282, 317, 531, 124, 347, 64, 728, -42, 407, -191, 613, -247, 343, -396, 396, -309, 187, -671, 200, -354, 14, -527, -161, -320, -176, -491, -454, -227, -313, -263, -650, -63, -390, 53, -720, 129, -353, 324, -487, 303, -266, 469, -282, 394, -118)
-
-[node name="Fill" type="Polygon2D" parent="Burst/StarB" unique_id=958496207]
-color = Color(1, 0.89411765, 0.8627451, 1)
-antialiased = true
-polygon = PackedVector2Array(567, -5, 312, 71, 524, 293, 253, 252, 283, 474, 110, 310, 57, 650, -38, 363, -171, 547, -220, 306, -354, 354, -276, 167, -599, 179, -316, 12, -470, -144, -286, -157, -439, -405, -203, -279, -235, -580, -57, -348, 48, -643, 115, -315, 289, -435, 271, -237, 419, -252, 352, -105)
-
-[node name="Portrait" type="TextureRect" parent="Burst" unique_id=1737552582]
-offset_left = -1500.0
+[node name="Background" type="TextureRect" parent="Burst" unique_id=1846203975]
+offset_left = -612.0
 offset_top = -470.0
 offset_right = 420.0
-offset_bottom = 610.0
-pivot_offset = Vector2(1500, 470)
+offset_bottom = 469.0
+mouse_filter = 2
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Portrait" type="TextureRect" parent="Burst" unique_id=1737552582]
+offset_left = -612.0
+offset_top = -470.0
+offset_right = 420.0
+offset_bottom = 469.0
+pivot_offset = Vector2(612, 470)
 mouse_filter = 2
 texture = ExtResource("3_splash")
 expand_mode = 1

@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cch1fvao5yqxi"]
 
 [ext_resource type="Script" uid="uid://b5wledyaskckd" path="res://Script/UI/MusicianButton.cs" id="1_button"]
 [ext_resource type="PackedScene" uid="uid://domml4xomj1j" path="res://Scene/UI/XpBar.tscn" id="2_xpbar"]
@@ -24,6 +24,7 @@ script = ExtResource("1_button")
 XpBar = NodePath("XpBar")
 
 [node name="XpBar" parent="." instance=ExtResource("2_xpbar")]
+z_index = 1
 offset_left = 44.0
 offset_top = 335.0
 offset_right = 215.0
