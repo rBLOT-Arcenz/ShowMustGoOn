@@ -51,12 +51,7 @@ public partial class MusicianButton : TextureButton
 
 	private void OnPressed()
 	{
-		if (GameEvents.Instance == null)
-		{
-			return;
-		}
-
-		GameEvents.Instance.EmitInstrumentSelected(Instrument);
+		GameEvents.Instance?.EmitInstrumentSelected(Instrument);
 	}
 
 	private void OnInstrumentChanged(Instruments instrument)
@@ -88,21 +83,7 @@ public partial class MusicianButton : TextureButton
 
 	private void ApplyState()
 	{
+		Visible = _isUnlocked;
 		Disabled = !_isUnlocked || _isSelected;
-
-		if (!_isUnlocked)
-		{
-			SetVisible(false);
-			return;
-		}
-		else if (_isSelected)
-		{
-			//Selected
-		}
-		else
-		{
-			//Available;
-		}
-		SetVisible(true);
 	}
 }

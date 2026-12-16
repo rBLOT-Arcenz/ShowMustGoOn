@@ -5,53 +5,33 @@
 
 [sub_resource type="Resource" id="Resource_lvl01"]
 script = ExtResource("1_level")
-Cost = 100.0
+Cost = 6000.0
 Multiplier = 4.0
 
 [sub_resource type="Resource" id="Resource_lvl02"]
 script = ExtResource("1_level")
-Cost = 300.0
+Cost = 12000.0
 Multiplier = 6.0
 
 [sub_resource type="Resource" id="Resource_lvl03"]
 script = ExtResource("1_level")
-Cost = 900.0
+Cost = 24000.0
 Multiplier = 8.0
 
 [sub_resource type="Resource" id="Resource_lvl04"]
 script = ExtResource("1_level")
-Cost = 2700.0
+Cost = 48000.0
 Multiplier = 10.0
 
 [sub_resource type="Resource" id="Resource_lvl05"]
 script = ExtResource("1_level")
-Cost = 8100.0
+Cost = 98000.0
 Multiplier = 12.0
 
 [sub_resource type="Resource" id="Resource_lvl06"]
 script = ExtResource("1_level")
-Cost = 24300.0
+Cost = 196000.0
 Multiplier = 14.0
-
-[sub_resource type="Resource" id="Resource_lvl07"]
-script = ExtResource("1_level")
-Cost = 72900.0
-Multiplier = 16.0
-
-[sub_resource type="Resource" id="Resource_lvl08"]
-script = ExtResource("1_level")
-Cost = 218700.0
-Multiplier = 18.0
-
-[sub_resource type="Resource" id="Resource_lvl09"]
-script = ExtResource("1_level")
-Cost = 656100.0
-Multiplier = 20.0
-
-[sub_resource type="Resource" id="Resource_lvl10"]
-script = ExtResource("1_level")
-Cost = 1968300.0
-Multiplier = 22.0
 
 [resource]
 script = ExtResource("2_upgrade")
@@ -59,4 +39,4 @@ DisplayName = "Perfect"
 Description = "Les notes Perfect attirent encore plus de public."
 Target = 3
 BaseMultiplier = 2.0
-Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03"), SubResource("Resource_lvl04"), SubResource("Resource_lvl05"), SubResource("Resource_lvl06"), SubResource("Resource_lvl07"), SubResource("Resource_lvl08"), SubResource("Resource_lvl09"), SubResource("Resource_lvl10")])
+Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03"), SubResource("Resource_lvl04"), SubResource("Resource_lvl05"), SubResource("Resource_lvl06")])

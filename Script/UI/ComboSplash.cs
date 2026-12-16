@@ -9,7 +9,7 @@ public partial class ComboSplash : Control
 {
 	[Export] public BandLook Look { get; private set; }
 	[Export] public TextureRect Portrait { get; private set; }
-	[Export] public Godot.Collections.Array<Polygon2D> StarBorders { get; private set; } = new();
+	[Export] public TextureRect Background { get; private set; }
 	[Export] public AnimationPlayer Animations { get; private set; }
 	[Export] public Timer Cooldown { get; private set; }
 
@@ -79,10 +79,7 @@ public partial class ComboSplash : Control
 		}
 
 		Portrait.Texture = musician.Splash;
-		foreach (Polygon2D border in StarBorders)
-		{
-			border.Color = musician.Color;
-		}
+		Background.Texture = musician.SplashBackground;
 
 		Cooldown.Start();
 		Animations.Stop();

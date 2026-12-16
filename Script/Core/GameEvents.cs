@@ -33,6 +33,9 @@ public partial class GameEvents : Node
 	public delegate void SpectatorsChangedEventHandler(float spectators);
 
 	[Signal]
+	public delegate void SpectatorsGainedEventHandler(GainSource source, float amount);
+
+	[Signal]
 	public delegate void InstrumentSelectedEventHandler(Instruments instrument);
 
 	[Signal]
@@ -51,7 +54,13 @@ public partial class GameEvents : Node
 	public delegate void MusicChangedEventHandler(int music);
 
 	[Signal]
+	public delegate void ConcertStartedEventHandler();
+
+	[Signal]
 	public delegate void MusicTransitionStartedEventHandler();
+
+	[Signal]
+	public delegate void CrowdLevelChangedEventHandler(int level, int maxLevel);
 
 	public override void _EnterTree()
 	{
@@ -104,6 +113,11 @@ public partial class GameEvents : Node
 		EmitSignal(SignalName.SpectatorsChanged, spectators);
 	}
 
+	public void EmitSpectatorsGained(GainSource source, float amount)
+	{
+		EmitSignal(SignalName.SpectatorsGained, Variant.From(source), amount);
+	}
+
 	public void EmitInstrumentSelected(Instruments instrument)
 	{
 		EmitSignal(SignalName.InstrumentSelected, Variant.From(instrument));
@@ -134,8 +148,18 @@ public partial class GameEvents : Node
 		EmitSignal(SignalName.MusicChanged, music);
 	}
 
+	public void EmitConcertStarted()
+	{
+		EmitSignal(SignalName.ConcertStarted);
+	}
+
 	public void EmitMusicTransitionStarted()
 	{
 		EmitSignal(SignalName.MusicTransitionStarted);
+	}
+
+	public void EmitCrowdLevelChanged(int level, int maxLevel)
+	{
+		EmitSignal(SignalName.CrowdLevelChanged, level, maxLevel);
 	}
 }

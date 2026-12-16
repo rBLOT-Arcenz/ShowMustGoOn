@@ -15,14 +15,14 @@ public partial class Money : Node
 	{
 		if (Tuning == null)
 		{
-			GD.PushError("Tuning is null, creating one...");
+			GD.PushError("Money: Tuning is null, creating one...");
 			Tuning = new EconomyTuning();
 		}
 
-		_balance = new Stat(0f, 0f, Tuning.MaxMoney);
+		_balance = new Stat(Tuning.StartingMoney, 0f, Tuning.MaxMoney);
 		if (Fame == null)
 		{
-			GD.PushError("Fame is null");
+			GD.PushError("Money: Fame is null, there will be no income");
 		}
 	}
 

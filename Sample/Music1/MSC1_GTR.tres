@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_dwcq4")
 duration = 24.0
-notesTimings = PackedFloat32Array(0, 3.03, 5.27, 6.01, 8.28, 9.04, 11.26, 12, 14.23, 15.03, 17.27, 18.01, 20.25, 21.04, 23.27)
+notesTimings = PackedFloat32Array(0, 3.03, 5.27, 6.01, 9.04, 11.26, 12, 15.03, 17.27, 18.01, 21.04, 23.27)
 metadata/_custom_type_script = "uid://cc7n1slbb0ha3"

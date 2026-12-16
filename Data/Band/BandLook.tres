@@ -3,39 +3,49 @@
 [ext_resource type="Script" uid="uid://01ploou0hsyp" path="res://Script/Band/BandLook.cs" id="1_look"]
 [ext_resource type="Texture2D" uid="uid://bapifxpj8ptrv" path="res://Art/UI/Musician/Icons/UI_Icon_Guitar.png" id="2_jg8vw"]
 [ext_resource type="Script" uid="uid://biv586gb6hbmu" path="res://Script/Band/MusicianLook.cs" id="2_musician"]
-[ext_resource type="Texture2D" uid="uid://2o445qwc614a" path="res://Art/Sprites/Musician/Splash/SP_splash_placeholder.png" id="3_splash"]
 [ext_resource type="Texture2D" uid="uid://c1cqutc60msod" path="res://Art/UI/Musician/Icons/UI_Icon_Drum.png" id="4_chxqf"]
 [ext_resource type="Texture2D" uid="uid://6rxp8ylp520s" path="res://Art/UI/Musician/Icons/UI_Icon_Bass.png" id="6_xfe0d"]
 [ext_resource type="Texture2D" uid="uid://dagqh8bb7vreo" path="res://Art/UI/Musician/Icons/UI_Icon_Synthe.png" id="7_vexex"]
-[ext_resource type="Texture2D" uid="uid://dix23481wljpw" path="res://Art/Sprites/Musician/Splash/SP_splash_bassist.png" id="8_splash_bass"]
+[ext_resource type="Texture2D" uid="uid://74afba6a5h7t" path="res://Art/Sprites/Musician/Splash/SP_splash_guitarist.png" id="8_splash_guitarist"]
+[ext_resource type="Texture2D" uid="uid://po5sn8tewpou" path="res://Art/Sprites/Musician/Splash/SP_splash_bg_guitarist.png" id="12_bg_guitarist"]
+[ext_resource type="Texture2D" uid="uid://cewyfg0l1puvi" path="res://Art/Sprites/Musician/Splash/SP_splash_drum.png" id="9_splash_drum"]
+[ext_resource type="Texture2D" uid="uid://cshtwbk6amjou" path="res://Art/Sprites/Musician/Splash/SP_splash_bg_drum.png" id="13_bg_drum"]
+[ext_resource type="Texture2D" uid="uid://dix23481wljpw" path="res://Art/Sprites/Musician/Splash/SP_splash_bassist.png" id="10_splash_bassist"]
+[ext_resource type="Texture2D" uid="uid://di5wnjas3432g" path="res://Art/Sprites/Musician/Splash/SP_splash_bg_bassist.png" id="14_bg_bassist"]
+[ext_resource type="Texture2D" uid="uid://gohenae6xh7b" path="res://Art/Sprites/Musician/Splash/SP_splash_synthe.png" id="11_splash_synthe"]
+[ext_resource type="Texture2D" uid="uid://dixtts8cernph" path="res://Art/Sprites/Musician/Splash/SP_splash_bg_synthe.png" id="15_bg_synthe"]
 
 [sub_resource type="Resource" id="Resource_Guitar"]
 script = ExtResource("2_musician")
 DisplayName = "GUITARE ELECTRIQUE"
 Color = Color(1, 0.11, 0.17, 1)
 Icon = ExtResource("2_jg8vw")
-Splash = ExtResource("3_splash")
+Splash = ExtResource("8_splash_guitarist")
+SplashBackground = ExtResource("12_bg_guitarist")
 
 [sub_resource type="Resource" id="Resource_Drums"]
 script = ExtResource("2_musician")
 DisplayName = "BATTERIE"
 Color = Color(0.9372549, 0.90588236, 0.12156863, 1)
 Icon = ExtResource("4_chxqf")
-Splash = ExtResource("8_splash_bass")
+Splash = ExtResource("9_splash_drum")
+SplashBackground = ExtResource("13_bg_drum")
 
 [sub_resource type="Resource" id="Resource_Bass"]
 script = ExtResource("2_musician")
 DisplayName = "BASSE ELECTRIQUE"
 Color = Color(0.64, 0.4, 1, 1)
 Icon = ExtResource("6_xfe0d")
-Splash = ExtResource("8_splash_bass")
+Splash = ExtResource("10_splash_bassist")
+SplashBackground = ExtResource("14_bg_bassist")
 
 [sub_resource type="Resource" id="Resource_Synth"]
 script = ExtResource("2_musician")
 DisplayName = "SYNTHETISEUR RETRO"
 Color = Color(0.16, 1, 0.28, 1)
 Icon = ExtResource("7_vexex")
-Splash = ExtResource("3_splash")
+Splash = ExtResource("11_splash_synthe")
+SplashBackground = ExtResource("15_bg_synthe")
 
 [resource]
 script = ExtResource("1_look")
