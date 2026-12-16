@@ -3,8 +3,13 @@
 [ext_resource type="FmodBank" uid="uid://b78d1n8o83cg8" path="res://banks/Desktop/Master.strings.bank" id="1_f58fe"]
 [ext_resource type="Script" uid="uid://bk2wgcpq3bqvv" path="res://FmodManager.gd" id="1_p7yxd"]
 [ext_resource type="FmodBank" uid="uid://cmddxojbehrdl" path="res://banks/Desktop/Master.bank" id="2_p7yxd"]
+[ext_resource type="Resource" uid="uid://chtbpsx4ghmo5" path="res://Data/Upgrades/FirstConcert.tres" id="3_opening"]
+[ext_resource type="Resource" uid="uid://7xxogxj7yhwo" path="res://Data/Upgrades/Fame.tres" id="4_fame"]
+[ext_resource type="Resource" uid="uid://btkepwaw3pnv6" path="res://Data/Upgrades/Perfect.tres" id="5_perfect"]
+[ext_resource type="Resource" uid="uid://bho2meiutt1ke" path="res://Data/Upgrades/Musicians.tres" id="6_musicians"]
+[ext_resource type="Resource" uid="uid://bwbvki430d7r" path="res://Data/Upgrades/Musics.tres" id="7_musics"]
 
-[node name="FmodManager" type="Node2D" unique_id=477925380 node_paths=PackedStringArray("musicPlayerFmodEmitter", "competenceUnlockable", "crowdFmodEmitter", "selectDrummer", "selectSynth", "selectBassist", "selectGuitarist", "clickCompetence", "hoverCompetence", "comboBassist", "comboSynth", "comboGuitarist", "comboDrummer")]
+[node name="FmodManager" type="Node2D" unique_id=477925380 node_paths=PackedStringArray("musicPlayerFmodEmitter", "competenceUnlockable", "crowdFmodEmitter", "selectDrummer", "selectSynth", "selectBassist", "selectGuitarist", "clickCompetence", "hoverCompetence", "comboBassist", "comboSynth", "comboGuitarist", "comboDrummer", "openingConcert", "fameUnlockable", "perfectUnlockable", "musiciansUnlockable", "musicsUnlockable")]
 script = ExtResource("1_p7yxd")
 musicPlayerFmodEmitter = NodePath("MusicEmitter")
 competenceUnlockable = NodePath("CompetenceUnlockable")
@@ -19,6 +24,16 @@ comboBassist = NodePath("ComboBassist")
 comboSynth = NodePath("ComboSynth")
 comboGuitarist = NodePath("ComboGuitarist")
 comboDrummer = NodePath("ComboDrummer")
+openingUpgrade = ExtResource("3_opening")
+fameUpgrade = ExtResource("4_fame")
+perfectUpgrade = ExtResource("5_perfect")
+musiciansUpgrade = ExtResource("6_musicians")
+musicsUpgrade = ExtResource("7_musics")
+openingConcert = NodePath("OpeningConcert")
+fameUnlockable = NodePath("FameUnlockable")
+perfectUnlockable = NodePath("PerfectUnlockable")
+musiciansUnlockable = NodePath("MusiciansUnlockable")
+musicsUnlockable = NodePath("MusicsUnlockable")
 
 [node name="FmodListener2D" type="FmodListener2D" parent="." unique_id=1635994401]
 
@@ -76,4 +91,23 @@ parameters/Music = 0.0
 
 [node name="ComboDrummer" type="FmodEventEmitter2D" parent="." unique_id=1705245454]
 event = Vector4i(-1774847238, 1171016175, 598826119, -1444710957)
+parameters/Music = 0.0
+
+[node name="OpeningConcert" type="FmodEventEmitter2D" parent="." unique_id=1847203561]
+event = Vector4i(203517392, 1099209889, 648152506, 1003349702)
+
+[node name="FameUnlockable" type="FmodEventEmitter2D" parent="." unique_id=1293847562]
+event = Vector4i(334793381, 1177781671, -1092235888, -1553862588)
+parameters/Music = 0.0
+
+[node name="PerfectUnlockable" type="FmodEventEmitter2D" parent="." unique_id=1675920348]
+event = Vector4i(334793381, 1177781671, -1092235888, -1553862588)
+parameters/Music = 0.0
+
+[node name="MusiciansUnlockable" type="FmodEventEmitter2D" parent="." unique_id=1408273915]
+event = Vector4i(334793381, 1177781671, -1092235888, -1553862588)
+parameters/Music = 0.0
+
+[node name="MusicsUnlockable" type="FmodEventEmitter2D" parent="." unique_id=1762039481]
+event = Vector4i(334793381, 1177781671, -1092235888, -1553862588)
 parameters/Music = 0.0

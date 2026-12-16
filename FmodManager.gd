@@ -16,8 +16,19 @@ extends Node2D
 @export var comboSynth : FmodEventEmitter2D
 @export var comboGuitarist : FmodEventEmitter2D
 @export var comboDrummer : FmodEventEmitter2D
+@export var openingUpgrade : Resource
+@export var fameUpgrade : Resource
+@export var perfectUpgrade : Resource
+@export var musiciansUpgrade : Resource
+@export var musicsUpgrade : Resource
+@export var openingConcert : FmodEventEmitter2D
+@export var fameUnlockable : FmodEventEmitter2D
+@export var perfectUnlockable : FmodEventEmitter2D
+@export var musiciansUnlockable : FmodEventEmitter2D
+@export var musicsUnlockable : FmodEventEmitter2D
 
 var lastCrowdness : int = 0
+var alreadyAffordable : Array[Resource] = []
 
 func _ready() -> void :
 	GameEvents.SpectatorsChanged.connect(OnSpectatorsChanged)
@@ -61,14 +72,31 @@ func OnComboSplashShown(instrument: int) -> void :
 func OnInstrumentUnlocked(instrument: int) -> void :
 	ChangeUnlockInstrumentLevel(instrument)
 
-func OnUpgradePurchased(_upgrade: Resource, _level: int) -> void :
-	ClickCompetence()
+func OnUpgradePurchased(upgrade: Resource, _level: int) -> void :
+	if upgrade == openingUpgrade :
+		openingConcert.start()
+	else :
+		ClickCompetence()
 
 func OnUpgradeHovered(_upgrade: Resource) -> void :
 	HoverCompetence()
 
-func OnUpgradeAffordable(_upgrade: Resource) -> void :
-	UnlockableCompetence()
+func OnUpgradeAffordable(upgrade: Resource) -> void :
+	if alreadyAffordable.has(upgrade) :
+		UnlockableCompetence()
+		return
+	alreadyAffordable.append(upgrade)
+
+	if upgrade == fameUpgrade :
+		fameUnlockable.start()
+	elif upgrade == perfectUpgrade :
+		perfectUnlockable.start()
+	elif upgrade == musiciansUpgrade :
+		musiciansUnlockable.start()
+	elif upgrade == musicsUpgrade :
+		musicsUnlockable.start()
+	else :
+		UnlockableCompetence()
 
 func PlayPerfectSound() -> void :
 	musicPlayerFmodEmitter.set_parameter("Synchronicity", 1)
