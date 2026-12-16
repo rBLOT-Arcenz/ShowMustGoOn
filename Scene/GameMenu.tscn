@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://dcvj5c32jhbxk" path="res://Script/UI/credits.gd" id="7_pvmhy"]
 [ext_resource type="FontFile" uid="uid://v1qdgmxlfp4f" path="res://Art/UI/GameMenu/Phonk Regular DEMO.otf" id="7_qaly5"]
 [ext_resource type="Script" uid="uid://86g3wtotbcic" path="res://Script/UI/settings.gd" id="10_yvn6i"]
+[ext_resource type="Texture2D" uid="uid://bdv1gd4q07do2" path="res://Art/UI/GameMenu/note.png" id="11_p4bfs"]
+[ext_resource type="Script" uid="uid://dkn18sjnkqp1j" path="res://Script/UI/ButtonSound.cs" id="20_btnsound"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvmhy"]
 content_margin_left = 0.0
@@ -237,8 +239,11 @@ theme_override_fonts/font = ExtResource("7_qaly5")
 theme_override_font_sizes/font_size = 35
 text = "CLOSE"
 
+[node name="ButtonSound" type="Node" parent="CanvasLayer/Credits/Button" unique_id=1754480812 node_paths=PackedStringArray("Button")]
+script = ExtResource("20_btnsound")
+Button = NodePath("..")
+
 [node name="Settings" type="Panel" parent="CanvasLayer" unique_id=1528889552]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -281,6 +286,10 @@ theme_override_fonts/font = ExtResource("7_qaly5")
 theme_override_font_sizes/font_size = 35
 text = "CLOSE"
 
+[node name="ButtonSound" type="Node" parent="CanvasLayer/Settings/Button" unique_id=1754480813 node_paths=PackedStringArray("Button")]
+script = ExtResource("20_btnsound")
+Button = NodePath("..")
+
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Settings" unique_id=1536765417]
 layout_mode = 1
 anchors_preset = 14
@@ -315,6 +324,10 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+theme_override_constants/center_grabber = 1
+theme_override_icons/grabber = ExtResource("11_p4bfs")
+theme_override_icons/grabber_highlight = ExtResource("11_p4bfs")
+theme_override_icons/grabber_disabled = ExtResource("11_p4bfs")
 theme_override_styles/slider = SubResource("StyleBoxFlat_yvn6i")
 max_value = 1.0
 step = 0.01
@@ -337,6 +350,10 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+theme_override_constants/center_grabber = 1
+theme_override_icons/grabber = ExtResource("11_p4bfs")
+theme_override_icons/grabber_highlight = ExtResource("11_p4bfs")
+theme_override_icons/grabber_disabled = ExtResource("11_p4bfs")
 theme_override_styles/slider = SubResource("StyleBoxFlat_p4bfs")
 max_value = 1.0
 step = 0.01
@@ -359,6 +376,10 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+theme_override_constants/center_grabber = 1
+theme_override_icons/grabber = ExtResource("11_p4bfs")
+theme_override_icons/grabber_highlight = ExtResource("11_p4bfs")
+theme_override_icons/grabber_disabled = ExtResource("11_p4bfs")
 theme_override_styles/slider = SubResource("StyleBoxFlat_16v1h")
 max_value = 1.0
 step = 0.01

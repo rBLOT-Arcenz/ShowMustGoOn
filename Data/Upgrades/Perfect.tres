@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bkf386tk7lhb4" path="res://Script/Upgrades/UpgradeLevel.cs" id="1_level"]
 [ext_resource type="Script" uid="uid://bi6j3qfhcfpow" path="res://Script/Upgrades/Upgrade.cs" id="2_upgrade"]
+[ext_resource type="Texture2D" uid="uid://dnr2genula8ft" path="res://Data/Upgrades/PublicIcon.tres" id="9_public"]
+[ext_resource type="Texture2D" uid="uid://oavcfvftiqcf" path="res://Art/UI/RythmBar/UI_Perfect_Icon.png" id="17_perfect"]
 
 [sub_resource type="Resource" id="Resource_lvl01"]
 script = ExtResource("1_level")
@@ -57,10 +59,41 @@ Cost = 307500.0
 Multiplier = 12.0
 metadata/_custom_type_script = "uid://bkf386tk7lhb4"
 
+[sub_resource type="Resource" id="Resource_qwx24"]
+script = ExtResource("1_level")
+Cost = 461000.0
+Multiplier = 13.0
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
+[sub_resource type="Resource" id="Resource_r38lq"]
+script = ExtResource("1_level")
+Cost = 692000.0
+Multiplier = 14.0
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
+[sub_resource type="Resource" id="Resource_1aefj"]
+script = ExtResource("1_level")
+Cost = 1038000.0
+Multiplier = 15.0
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
+[sub_resource type="Resource" id="Resource_6y53a"]
+script = ExtResource("1_level")
+Cost = 1557000.0
+Multiplier = 16.0
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
+[sub_resource type="Resource" id="Resource_elsco"]
+script = ExtResource("1_level")
+Cost = 2335000.0
+Multiplier = 17.0
+metadata/_custom_type_script = "uid://bkf386tk7lhb4"
+
 [resource]
 script = ExtResource("2_upgrade")
-DisplayName = "Perfect"
-Description = "Les notes Perfect attirent encore plus de public."
+DisplayName = "Aura"
+EffectIcon = ExtResource("9_public")
+EffectTriggerIcon = ExtResource("17_perfect")
 Target = 3
 BaseMultiplier = 2.0
-Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03"), SubResource("Resource_lvl04"), SubResource("Resource_lvl05"), SubResource("Resource_lvl06"), SubResource("Resource_x7upy"), SubResource("Resource_ky4hu"), SubResource("Resource_glquk"), SubResource("Resource_afty4")])
+Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03"), SubResource("Resource_lvl04"), SubResource("Resource_lvl05"), SubResource("Resource_lvl06"), SubResource("Resource_x7upy"), SubResource("Resource_ky4hu"), SubResource("Resource_glquk"), SubResource("Resource_afty4"), SubResource("Resource_qwx24"), SubResource("Resource_r38lq"), SubResource("Resource_1aefj"), SubResource("Resource_6y53a"), SubResource("Resource_elsco")])

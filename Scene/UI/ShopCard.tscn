@@ -13,10 +13,29 @@
 [ext_resource type="Script" uid="uid://cer5kx8m2v4j0" path="res://Script/UI/PurchaseHint.cs" id="11_hint"]
 [ext_resource type="Texture2D" uid="uid://bi1wwryydqkyy" path="res://Art/UI/Inputs/UI_Prompt_Click_Released.png" id="12_released"]
 [ext_resource type="Texture2D" uid="uid://5yspwtv0xrry" path="res://Art/UI/Inputs/UI_Prompt_Click_Pressed.png" id="13_pressed"]
+[ext_resource type="Script" uid="uid://cwxje5mix02o6" path="res://Script/UI/ShopCardEffect.cs" id="14_effect"]
+[ext_resource type="Texture2D" uid="uid://dnr2genula8ft" path="res://Data/Upgrades/PublicIcon.tres" id="15_public"]
+[ext_resource type="Texture2D" uid="uid://04ya5e1a15xk" path="res://Art/UI/Musician/UI_XP_Icon.png" id="16_xp"]
+[ext_resource type="Texture2D" uid="uid://mbrkprmqw0mf" path="res://Data/Upgrades/NoteIcon.tres" id="17_note"]
+[ext_resource type="Texture2D" uid="uid://cojuwdt2qcdc0" path="res://Art/UI/Shop/Upgrades/UI_Upgrade_Max_Border.png" id="18_border"]
+[ext_resource type="Texture2D" uid="uid://e7i2uuifdcag" path="res://Art/UI/Shop/Upgrades/UI_Upgrade_Max_Frame.png" id="19_maxframe"]
+[ext_resource type="Texture2D" uid="uid://bbq8xrk2ec8mh" path="res://Art/UI/Shop/Upgrades/UI_Upgrade_Max_Badge.png" id="20_badge"]
+[ext_resource type="Shader" uid="uid://da8gwdnlnmt60" path="res://Art/UI/Shop/Upgrades/FlatColor.gdshader" id="21_flat"]
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_card"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gray"]
 shader = ExtResource("2_gray")
+shader_parameter/saturation = 0.0
+shader_parameter/brightness = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_maxed"]
+shader = ExtResource("2_gray")
+shader_parameter/saturation = 1.0
+shader_parameter/brightness = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_maxedicon"]
+shader = ExtResource("21_flat")
+shader_parameter/color = Color(0.5623529, 0.54352945, 0.07294118, 1)
 
 [sub_resource type="Animation" id="Animation_t72ko"]
 length = 0.001
@@ -79,33 +98,6 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_ei0hm"]
-resource_name = "clear"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:offset_transform_scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
 }
 
 [sub_resource type="Animation" id="Animation_f12tl"]
@@ -221,7 +213,6 @@ tracks/1/keys = {
 _data = {
 &"RESET": SubResource("Animation_t72ko"),
 &"call": SubResource("Animation_call"),
-&"clear": SubResource("Animation_ei0hm"),
 &"hover": SubResource("Animation_f12tl"),
 &"scale": SubResource("Animation_majrk")
 }
@@ -239,7 +230,7 @@ content_margin_left = 12.0
 content_margin_right = 34.0
 bg_color = Color(0.0627451, 0.07058824, 0.08627451, 1)
 
-[node name="ShopCard" type="Button" unique_id=921589660 node_paths=PackedStringArray("IconRect", "TitleLabel", "EffectLabel", "DescriptionLabel", "CostLabel", "RankLabel", "Animations")]
+[node name="ShopCard" type="Button" unique_id=921589660 node_paths=PackedStringArray("IconRect", "TitleLabel", "Effect", "CostLabel", "RankLabel", "PriceItems", "MaxedItems", "Animations")]
 custom_minimum_size = Vector2(473, 100)
 offset_right = 473.0
 offset_bottom = 100.0
@@ -252,11 +243,14 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_card")
 script = ExtResource("1_lhiwn")
 IconRect = NodePath("IconRect")
 TitleLabel = NodePath("TitleLabel")
-EffectLabel = NodePath("EffectLabel")
-DescriptionLabel = NodePath("DescriptionLabel")
+Effect = NodePath("Effect")
 CostLabel = NodePath("CostBadge/CostLabel")
 RankLabel = NodePath("RankLabel")
 UnaffordableMaterial = SubResource("ShaderMaterial_gray")
+MaxedMaterial = SubResource("ShaderMaterial_maxed")
+MaxedIconMaterial = SubResource("ShaderMaterial_maxedicon")
+PriceItems = [NodePath("CostBadge"), NodePath("CashIcon"), NodePath("RankLabel"), NodePath("LevelUpIcon")]
+MaxedItems = [NodePath("MaxBorder"), NodePath("MaxFrame"), NodePath("MaxBadge")]
 Animations = NodePath("AnimationPlayer")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=987541001]
@@ -272,6 +266,17 @@ mouse_filter = 2
 texture = ExtResource("3_bg")
 expand_mode = 1
 
+[node name="MaxBorder" type="TextureRect" parent="." unique_id=1365399541]
+visible = false
+texture_filter = 4
+layout_mode = 0
+offset_top = -24.0
+offset_right = 487.0
+offset_bottom = 114.0
+mouse_filter = 2
+texture = ExtResource("18_border")
+expand_mode = 1
+
 [node name="IconFrame" type="TextureRect" parent="." unique_id=1365399526]
 use_parent_material = true
 layout_mode = 0
@@ -281,6 +286,18 @@ offset_right = 128.0
 offset_bottom = 127.0
 mouse_filter = 2
 texture = ExtResource("4_frame")
+expand_mode = 1
+
+[node name="MaxFrame" type="TextureRect" parent="." unique_id=1365399542]
+visible = false
+use_parent_material = true
+layout_mode = 0
+offset_left = -26.0
+offset_top = -27.0
+offset_right = 128.0
+offset_bottom = 127.0
+mouse_filter = 2
+texture = ExtResource("19_maxframe")
 expand_mode = 1
 
 [node name="Hover" type="Control" parent="." unique_id=1424432850]
@@ -333,12 +350,13 @@ texture = ExtResource("9_diamond")
 expand_mode = 1
 
 [node name="IconRect" type="TextureRect" parent="." unique_id=1441045076]
+texture_filter = 4
 use_parent_material = true
 layout_mode = 0
-offset_left = 11.0
-offset_top = 10.0
-offset_right = 91.0
-offset_bottom = 90.0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 97.0
+offset_bottom = 96.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
@@ -347,35 +365,72 @@ stretch_mode = 5
 use_parent_material = true
 layout_mode = 0
 offset_left = 142.0
-offset_top = -2.0
+offset_top = 10.0
 offset_right = 372.0
-offset_bottom = 37.0
+offset_bottom = 38.0
 theme_type_variation = &"CardTitle"
-text = "Lumieres"
+text = "Publicite"
 
-[node name="EffectLabel" type="Label" parent="." unique_id=709791045]
+[node name="Effect" type="HBoxContainer" parent="." unique_id=709791045 node_paths=PackedStringArray("MainLabel", "IconRect", "SecondIconRect", "SeparatorLabel", "TriggerIconRect")]
 use_parent_material = true
 layout_mode = 0
 offset_left = 142.0
-offset_top = 31.0
-offset_right = 372.0
-offset_bottom = 62.0
-theme_type_variation = &"CardEffect"
-text = "Public x2"
-
-[node name="DescriptionLabel" type="Label" parent="." unique_id=805815373]
-use_parent_material = true
-layout_mode = 0
-offset_left = 142.0
-offset_top = 60.0
+offset_top = 40.0
 offset_right = 462.0
-offset_bottom = 100.0
-theme_type_variation = &"CardDescription"
-theme_override_constants/line_spacing = 0
-text = "Description"
-autowrap_mode = 3
-text_overrun_behavior = 3
-max_lines_visible = 2
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+script = ExtResource("14_effect")
+MainLabel = NodePath("MainLabel")
+IconRect = NodePath("IconRect")
+SecondIconRect = NodePath("SecondIconRect")
+SeparatorLabel = NodePath("SeparatorLabel")
+TriggerIconRect = NodePath("TriggerIconRect")
+
+[node name="MainLabel" type="Label" parent="Effect" unique_id=805815373]
+use_parent_material = true
+layout_mode = 2
+theme_type_variation = &"CardEffect"
+text = "x1,2"
+
+[node name="IconRect" type="TextureRect" parent="Effect" unique_id=805815374]
+texture_filter = 4
+use_parent_material = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("15_public")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="SecondIconRect" type="TextureRect" parent="Effect" unique_id=805815376]
+texture_filter = 4
+use_parent_material = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("16_xp")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="SeparatorLabel" type="Label" parent="Effect" unique_id=805815375]
+use_parent_material = true
+layout_mode = 2
+theme_type_variation = &"CardEffect"
+text = "/"
+
+[node name="TriggerIconRect" type="TextureRect" parent="Effect" unique_id=805815377]
+texture_filter = 4
+use_parent_material = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("17_note")
+expand_mode = 3
+stretch_mode = 5
 
 [node name="RankLabel" type="Label" parent="." unique_id=1140272376]
 use_parent_material = true
@@ -435,10 +490,23 @@ mouse_filter = 2
 texture = ExtResource("6_cash")
 expand_mode = 1
 
+[node name="MaxBadge" type="TextureRect" parent="." unique_id=1365399543]
+visible = false
+texture_filter = 4
+layout_mode = 0
+offset_left = 378.0
+offset_top = -28.5
+offset_right = 478.0
+offset_bottom = 22.5
+rotation = -0.122173
+pivot_offset = Vector2(50, 25.5)
+mouse_filter = 2
+texture = ExtResource("20_badge")
+expand_mode = 1
+
 [node name="ClickPrompt" parent="." unique_id=1365399530 instance=ExtResource("10_prompt")]
-position = Vector2(558, 48)
-rotation = -0.14
-scale = Vector2(1.18, 1.18)
+position = Vector2(558, 44)
+scale = Vector2(0.85, 0.85)
 ReleasedTexture = ExtResource("12_released")
 PressedTexture = ExtResource("13_pressed")
 

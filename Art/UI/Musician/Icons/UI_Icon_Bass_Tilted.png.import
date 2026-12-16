@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3vqenuxlt0c"
-path="res://.godot/imported/UI_ProgressBar_background_Yellow.png-0b5b7340f24fc662b30438ab281365a1.ctex"
+uid="uid://bdmc2d2uy82ev"
+path="res://.godot/imported/UI_Icon_Bass_Tilted.png-a57438472b698a18552a41e537bde998.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/UI/ProgressBar/UI_ProgressBar_background_Yellow.png"
-dest_files=["res://.godot/imported/UI_ProgressBar_background_Yellow.png-0b5b7340f24fc662b30438ab281365a1.ctex"]
+source_file="res://Art/UI/Musician/Icons/UI_Icon_Bass_Tilted.png"
+dest_files=["res://.godot/imported/UI_Icon_Bass_Tilted.png-a57438472b698a18552a41e537bde998.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

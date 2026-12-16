@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://dnr2genula8ft"]
+
+[ext_resource type="Texture2D" uid="uid://dhsjf537u4ym4" path="res://Art/UI/Shop/Counters/UI_Public_Icon.png" id="1_public"]
+
+[resource]
+atlas = ExtResource("1_public")
+region = Rect2(18, 21, 73, 59)
+margin = Rect2(0, 8, 0, 16)

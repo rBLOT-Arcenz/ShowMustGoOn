@@ -24,9 +24,6 @@ public partial class GameEvents : Node
 	public delegate void ComboSplashShownEventHandler(Instruments instrument);
 
 	[Signal]
-	public delegate void ComboSplashHiddenEventHandler();
-
-	[Signal]
 	public delegate void UpgradePurchasedEventHandler(Upgrade upgrade, int level);
 
 	[Signal]
@@ -45,6 +42,9 @@ public partial class GameEvents : Node
 	public delegate void MultiplierAppliedEventHandler(UpgradeStat stat, float multiplier);
 
 	[Signal]
+	public delegate void InstrumentHoveredEventHandler(Instruments instrument);
+
+	[Signal]
 	public delegate void InstrumentSelectedEventHandler(Instruments instrument);
 
 	[Signal]
@@ -60,6 +60,9 @@ public partial class GameEvents : Node
 	public delegate void MusicianXpChangedEventHandler(Instruments instrument, int level, int xpInLevel, int xpToNextLevel);
 
 	[Signal]
+	public delegate void MusicianXpGainedEventHandler(Instruments instrument, int amount);
+
+	[Signal]
 	public delegate void MusicChangedEventHandler(int music);
 
 	[Signal]
@@ -73,6 +76,12 @@ public partial class GameEvents : Node
 
 	[Signal]
 	public delegate void ShowEndedEventHandler();
+
+	[Signal]
+	public delegate void MenuButtonHoveredEventHandler();
+
+	[Signal]
+	public delegate void MenuButtonPressedEventHandler();
 
 	public override void _EnterTree()
 	{
@@ -110,11 +119,6 @@ public partial class GameEvents : Node
 		EmitSignal(SignalName.ComboSplashShown, Variant.From(instrument));
 	}
 
-	public void EmitComboSplashHidden()
-	{
-		EmitSignal(SignalName.ComboSplashHidden);
-	}
-
 	public void EmitUpgradePurchased(Upgrade upgrade, int level)
 	{
 		EmitSignal(SignalName.UpgradePurchased, upgrade, level);
@@ -145,6 +149,11 @@ public partial class GameEvents : Node
 		EmitSignal(SignalName.MultiplierApplied, Variant.From(stat), multiplier);
 	}
 
+	public void EmitInstrumentHovered(Instruments instrument)
+	{
+		EmitSignal(SignalName.InstrumentHovered, Variant.From(instrument));
+	}
+
 	public void EmitInstrumentSelected(Instruments instrument)
 	{
 		EmitSignal(SignalName.InstrumentSelected, Variant.From(instrument));
@@ -170,6 +179,11 @@ public partial class GameEvents : Node
 		EmitSignal(SignalName.MusicianXpChanged, Variant.From(instrument), level, xpInLevel, xpToNextLevel);
 	}
 
+	public void EmitMusicianXpGained(Instruments instrument, int amount)
+	{
+		EmitSignal(SignalName.MusicianXpGained, Variant.From(instrument), amount);
+	}
+
 	public void EmitMusicChanged(int music)
 	{
 		EmitSignal(SignalName.MusicChanged, music);
@@ -188,6 +202,16 @@ public partial class GameEvents : Node
 	public void EmitCrowdLevelChanged(int level, int maxLevel)
 	{
 		EmitSignal(SignalName.CrowdLevelChanged, level, maxLevel);
+	}
+
+	public void EmitMenuButtonHovered()
+	{
+		EmitSignal(SignalName.MenuButtonHovered);
+	}
+
+	public void EmitMenuButtonPressed()
+	{
+		EmitSignal(SignalName.MenuButtonPressed);
 	}
 
 	public void EmitShowEnded()

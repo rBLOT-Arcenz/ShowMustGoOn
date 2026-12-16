@@ -254,14 +254,15 @@ PressedSprite = NodePath("Key/Pressed")
 Animations = NodePath("Animations")
 
 [node name="Key" type="Node2D" parent="."]
+texture_filter = 4
 
 [node name="Released" type="Sprite2D" parent="Key"]
-scale = Vector2(0.19, 0.19)
+scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_released")
 
 [node name="Pressed" type="Sprite2D" parent="Key"]
 visible = false
-scale = Vector2(0.19, 0.19)
+scale = Vector2(0.2, 0.2)
 texture = ExtResource("3_pressed")
 
 [node name="Animations" type="AnimationPlayer" parent="."]

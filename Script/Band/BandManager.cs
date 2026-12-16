@@ -198,11 +198,18 @@ public partial class BandManager : Node
 			return;
 		}
 
-		int lastLevel = progress.Level;
+		if (progress.Level == progress.MaxLevel)
+		{
+			return;
+		}
 
-		progress.AddXp(GetXpGain(judgement, comboMultiplier));
+		int lastLevel = progress.Level;
+		int gain = GetXpGain(judgement, comboMultiplier);
+
+		progress.AddXp(gain);
 
 		EmitXpChanged(musician);
+		GameEvents.Instance?.EmitMusicianXpGained(musician, gain);
 
 		if (progress.Level != lastLevel)
 		{

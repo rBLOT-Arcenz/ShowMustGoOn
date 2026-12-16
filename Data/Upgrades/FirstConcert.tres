@@ -9,8 +9,7 @@ Cost = 100.0
 
 [resource]
 script = ExtResource("2_upgrade")
-DisplayName = "Showtime"
-Description = "Une guitariste monte sur scène."
+DisplayName = "En piste"
 EffectText = "Premier concert"
 HasPurchaseHint = true
 Levels = Array[ExtResource("1_level")]([SubResource("Resource_lvl01")])
