@@ -92,7 +92,6 @@ metadata/_custom_type_script = "uid://bkf386tk7lhb4"
 [resource]
 script = ExtResource("2_upgrade")
 DisplayName = "Aura"
-Description = "Les notes Perfect attirent encore plus de public."
 EffectIcon = ExtResource("9_public")
 EffectTriggerIcon = ExtResource("17_perfect")
 Target = 3

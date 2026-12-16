@@ -23,6 +23,10 @@ public partial class ShopCard : Button
 	[Export] public Label RankLabel { get; private set; }
 
 	[Export] public Material UnaffordableMaterial { get; private set; }
+	[Export] public Material MaxedMaterial { get; private set; }
+	[Export] public Material MaxedIconMaterial { get; private set; }
+	[Export] public Godot.Collections.Array<CanvasItem> PriceItems { get; private set; } = new();
+	[Export] public Godot.Collections.Array<CanvasItem> MaxedItems { get; private set; } = new();
 	[Export] public AnimationPlayer Animations { get; private set; }
 
 	private Shop _shop;
@@ -103,11 +107,7 @@ public partial class ShopCard : Button
 	private void Refresh()
 	{
 		RankLabel.Text = "lvl " + _inventory.GetLevel(_upgrade);
-		if (_inventory.IsMaxed(_upgrade))
-		{
-			CostLabel.Text = "MAX";
-		}
-		else
+		if (!_inventory.IsMaxed(_upgrade))
 		{
 			CostLabel.Text = NumberFormat.Format(_inventory.GetNextLevel(_upgrade).Cost);
 		}
@@ -141,12 +141,24 @@ public partial class ShopCard : Button
 				break;
 			case CardState.Maxed:
 				Disabled = true;
-				Material = null;
+				Material = MaxedMaterial;
+				IconRect.UseParentMaterial = false;
+				IconRect.Material = MaxedIconMaterial;
+				SetItemsVisible(PriceItems, false);
+				SetItemsVisible(MaxedItems, true);
 				Animations.Play("RESET");
 				break;
 		}
 
 		UpdateHover();
+	}
+
+	private static void SetItemsVisible(Godot.Collections.Array<CanvasItem> items, bool visible)
+	{
+		foreach (CanvasItem item in items)
+		{
+			item.Visible = visible;
+		}
 	}
 
 	private void UpdateHover()

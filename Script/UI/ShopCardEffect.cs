@@ -16,6 +16,7 @@ public partial class ShopCardEffect : HBoxContainer
 		UpgradeLevel nextLevel = inventory.GetNextLevel(upgrade);
 
 		MainLabel.Text = GetMainText(upgrade, nextLevel, inventory.GetMultiplier(upgrade));
+		MainLabel.Visible = MainLabel.Text != "";
 		IconRect.Texture = GetIcon(upgrade, nextLevel);
 		IconRect.Visible = IconRect.Texture != null;
 		SecondIconRect.Texture = upgrade.EffectSecondIcon;

@@ -7,7 +7,6 @@ public partial class Upgrade : Resource
 {
 	[Export] public string DisplayName { get; private set; } = "";
 	[Export] public Texture2D Icon { get; private set; }
-	[Export(PropertyHint.MultilineText)] public string Description { get; private set; } = "";
 	[Export] public string EffectText { get; private set; } = "";
 	[Export] public Texture2D EffectIcon { get; private set; }
 	[Export] public Texture2D EffectSecondIcon { get; private set; }
