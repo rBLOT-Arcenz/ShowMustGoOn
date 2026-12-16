@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_27tet")
-BaseExp = 50.0
-IncExp = 0.3
+BaseExp = 60.0
+IncExp = 0.25
 metadata/_custom_type_script = "uid://dl4qq4oa70v2y"
