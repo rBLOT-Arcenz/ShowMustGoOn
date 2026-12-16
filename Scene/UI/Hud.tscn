@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bu01oijlu6gyk" path="res://Scene/UI/ComboDisplay.tscn" id="13_combo"]
 [ext_resource type="PackedScene" uid="uid://cgainp0pup3w7" path="res://Scene/UI/GainPopup.tscn" id="14_gain"]
 [ext_resource type="Script" uid="uid://ladrufusaafn" path="res://Script/UI/GainPath.cs" id="15_gainpath"]
+[ext_resource type="PackedScene" uid="uid://vx0gbefdwhv5" path="res://Scene/UI/MultiplierText.tscn" id="17_multiplier"]
 [ext_resource type="Script" uid="uid://c714aj35bmubf" path="res://Script/UI/ConcertReveal.cs" id="16_reveal"]
 
 [sub_resource type="Curve2D" id="Curve2D_guitar"]
@@ -36,30 +37,6 @@ point_count = 2
 [sub_resource type="Curve2D" id="Curve2D_synth"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 1396, 712, 0, 0, 0, 0, 696, 100)
-}
-point_count = 2
-
-[sub_resource type="Curve2D" id="Curve2D_combo"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 690, 735, 0, 0, 0, 0, 662, 115)
-}
-point_count = 2
-
-[sub_resource type="Curve2D" id="Curve2D_fame"]
-_data = {
-"points": PackedVector2Array(0, 0, 90, -65, 140, 195, -100, 25, 0, 0, 530, 105)
-}
-point_count = 2
-
-[sub_resource type="Curve2D" id="Curve2D_music"]
-_data = {
-"points": PackedVector2Array(-340, 48, 340, -48, 140, 658, 110, 362, 340, -48, 600, 118)
-}
-point_count = 2
-
-[sub_resource type="Curve2D" id="Curve2D_perfect"]
-_data = {
-"points": PackedVector2Array(0, 0, 170, -150, 480, 850, 30, 232, 0, 0, 630, 118)
 }
 point_count = 2
 
@@ -171,17 +148,19 @@ theme_override_constants/separation = 60
 
 [node name="ComboDisplay" parent="Root" unique_id=454434636 instance=ExtResource("13_combo")]
 layout_mode = 0
-offset_left = 688.0
-offset_top = 790.0
-offset_right = 688.0
-offset_bottom = 790.0
+offset_left = 300.0
+offset_top = 938.0
+offset_right = 300.0
+offset_bottom = 938.0
+scale = Vector2(0.9, 0.9)
 
 [node name="JudgementText" parent="Root" unique_id=1992988835 instance=ExtResource("12_judgement")]
 layout_mode = 0
-offset_left = 350.0
-offset_top = 786.0
-offset_right = 350.0
-offset_bottom = 786.0
+offset_left = 345.0
+offset_top = 788.0
+offset_right = 345.0
+offset_bottom = 788.0
+scale = Vector2(0.85, 0.85)
 
 [node name="GainPaths" type="Node2D" parent="Root" unique_id=1992988850]
 
@@ -194,55 +173,37 @@ Counter = NodePath("../../StatsBar/PublicCounter")
 [node name="Drums" type="Path2D" parent="Root/GainPaths" unique_id=1992988852 node_paths=PackedStringArray("Counter")]
 curve = SubResource("Curve2D_drums")
 script = ExtResource("15_gainpath")
-Source = 1
+Musician = 1
 PopupScene = ExtResource("14_gain")
 Counter = NodePath("../../StatsBar/PublicCounter")
 
 [node name="Bass" type="Path2D" parent="Root/GainPaths" unique_id=1992988853 node_paths=PackedStringArray("Counter")]
 curve = SubResource("Curve2D_bass")
 script = ExtResource("15_gainpath")
-Source = 2
+Musician = 2
 PopupScene = ExtResource("14_gain")
 Counter = NodePath("../../StatsBar/PublicCounter")
 
 [node name="Synth" type="Path2D" parent="Root/GainPaths" unique_id=1992988854 node_paths=PackedStringArray("Counter")]
 curve = SubResource("Curve2D_synth")
 script = ExtResource("15_gainpath")
-Source = 3
+Musician = 3
 PopupScene = ExtResource("14_gain")
 Counter = NodePath("../../StatsBar/PublicCounter")
 
-[node name="Combo" type="Path2D" parent="Root/GainPaths" unique_id=1992988855 node_paths=PackedStringArray("Counter")]
-curve = SubResource("Curve2D_combo")
-script = ExtResource("15_gainpath")
-Source = 4
-IsBonus = true
-PopupScene = ExtResource("14_gain")
-Counter = NodePath("../../StatsBar/PublicCounter")
+[node name="MultiplierTexts" type="Node2D" parent="Root" unique_id=1754480310]
 
-[node name="Fame" type="Path2D" parent="Root/GainPaths" unique_id=1992988856 node_paths=PackedStringArray("Counter")]
-curve = SubResource("Curve2D_fame")
-script = ExtResource("15_gainpath")
-Source = 5
-IsBonus = true
-PopupScene = ExtResource("14_gain")
-Counter = NodePath("../../StatsBar/PublicCounter")
+[node name="Fame" parent="Root/MultiplierTexts" unique_id=1754480311 instance=ExtResource("17_multiplier")]
+position = Vector2(156, 226)
+Stat = 1
 
-[node name="Music" type="Path2D" parent="Root/GainPaths" unique_id=1992988857 node_paths=PackedStringArray("Counter")]
-curve = SubResource("Curve2D_music")
-script = ExtResource("15_gainpath")
-Source = 6
-IsBonus = true
-PopupScene = ExtResource("14_gain")
-Counter = NodePath("../../StatsBar/PublicCounter")
+[node name="Music" parent="Root/MultiplierTexts" unique_id=1754480312 instance=ExtResource("17_multiplier")]
+position = Vector2(156, 674)
+Stat = 4
 
-[node name="Perfect" type="Path2D" parent="Root/GainPaths" unique_id=1992988858 node_paths=PackedStringArray("Counter")]
-curve = SubResource("Curve2D_perfect")
-script = ExtResource("15_gainpath")
-Source = 7
-IsBonus = true
-PopupScene = ExtResource("14_gain")
-Counter = NodePath("../../StatsBar/PublicCounter")
+[node name="Perfect" parent="Root/MultiplierTexts" unique_id=1754480313 instance=ExtResource("17_multiplier")]
+position = Vector2(468, 836)
+Stat = 3
 
 [node name="ConcertReveal" type="Node" parent="." unique_id=1992988870 node_paths=PackedStringArray("Items")]
 script = ExtResource("16_reveal")

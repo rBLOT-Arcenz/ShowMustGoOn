@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bcv7ccj0sgmgt"]
 
 [ext_resource type="Texture2D" uid="uid://bgwcdsv0uar5j" path="res://Art/UI/RythmBar/UI_RythmBar_Background_Rythm_Rose.png" id="1_txnr5"]
-[ext_resource type="Texture2D" uid="uid://d2x4w6bjavw04" path="res://Art/UI/RythmBar/UI_Key_Line.png" id="1_uafcg"]
+[ext_resource type="PackedScene" uid="uid://cik7ffc2jtp7h" path="res://Scene/FmodManager.tscn" id="2_cvkcg"]
 [ext_resource type="Texture2D" uid="uid://3pl8wl5vtog5" path="res://Art/UI/RythmBar/UI_RythmBar_Background_Rythm_Yellow.png" id="2_meib4"]
 [ext_resource type="Texture2D" uid="uid://cnq7ih3nk0nmy" path="res://Art/UI/RythmBar/UI_RythmBar_Background_Rythm_Blue.png" id="3_feiir"]
 [ext_resource type="Script" uid="uid://bbtlyl0dw324y" path="res://Script/Rythm/RythmManager.cs" id="3_nvtjw"]
@@ -22,19 +22,19 @@
 [ext_resource type="AudioStream" uid="uid://br8466awnsmb1" path="res://Audio/SFX_Timing_Perfect-001.wav" id="20_xp4ct"]
 [ext_resource type="AudioStream" uid="uid://cag7wb5c4dr4h" path="res://Audio/SFX_Timing_Perfect-002.wav" id="21_wwuub"]
 [ext_resource type="AudioStream" uid="uid://kdbhuxajxjqq" path="res://Audio/SFX_Timing_Perfect-003.wav" id="22_nqcpm"]
-[ext_resource type="AudioStream" uid="uid://dyisfi4irvnmr" path="res://Audio/SFX_Timing_Perfect-011.wav" id="23_hsufo"]
 [ext_resource type="Script" uid="uid://cljjm12ehx047" path="res://Script/UI/NoteTutorial.cs" id="23_notetuto"]
+[ext_resource type="Script" uid="uid://c714aj35bmubf" path="res://Script/UI/ConcertReveal.cs" id="30_reveal"]
+[ext_resource type="PackedScene" uid="uid://bqd222nvsgm3r" path="res://Scene/UI/Countdown.tscn" id="31_countdown"]
+[ext_resource type="Script" uid="uid://r4evrsw67acy" path="res://Script/UI/CountdownTrigger.cs" id="32_trigger"]
+[ext_resource type="AudioStream" uid="uid://dyisfi4irvnmr" path="res://Audio/SFX_Timing_Perfect-011.wav" id="23_hsufo"]
 [ext_resource type="AudioStream" uid="uid://ba1j45ke4c0xw" path="res://Audio/SFX_Timing_Perfect-012.wav" id="24_niwlf"]
 [ext_resource type="AudioStream" uid="uid://bb2i4rhdrij13" path="res://Audio/SFX_Timing_Perfect-013.wav" id="25_krbsf"]
 [ext_resource type="AudioStream" uid="uid://bf3gj82e4bcdo" path="res://Audio/SFX_Timing_Perfect-004.wav" id="27_re0jh"]
 [ext_resource type="AudioStream" uid="uid://boerut1814o6h" path="res://Audio/SFX_Timing_Perfect-005.wav" id="28_crwb4"]
 [ext_resource type="AudioStream" uid="uid://b8nqecxun675o" path="res://Audio/SFX_Timing_Perfect-006.wav" id="29_ckj5m"]
 [ext_resource type="AudioStream" uid="uid://c6bp5hs4csfb6" path="res://Audio/SFX_Timing_Perfect-007.wav" id="30_dwp33"]
-[ext_resource type="Script" uid="uid://c714aj35bmubf" path="res://Script/UI/ConcertReveal.cs" id="30_reveal"]
-[ext_resource type="PackedScene" uid="uid://bqd222nvsgm3r" path="res://Scene/UI/Countdown.tscn" id="31_countdown"]
 [ext_resource type="AudioStream" uid="uid://etwqocojc5ya" path="res://Audio/SFX_Timing_Perfect-008.wav" id="31_jx582"]
 [ext_resource type="AudioStream" uid="uid://stpcmtrh28r3" path="res://Audio/SFX_Timing_Perfect-009.wav" id="32_8vn77"]
-[ext_resource type="Script" uid="uid://r4evrsw67acy" path="res://Script/UI/CountdownTrigger.cs" id="32_trigger"]
 [ext_resource type="AudioStream" uid="uid://bsrr77uaehh5l" path="res://Audio/SFX_Timing_Perfect-010.wav" id="33_wowyp"]
 [ext_resource type="AudioStream" uid="uid://dha2t71wx4jr7" path="res://Audio/SFX_Timing_Good-001.wav" id="34_wowyp"]
 [ext_resource type="AudioStream" uid="uid://cte04e1vgusom" path="res://Audio/SFX_Timing_Good-002.wav" id="35_8yn6g"]
@@ -45,6 +45,14 @@
 [ext_resource type="AudioStream" uid="uid://dumbaouvi3uof" path="res://Audio/SFX_Timing_Good-007.wav" id="40_l10u3"]
 [ext_resource type="AudioStream" uid="uid://lh5tx82w3drc" path="res://Audio/SFX_Timing_Good-008.wav" id="41_mc0ra"]
 [ext_resource type="AudioStream" uid="uid://bqf3lg3wttj2m" path="res://Audio/SFX_Timing_Good-009.wav" id="42_2k4cl"]
+[ext_resource type="PackedScene" uid="uid://ikvr3qp8n6w0" path="res://Scene/UI/ComboAura.tscn" id="50_aura"]
+[ext_resource type="Script" uid="uid://dumm2hiquouu0" path="res://Script/UI/ComboGauge.cs" id="51_gauge"]
+[ext_resource type="Texture2D" uid="uid://d0pktkrefunb0" path="res://Art/UI/RythmBar/UI_Wheel_Base_White.png" id="52_base"]
+[ext_resource type="Texture2D" uid="uid://goyfcq32xykm" path="res://Art/UI/RythmBar/UI_Wheel_Gauge_White.png" id="53_gauge"]
+[ext_resource type="Texture2D" uid="uid://1i6urupqdyck" path="res://Art/UI/RythmBar/UI_Wheel_Ring_White.png" id="57_ring"]
+[ext_resource type="Resource" uid="uid://buimbts8v6xy7" path="res://Data/Economy/EconomyTuning.tres" id="54_tuning"]
+[ext_resource type="Script" uid="uid://brot67tmot3kw" path="res://Script/UI/ComboNotches.cs" id="55_notches"]
+[ext_resource type="PackedScene" uid="uid://b1ov7at7luw17" path="res://Scene/UI/ComboMultiplier.tscn" id="56_multiplier"]
 
 [sub_resource type="Animation" id="Animation_feiir"]
 resource_name = "RESET"
@@ -88,7 +96,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("HitRing/Ring:position")
+tracks/3/path = NodePath("HitRing:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -100,7 +108,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("HitRing/Ring/Flash:modulate")
+tracks/4/path = NodePath("HitRing/Wheel/Ring/Flash:modulate")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -156,15 +164,15 @@ tracks/1/path = NodePath("HitRing:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.05, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, 0.7853982]
+"values": [0.0, 0.2, 0.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("HitRing/Ring/Flash:modulate")
+tracks/2/path = NodePath("HitRing/Wheel/Ring/Flash:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -204,7 +212,7 @@ length = 0.35
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("HitRing/Ring:position")
+tracks/0/path = NodePath("HitRing:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -248,15 +256,15 @@ tracks/1/path = NodePath("HitRing:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.25),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.05, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, 0.7853982]
+"values": [0.0, 0.2, 0.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("HitRing/Ring/Flash:modulate")
+tracks/2/path = NodePath("HitRing/Wheel/Ring/Flash:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -304,7 +312,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("HitRing/Ring:scale")
+tracks/0/path = NodePath("HitRing/Wheel:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -320,7 +328,7 @@ length = 0.12
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("HitRing/Ring:scale")
+tracks/0/path = NodePath("HitRing/Wheel:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -447,6 +455,7 @@ clip_2/auto_advance = 0
 [node name="RythmBar" type="Node2D" unique_id=1587697778]
 
 [node name="HitAnimations" type="AnimationPlayer" parent="." unique_id=750062017]
+root_node = NodePath("../HitZone")
 libraries/ = SubResource("AnimationLibrary_ytbik")
 
 [node name="HitFeedback" type="Node" parent="." unique_id=92290423 node_paths=PackedStringArray("Animations")]
@@ -485,48 +494,80 @@ offset_bottom = 1020.0
 color = Color(0.09411765, 0.02745098, 0.101960786, 1)
 
 [node name="Line_Grey" type="ColorRect" parent="." unique_id=1344201268]
-offset_left = 420.0
-offset_top = 927.0
+offset_left = 415.0
+offset_top = 928.5
 offset_right = 1790.0
-offset_bottom = 930.0
+offset_bottom = 931.5
 color = Color(0.45490196, 0.41568628, 0.4627451, 1)
 
-[node name="RingWave" type="Sprite2D" parent="." unique_id=497126787]
+[node name="HitZone" type="Node2D" parent="." unique_id=1754480520]
+position = Vector2(345, 930)
+scale = Vector2(0.85, 0.85)
+
+[node name="RingWave" type="Sprite2D" parent="HitZone" unique_id=497126787]
 modulate = Color(1, 1, 1, 0)
-position = Vector2(350, 928)
 texture = ExtResource("4_meib4")
 script = ExtResource("6_ytbik")
 
-[node name="HitRing" type="Sprite2D" parent="." unique_id=36806094]
-position = Vector2(350, 928)
+[node name="HitRing" type="Node2D" parent="HitZone" unique_id=36806094]
 
-[node name="Ring" type="Sprite2D" parent="HitRing" unique_id=638669067]
-texture = ExtResource("1_uafcg")
+[node name="Wheel" type="Node2D" parent="HitZone/HitRing" unique_id=1754480523]
 script = ExtResource("6_ytbik")
 
-[node name="Flash" type="Sprite2D" parent="HitRing/Ring" unique_id=576393216]
+[node name="ComboAura" parent="HitZone/HitRing/Wheel" unique_id=1754480510 node_paths=PackedStringArray("Ring", "Gauge") instance=ExtResource("50_aura")]
+Ring = NodePath("../Ring")
+Gauge = NodePath("../ComboGauge")
+
+[node name="Base" type="Sprite2D" parent="HitZone/HitRing/Wheel" unique_id=1754480511]
+self_modulate = Color(0.09411765, 0.02745098, 0.101960786, 1)
+texture = ExtResource("52_base")
+
+[node name="ComboGauge" type="TextureProgressBar" parent="HitZone/HitRing/Wheel" unique_id=1754480512]
+clip_children = 2
+offset_left = -96.0
+offset_top = -96.0
+offset_right = 96.0
+offset_bottom = 96.0
+mouse_filter = 2
+step = 0.01
+fill_mode = 4
+texture_under = ExtResource("53_gauge")
+texture_progress = ExtResource("53_gauge")
+tint_under = Color(0.27058825, 0.16078432, 0.3019608, 1)
+script = ExtResource("51_gauge")
+Tuning = ExtResource("54_tuning")
+
+[node name="ComboNotches" type="Node2D" parent="HitZone/HitRing/Wheel/ComboGauge" unique_id=1754480521]
+position = Vector2(96, 96)
+script = ExtResource("55_notches")
+Tuning = ExtResource("54_tuning")
+Color = Color(0.09411765, 0.02745098, 0.101960786, 1)
+
+[node name="Ring" type="Sprite2D" parent="HitZone/HitRing/Wheel" unique_id=638669067]
+self_modulate = Color(0.9529412, 0.12941177, 0.4862745, 1)
+texture = ExtResource("57_ring")
+
+[node name="Flash" type="Sprite2D" parent="HitZone/HitRing/Wheel/Ring" unique_id=576393216]
 modulate = Color(1, 1, 1, 0)
-texture = ExtResource("4_meib4")
+texture = ExtResource("57_ring")
+
+[node name="ComboMultiplier" parent="HitZone" unique_id=1754480522 instance=ExtResource("56_multiplier")]
 
 [node name="Note Spawn Anchor" type="Node2D" parent="." unique_id=887841541]
-position = Vector2(1790, 928)
+position = Vector2(1790, 930)
 rotation = 3.1415927
+
+[node name="FmodManager" parent="." unique_id=477925380 instance=ExtResource("2_cvkcg")]
 
 [node name="RythmManager" type="Node" parent="." unique_id=642756938 node_paths=PackedStringArray("fmodManager", "noteSpawn", "noteLine", "perfectPlayer", "goodPlayer")]
 script = ExtResource("3_nvtjw")
-fmodManager = NodePath("")
+fmodManager = NodePath("../FmodManager")
 noteSpawn = NodePath("../Note Spawn Anchor")
-noteLine = NodePath("../HitRing")
+noteLine = NodePath("../HitZone")
 musics = Array[ExtResource("7_tc07l")]([ExtResource("8_f5wde"), ExtResource("9_wtuyk"), ExtResource("10_wt157")])
 debugMode = false
 perfectPlayer = NodePath("../PerfectSound")
 goodPlayer = NodePath("../GoodSound")
-
-[node name="RhythmBarZone" type="ReferenceRect" parent="." unique_id=1622970896]
-offset_left = 150.0
-offset_top = 840.0
-offset_right = 1790.0
-offset_bottom = 1020.0
 
 [node name="BarShake" type="Node" parent="." unique_id=2038842109 node_paths=PackedStringArray("Target")]
 script = ExtResource("10_tc07l")
@@ -534,6 +575,7 @@ Target = NodePath("..")
 metadata/_custom_type_script = "uid://frtymoeri6v6"
 
 [node name="PressAnimations" type="AnimationPlayer" parent="." unique_id=1630851007]
+root_node = NodePath("../HitZone")
 libraries/ = SubResource("P_l")
 
 [node name="RingPress" type="Node" parent="." unique_id=211604161 node_paths=PackedStringArray("Animations")]
@@ -551,7 +593,7 @@ Look = ExtResource("15_look")
 NotesParent = NodePath("../Note Spawn Anchor")
 
 [node name="SpacePrompt" parent="." unique_id=1070546234 instance=ExtResource("20_prompt")]
-position = Vector2(210, 928)
+position = Vector2(70, 930)
 
 [node name="NoteTutorial" type="Node" parent="." unique_id=1070546235 node_paths=PackedStringArray("Prompt")]
 script = ExtResource("23_notetuto")
@@ -561,13 +603,11 @@ Prompt = NodePath("../SpacePrompt")
 stream = SubResource("AudioStreamInteractive_xp4ct")
 volume_db = 9.0
 attenuation = 1e-05
-bus = &"SFX"
 
 [node name="GoodSound" type="AudioStreamPlayer2D" parent="." unique_id=1139280220]
 stream = SubResource("AudioStreamInteractive_ps3wb")
 volume_db = 6.0
 attenuation = 1e-05
-bus = &"SFX"
 
 [node name="ConcertReveal" type="Node" parent="." unique_id=1070546236 node_paths=PackedStringArray("Items")]
 script = ExtResource("30_reveal")
