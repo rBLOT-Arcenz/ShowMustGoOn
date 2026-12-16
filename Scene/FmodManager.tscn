@@ -65,6 +65,7 @@ event = Vector4i(1133646, 1292503383, -2007542898, 1959703781)
 
 [node name="SelectGuitarist" type="FmodEventEmitter2D" parent="." unique_id=741798074]
 event = Vector4i(-928783803, 1197486377, -429722474, 2061780565)
+"parameters/GATE STARTSOUND" = 0.0
 
 [node name="SelectBassist" type="FmodEventEmitter2D" parent="." unique_id=1207408321]
 event = Vector4i(-552112699, 1129951152, 259231618, -933200039)

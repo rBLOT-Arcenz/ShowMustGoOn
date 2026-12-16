@@ -24,7 +24,7 @@ public partial class RythmManager : Node
 	bool musicLaunched = false;
 	
 	
-	[Export] public Node2D fmodManager;
+	public Node fmodManager;
 
 
 	[Export] float startTimer = 5f;
@@ -54,6 +54,8 @@ public partial class RythmManager : Node
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		fmodManager = GetNode("/root/FmodManager");
+
 		GameEvents.Instance.InstrumentChanged += OnInstrumentChanged;
 		GameEvents.Instance.MusicChanged += ChangeMusic;
 		GameEvents.Instance.MusicianLevelChanged += InstrumentLevelUp;
@@ -79,17 +81,17 @@ public partial class RythmManager : Node
 		judgementsTimings = MetricsResourceHolder.metrics.judgementsTimings;
 	}
 
-    public override void _ExitTree()
-    {
-        GameEvents.Instance.InstrumentChanged -= OnInstrumentChanged;
-        GameEvents.Instance.MusicChanged -= ChangeMusic;
-        GameEvents.Instance.MusicianLevelChanged -= InstrumentLevelUp;
-        GameEvents.Instance.InstrumentUnlocked -= InstrumentUnlocked;
-        GameEvents.Instance.ConcertStarted -= LaunchConcert;
-    }
+	public override void _ExitTree()
+	{
+		GameEvents.Instance.InstrumentChanged -= OnInstrumentChanged;
+		GameEvents.Instance.MusicChanged -= ChangeMusic;
+		GameEvents.Instance.MusicianLevelChanged -= InstrumentLevelUp;
+		GameEvents.Instance.InstrumentUnlocked -= InstrumentUnlocked;
+		GameEvents.Instance.ConcertStarted -= LaunchConcert;
+	}
 
 
-    public void InstrumentUnlocked(Instruments instruments)
+	public void InstrumentUnlocked(Instruments instruments)
 	{
 		fmodManager.Call("ChangeUnlockInstrumentLevel", (int)instruments);
 

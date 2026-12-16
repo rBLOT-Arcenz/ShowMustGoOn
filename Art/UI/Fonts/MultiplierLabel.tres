@@ -1,0 +1,14 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://0iit8ns13kro"]
+
+[ext_resource type="FontFile" uid="uid://ctou4jfvky0en" path="res://Art/UI/Fonts/Inter_Bold.ttf" id="2_inter"]
+
+[resource]
+font = ExtResource("2_inter")
+font_size = 40
+font_color = Color(0.9372549, 0.90588236, 0.12156863, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+stacked_shadow_count = 1
+stacked_shadow_0/offset = Vector2(-4, 4)
+stacked_shadow_0/color = Color(0.9529412, 0.12941177, 0.4862745, 1)
+stacked_shadow_0/outline_size = 12

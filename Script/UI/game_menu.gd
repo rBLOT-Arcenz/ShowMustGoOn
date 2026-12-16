@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var credits : Control
+@export var settings : Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -21,4 +22,4 @@ func _on_credits_pressed() -> void:
 
 
 func _on_settings_pressed() -> void:
-	pass # Replace with function body.
+	settings.visible = true

@@ -10,6 +10,7 @@ public partial class ComboSplash : Control
 	[Export] public BandLook Look { get; private set; }
 	[Export] public TextureRect Portrait { get; private set; }
 	[Export] public TextureRect Background { get; private set; }
+	[Export] public Label ComboLabel { get; private set; }
 	[Export] public AnimationPlayer Animations { get; private set; }
 	[Export] public Timer Cooldown { get; private set; }
 
@@ -58,7 +59,7 @@ public partial class ComboSplash : Control
 
 		if (isMaxCombo && !_isMaxCombo)
 		{
-			TryShow();
+			TryShow(tier);
 		}
 		else if (!isMaxCombo)
 		{
@@ -74,7 +75,7 @@ public partial class ComboSplash : Control
 		Leave();
 	}
 
-	private void TryShow()
+	private void TryShow(ComboTier tier)
 	{
 		if (!Cooldown.IsStopped())
 		{
@@ -89,6 +90,8 @@ public partial class ComboSplash : Control
 
 		Portrait.Texture = musician.Splash;
 		Background.Texture = musician.SplashBackground;
+		ComboLabel.Text = "COMBO " + NumberFormat.FormatMultiplier(tier.Multiplier);
+		ComboLabel.LabelSettings.SetStackedShadowColor(0, musician.Color);
 
 		Cooldown.Start();
 		Animations.Stop();

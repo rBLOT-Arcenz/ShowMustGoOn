@@ -1,14 +1,12 @@
 using Godot;
 using ShowMustGoOn.Core;
-using ShowMustGoOn.Economy;
 
 namespace ShowMustGoOn.UI;
 
 [GlobalClass]
 public partial class GainPath : Path2D
 {
-	[Export] public GainSource Source { get; private set; }
-	[Export] public bool IsBonus { get; private set; }
+	[Export] public Instruments Musician { get; private set; }
 	[Export] public PackedScene PopupScene { get; private set; }
 	[Export] public StatCounter Counter { get; private set; }
 
@@ -32,9 +30,9 @@ public partial class GainPath : Path2D
 		}
 	}
 
-	private void OnSpectatorsGained(GainSource source, float amount)
+	private void OnSpectatorsGained(Instruments musician, float amount)
 	{
-		if (source != Source)
+		if (musician != Musician)
 		{
 			return;
 		}
@@ -42,6 +40,6 @@ public partial class GainPath : Path2D
 		GainPopup popup = PopupScene.Instantiate<GainPopup>();
 		AddChild(popup);
 		popup.Arrived += Counter.Bump;
-		popup.Fly(amount, IsBonus);
+		popup.Fly(amount);
 	}
 }

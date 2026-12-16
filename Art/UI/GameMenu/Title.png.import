@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2x4w6bjavw04"
-path="res://.godot/imported/UI_Key_Line.png-cadad5a9c9a84d18f6e17b27bb597e5a.ctex"
+uid="uid://dxrc5uwgv8drx"
+path="res://.godot/imported/Title.png-f47fcef71d48d204ef3302f8df8ccf46.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/UI/RythmBar/UI_Key_Line.png"
-dest_files=["res://.godot/imported/UI_Key_Line.png-cadad5a9c9a84d18f6e17b27bb597e5a.ctex"]
+source_file="res://Art/UI/GameMenu/Title.png"
+dest_files=["res://.godot/imported/Title.png-f47fcef71d48d204ef3302f8df8ccf46.ctex"]
 
 [params]
 

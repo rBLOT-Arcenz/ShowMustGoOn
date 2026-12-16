@@ -38,6 +38,9 @@ func _ready() -> void :
 	GameEvents.UpgradeHovered.connect(OnUpgradeHovered)
 	GameEvents.UpgradeAffordable.connect(OnUpgradeAffordable)
 	GameEvents.ComboSplashShown.connect(OnComboSplashShown)
+	setMusicVCAvalue(1)
+	setVoiceVCAvalue(1)
+	setSFXVCAvalue(1)
 
 func _exit_tree() -> void :
 	GameEvents.SpectatorsChanged.disconnect(OnSpectatorsChanged)
@@ -47,6 +50,15 @@ func _exit_tree() -> void :
 	GameEvents.UpgradeHovered.disconnect(OnUpgradeHovered)
 	GameEvents.UpgradeAffordable.disconnect(OnUpgradeAffordable)
 	GameEvents.ComboSplashShown.disconnect(OnComboSplashShown)
+
+func setMusicVCAvalue(value : float) -> void:
+	StudioVCA.set_volume(FmodAudioServer.get_vca_by_path("vca:/MUSIC"), value)
+
+func setVoiceVCAvalue(value : float) -> void:
+	StudioVCA.set_volume(FmodAudioServer.get_vca_by_path("vca:/VOICE"), value)
+
+func setSFXVCAvalue(value : float) -> void:
+	StudioVCA.set_volume(FmodAudioServer.get_vca_by_path("vca:/SFX"), value)
 
 func OnSpectatorsChanged(spectators: float) -> void :
 	var crowdness : int = clampi(roundi(spectators / spectatorsForMaxCrowdness * maxCrowdness), 0, maxCrowdness)
