@@ -58,7 +58,7 @@ text = "FIN"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ReplayButton" type="Button" parent="." unique_id=1754480206]
+[node name="MenuButton" type="Button" parent="." unique_id=1754480206]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -73,9 +73,9 @@ grow_horizontal = 2
 grow_vertical = 0
 focus_mode = 0
 theme_override_font_sizes/font_size = 32
-text = "Rejouer"
+text = "Menu"
 script = ExtResource("3_button")
-ScenePath = "res://Scene/Game.tscn"
+ScenePath = "res://Scene/GameMenu.tscn"
 
 [node name="Black" type="ColorRect" parent="." unique_id=1754480204]
 layout_mode = 1
