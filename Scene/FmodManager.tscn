@@ -9,7 +9,7 @@
 [ext_resource type="Resource" uid="uid://bho2meiutt1ke" path="res://Data/Upgrades/Musicians.tres" id="6_musicians"]
 [ext_resource type="Resource" uid="uid://bwbvki430d7r" path="res://Data/Upgrades/Musics.tres" id="7_musics"]
 
-[node name="FmodManager" type="Node2D" unique_id=477925380 node_paths=PackedStringArray("musicPlayerFmodEmitter", "competenceUnlockable", "crowdFmodEmitter", "selectDrummer", "selectSynth", "selectBassist", "selectGuitarist", "clickCompetence", "hoverCompetence", "comboBassist", "comboSynth", "comboGuitarist", "comboDrummer", "openingConcert", "fameUnlockable", "perfectUnlockable", "musiciansUnlockable", "musicsUnlockable", "nameGuitarist", "nameDrummer", "nameBassist", "nameSynth", "killingIt", "hoverMusician", "menuMusic", "levelUpGuitarist", "levelUpDrummer", "levelUpBassist", "levelUpSynth")]
+[node name="FmodManager" type="Node2D" unique_id=477925380 node_paths=PackedStringArray("musicPlayerFmodEmitter", "competenceUnlockable", "crowdFmodEmitter", "selectDrummer", "selectSynth", "selectBassist", "selectGuitarist", "clickCompetence", "hoverCompetence", "comboBassist", "comboSynth", "comboGuitarist", "comboDrummer", "openingConcert", "fameUnlockable", "perfectUnlockable", "musiciansUnlockable", "musicsUnlockable", "nameGuitarist", "nameDrummer", "nameBassist", "nameSynth", "killingIt", "hoverMusician", "menuMusic", "levelUpGuitarist", "levelUpDrummer", "levelUpBassist", "levelUpSynth", "journalistVoice")]
 script = ExtResource("1_p7yxd")
 musicPlayerFmodEmitter = NodePath("MusicEmitter")
 competenceUnlockable = NodePath("CompetenceUnlockable")
@@ -45,8 +45,10 @@ levelUpGuitarist = NodePath("LevelUpGuitarist")
 levelUpDrummer = NodePath("LevelUpDrummer")
 levelUpBassist = NodePath("LevelUpBassist")
 levelUpSynth = NodePath("LevelUpSynth")
+journalistVoice = NodePath("JournalistVoice")
 gameScene = "res://Scene/Game.tscn"
 menuScene = "res://Scene/GameMenu.tscn"
+endScene = "res://Scene/End.tscn"
 
 [node name="FmodListener2D" type="FmodListener2D" parent="." unique_id=1635994401]
 
@@ -153,3 +155,6 @@ event = Vector4i(2006759272, 1309829603, -1063704431, 1574695056)
 
 [node name="LevelUpSynth" type="FmodEventEmitter2D" parent="." unique_id=177688323]
 event = Vector4i(-1829550120, 1240538985, 120806053, 2027281712)
+
+[node name="JournalistVoice" type="FmodEventEmitter2D" parent="." unique_id=1754480731]
+event = Vector4i(-1810283509, 1168110372, -927482730, 453967552)

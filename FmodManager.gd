@@ -37,8 +37,10 @@ extends Node2D
 @export var levelUpDrummer : FmodEventEmitter2D
 @export var levelUpBassist : FmodEventEmitter2D
 @export var levelUpSynth : FmodEventEmitter2D
+@export var journalistVoice : FmodEventEmitter2D
 @export_file("*.tscn") var gameScene : String
 @export_file("*.tscn") var menuScene : String
+@export_file("*.tscn") var endScene : String
 
 var lastCrowdness : int = 0
 var alreadyAffordable : Array[Resource] = []
@@ -135,10 +137,13 @@ func OnSceneChanged() -> void :
 		gameScene :
 			ResetConcert()
 			menuMusic.stop()
+		endScene :
+			journalistVoice.start()
 
 func ResetConcert() -> void :
 	musicPlayerFmodEmitter.stop()
 	crowdFmodEmitter.stop()
+	journalistVoice.stop()
 	ChangeMusic(0)
 	ChangeUnlockInstrumentLevel(0)
 	ChangeGuitarLevel(1)
