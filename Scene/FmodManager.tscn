@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bk2wgcpq3bqvv" path="res://FmodManager.gd" id="1_p7yxd"]
 [ext_resource type="FmodBank" uid="uid://cmddxojbehrdl" path="res://banks/Desktop/Master.bank" id="2_p7yxd"]
 
-[node name="FmodManager" type="Node2D" unique_id=477925380 node_paths=PackedStringArray("musicPlayerFmodEmitter", "competenceUnlockable", "crowdFmodEmitter", "selectDrummer", "selectSynth", "selectBassist", "selectGuitarist", "clickCompetence", "hoverCompetence")]
+[node name="FmodManager" type="Node2D" unique_id=477925380 node_paths=PackedStringArray("musicPlayerFmodEmitter", "competenceUnlockable", "crowdFmodEmitter", "selectDrummer", "selectSynth", "selectBassist", "selectGuitarist", "clickCompetence", "hoverCompetence", "comboBassist", "comboSynth", "comboGuitarist", "comboDrummer")]
 script = ExtResource("1_p7yxd")
 musicPlayerFmodEmitter = NodePath("MusicEmitter")
 competenceUnlockable = NodePath("CompetenceUnlockable")
@@ -15,6 +15,10 @@ selectBassist = NodePath("SelectBassist")
 selectGuitarist = NodePath("SelectGuitarist")
 clickCompetence = NodePath("ClickCompetence")
 hoverCompetence = NodePath("HoverCompetence")
+comboBassist = NodePath("ComboBassist")
+comboSynth = NodePath("ComboSynth")
+comboGuitarist = NodePath("ComboGuitarist")
+comboDrummer = NodePath("ComboDrummer")
 
 [node name="FmodListener2D" type="FmodListener2D" parent="." unique_id=1635994401]
 
@@ -58,3 +62,19 @@ event = Vector4i(-1234477307, 1214476524, 513460876, 1729297614)
 
 [node name="HoverCompetence" type="FmodEventEmitter2D" parent="." unique_id=951139609]
 event = Vector4i(253203646, 1104729597, 276789951, 980333823)
+
+[node name="ComboBassist" type="FmodEventEmitter2D" parent="." unique_id=911659308]
+event = Vector4i(-1774847238, 1171016175, 598826119, -1444710957)
+parameters/Music = 0.0
+
+[node name="ComboSynth" type="FmodEventEmitter2D" parent="." unique_id=1425800765]
+event = Vector4i(591422269, 1109777079, -546047340, -867628875)
+parameters/Music = 0.0
+
+[node name="ComboGuitarist" type="FmodEventEmitter2D" parent="." unique_id=58215016]
+event = Vector4i(-182965001, 1170828837, 1733514638, -1011544040)
+parameters/Music = 0.0
+
+[node name="ComboDrummer" type="FmodEventEmitter2D" parent="." unique_id=1705245454]
+event = Vector4i(-1774847238, 1171016175, 598826119, -1444710957)
+parameters/Music = 0.0
