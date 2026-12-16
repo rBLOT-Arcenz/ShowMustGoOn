@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dq4prafppeuac"]
 
-[ext_resource type="Texture2D" uid="uid://4s72vivt4fkf" path="res://Art/Sprites/SP_scene.PNG" id="1_picture"]
+[ext_resource type="Texture2D" uid="uid://b64fstbyj1x8h" path="res://Art/Sprites/SP_endScreen.png" id="1_hkhen"]
 [ext_resource type="FontFile" uid="uid://dbbbiedxoravu" path="res://Art/UI/Fonts/Phonk_Regular_DEMO.otf" id="2_phonk"]
 [ext_resource type="Script" uid="uid://du1axdw1j705w" path="res://Script/UI/ChangeSceneButton.cs" id="3_button"]
 
@@ -41,7 +41,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_picture")
+texture = ExtResource("1_hkhen")
 expand_mode = 1
 stretch_mode = 6
 
