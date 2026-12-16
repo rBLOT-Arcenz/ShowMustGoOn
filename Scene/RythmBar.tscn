@@ -23,6 +23,25 @@
 [ext_resource type="AudioStream" uid="uid://br8466awnsmb1" path="res://Audio/SFX_Timing_Perfect-001.wav" id="20_xp4ct"]
 [ext_resource type="AudioStream" uid="uid://cag7wb5c4dr4h" path="res://Audio/SFX_Timing_Perfect-002.wav" id="21_wwuub"]
 [ext_resource type="AudioStream" uid="uid://kdbhuxajxjqq" path="res://Audio/SFX_Timing_Perfect-003.wav" id="22_nqcpm"]
+[ext_resource type="AudioStream" uid="uid://dyisfi4irvnmr" path="res://Audio/SFX_Timing_Perfect-011.wav" id="23_hsufo"]
+[ext_resource type="AudioStream" uid="uid://ba1j45ke4c0xw" path="res://Audio/SFX_Timing_Perfect-012.wav" id="24_niwlf"]
+[ext_resource type="AudioStream" uid="uid://bb2i4rhdrij13" path="res://Audio/SFX_Timing_Perfect-013.wav" id="25_krbsf"]
+[ext_resource type="AudioStream" uid="uid://bf3gj82e4bcdo" path="res://Audio/SFX_Timing_Perfect-004.wav" id="27_re0jh"]
+[ext_resource type="AudioStream" uid="uid://boerut1814o6h" path="res://Audio/SFX_Timing_Perfect-005.wav" id="28_crwb4"]
+[ext_resource type="AudioStream" uid="uid://b8nqecxun675o" path="res://Audio/SFX_Timing_Perfect-006.wav" id="29_ckj5m"]
+[ext_resource type="AudioStream" uid="uid://c6bp5hs4csfb6" path="res://Audio/SFX_Timing_Perfect-007.wav" id="30_dwp33"]
+[ext_resource type="AudioStream" uid="uid://etwqocojc5ya" path="res://Audio/SFX_Timing_Perfect-008.wav" id="31_jx582"]
+[ext_resource type="AudioStream" uid="uid://stpcmtrh28r3" path="res://Audio/SFX_Timing_Perfect-009.wav" id="32_8vn77"]
+[ext_resource type="AudioStream" uid="uid://bsrr77uaehh5l" path="res://Audio/SFX_Timing_Perfect-010.wav" id="33_wowyp"]
+[ext_resource type="AudioStream" uid="uid://dha2t71wx4jr7" path="res://Audio/SFX_Timing_Good-001.wav" id="34_wowyp"]
+[ext_resource type="AudioStream" uid="uid://cte04e1vgusom" path="res://Audio/SFX_Timing_Good-002.wav" id="35_8yn6g"]
+[ext_resource type="AudioStream" uid="uid://ca16s2h32jsrk" path="res://Audio/SFX_Timing_Good-003.wav" id="36_nrqug"]
+[ext_resource type="AudioStream" uid="uid://dj3ofo2jhdef1" path="res://Audio/SFX_Timing_Good-004.wav" id="37_s6lcu"]
+[ext_resource type="AudioStream" uid="uid://csvq3tfv4ybyv" path="res://Audio/SFX_Timing_Good-005.wav" id="38_wbwjg"]
+[ext_resource type="AudioStream" uid="uid://8gdnwyurpfyf" path="res://Audio/SFX_Timing_Good-006.wav" id="39_0dj7t"]
+[ext_resource type="AudioStream" uid="uid://dumbaouvi3uof" path="res://Audio/SFX_Timing_Good-007.wav" id="40_l10u3"]
+[ext_resource type="AudioStream" uid="uid://lh5tx82w3drc" path="res://Audio/SFX_Timing_Good-008.wav" id="41_mc0ra"]
+[ext_resource type="AudioStream" uid="uid://bqf3lg3wttj2m" path="res://Audio/SFX_Timing_Good-009.wav" id="42_2k4cl"]
 
 [sub_resource type="Animation" id="Animation_feiir"]
 resource_name = "RESET"
@@ -314,16 +333,112 @@ _data = {
 &"press": SubResource("P_p")
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_0x3n4"]
+streams_count = 13
+stream_0/stream = ExtResource("20_xp4ct")
+stream_1/stream = ExtResource("21_wwuub")
+stream_2/stream = ExtResource("22_nqcpm")
+stream_3/stream = ExtResource("27_re0jh")
+stream_4/stream = ExtResource("28_crwb4")
+stream_5/stream = ExtResource("29_ckj5m")
+stream_6/stream = ExtResource("30_dwp33")
+stream_7/stream = ExtResource("31_jx582")
+stream_8/stream = ExtResource("32_8vn77")
+stream_9/stream = ExtResource("33_wowyp")
+stream_10/stream = ExtResource("23_hsufo")
+stream_11/stream = ExtResource("24_niwlf")
+stream_12/stream = ExtResource("25_krbsf")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8yn6g"]
+streams_count = 13
+stream_0/stream = ExtResource("20_xp4ct")
+stream_1/stream = ExtResource("21_wwuub")
+stream_2/stream = ExtResource("22_nqcpm")
+stream_3/stream = ExtResource("27_re0jh")
+stream_4/stream = ExtResource("28_crwb4")
+stream_5/stream = ExtResource("29_ckj5m")
+stream_6/stream = ExtResource("30_dwp33")
+stream_7/stream = ExtResource("31_jx582")
+stream_8/stream = ExtResource("32_8vn77")
+stream_9/stream = ExtResource("33_wowyp")
+stream_10/stream = ExtResource("23_hsufo")
+stream_11/stream = ExtResource("24_niwlf")
+stream_12/stream = ExtResource("25_krbsf")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_nrqug"]
+streams_count = 13
+stream_0/stream = ExtResource("20_xp4ct")
+stream_1/stream = ExtResource("21_wwuub")
+stream_2/stream = ExtResource("22_nqcpm")
+stream_3/stream = ExtResource("27_re0jh")
+stream_4/stream = ExtResource("28_crwb4")
+stream_5/stream = ExtResource("29_ckj5m")
+stream_6/stream = ExtResource("30_dwp33")
+stream_7/stream = ExtResource("31_jx582")
+stream_8/stream = ExtResource("32_8vn77")
+stream_9/stream = ExtResource("33_wowyp")
+stream_10/stream = ExtResource("23_hsufo")
+stream_11/stream = ExtResource("24_niwlf")
+stream_12/stream = ExtResource("25_krbsf")
+
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_xp4ct"]
 clip_count = 3
 clip_0/name = &"0"
-clip_0/stream = ExtResource("20_xp4ct")
+clip_0/stream = SubResource("AudioStreamRandomizer_0x3n4")
 clip_0/auto_advance = 0
 clip_1/name = &"1"
-clip_1/stream = ExtResource("21_wwuub")
+clip_1/stream = SubResource("AudioStreamRandomizer_8yn6g")
 clip_1/auto_advance = 0
 clip_2/name = &"2"
-clip_2/stream = ExtResource("22_nqcpm")
+clip_2/stream = SubResource("AudioStreamRandomizer_nrqug")
+clip_2/auto_advance = 0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ogsyx"]
+streams_count = 9
+stream_0/stream = ExtResource("34_wowyp")
+stream_1/stream = ExtResource("35_8yn6g")
+stream_2/stream = ExtResource("36_nrqug")
+stream_3/stream = ExtResource("37_s6lcu")
+stream_4/stream = ExtResource("38_wbwjg")
+stream_5/stream = ExtResource("39_0dj7t")
+stream_6/stream = ExtResource("40_l10u3")
+stream_7/stream = ExtResource("41_mc0ra")
+stream_8/stream = ExtResource("42_2k4cl")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4us44"]
+streams_count = 9
+stream_0/stream = ExtResource("34_wowyp")
+stream_1/stream = ExtResource("35_8yn6g")
+stream_2/stream = ExtResource("36_nrqug")
+stream_3/stream = ExtResource("37_s6lcu")
+stream_4/stream = ExtResource("38_wbwjg")
+stream_5/stream = ExtResource("39_0dj7t")
+stream_6/stream = ExtResource("40_l10u3")
+stream_7/stream = ExtResource("41_mc0ra")
+stream_8/stream = ExtResource("42_2k4cl")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_rso16"]
+streams_count = 9
+stream_0/stream = ExtResource("34_wowyp")
+stream_1/stream = ExtResource("35_8yn6g")
+stream_2/stream = ExtResource("36_nrqug")
+stream_3/stream = ExtResource("37_s6lcu")
+stream_4/stream = ExtResource("38_wbwjg")
+stream_5/stream = ExtResource("39_0dj7t")
+stream_6/stream = ExtResource("40_l10u3")
+stream_7/stream = ExtResource("41_mc0ra")
+stream_8/stream = ExtResource("42_2k4cl")
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_ps3wb"]
+clip_count = 3
+clip_0/name = &"0"
+clip_0/stream = SubResource("AudioStreamRandomizer_ogsyx")
+clip_0/auto_advance = 0
+clip_1/name = &"1"
+clip_1/stream = SubResource("AudioStreamRandomizer_4us44")
+clip_1/auto_advance = 0
+clip_2/name = &"2"
+clip_2/stream = SubResource("AudioStreamRandomizer_rso16")
 clip_2/auto_advance = 0
 
 [node name="RythmBar" type="Node2D" unique_id=1587697778]
@@ -396,7 +511,7 @@ rotation = 3.1415927
 
 [node name="FmodManager" parent="." unique_id=477925380 instance=ExtResource("2_cvkcg")]
 
-[node name="RythmManager" type="Node" parent="." unique_id=642756938 node_paths=PackedStringArray("fmodManager", "noteSpawn", "noteLine", "perfectPlayer")]
+[node name="RythmManager" type="Node" parent="." unique_id=642756938 node_paths=PackedStringArray("fmodManager", "noteSpawn", "noteLine", "perfectPlayer", "goodPlayer")]
 script = ExtResource("3_nvtjw")
 fmodManager = NodePath("../FmodManager")
 noteSpawn = NodePath("../Note Spawn Anchor")
@@ -404,6 +519,7 @@ noteLine = NodePath("../HitRing")
 musics = Array[ExtResource("7_tc07l")]([ExtResource("8_f5wde"), ExtResource("9_wtuyk"), ExtResource("10_wt157")])
 debugMode = false
 perfectPlayer = NodePath("../PerfectSound")
+goodPlayer = NodePath("../GoodSound")
 
 [node name="RhythmBarZone" type="ReferenceRect" parent="." unique_id=1622970896]
 offset_left = 150.0
@@ -438,5 +554,10 @@ position = Vector2(210, 928)
 
 [node name="PerfectSound" type="AudioStreamPlayer2D" parent="." unique_id=573422367]
 stream = SubResource("AudioStreamInteractive_xp4ct")
-volume_db = 20.0
+volume_db = 9.0
+attenuation = 1e-05
+
+[node name="GoodSound" type="AudioStreamPlayer2D" parent="." unique_id=1139280220]
+stream = SubResource("AudioStreamInteractive_ps3wb")
+volume_db = 6.0
 attenuation = 1e-05

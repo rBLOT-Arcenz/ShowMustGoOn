@@ -40,6 +40,7 @@ public partial class RythmManager : Node
 	[Export] public bool useTwoInputs = false;
 	[Export] public string debugNoteResource = "res://Script/Rythm/DebugRythmPlaceholder.tscn";
 	[Export] public AudioStreamPlayer2D perfectPlayer;
+	[Export] public AudioStreamPlayer2D goodPlayer;
 
 	public Dictionary<int, float> transitionTimeBetweenMusics = new Dictionary<int, float>
 	{
@@ -233,6 +234,9 @@ public partial class RythmManager : Node
 				else if (IsGoodTiming(nm, Judgement.Good, rightInput))
 				{
 					fmodManager.Call("PlayGoodSound");
+
+					goodPlayer.Play();
+					(goodPlayer.GetStreamPlayback() as AudioStreamPlaybackInteractive).SwitchToClip(currentMusicId);
 
 					GameEvents.Instance.EmitNoteJudged(Judgement.Good, nm.instrument);
 					DestroyNoteZero();
