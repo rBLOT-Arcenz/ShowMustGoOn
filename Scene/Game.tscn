@@ -22,6 +22,8 @@
 [ext_resource type="PackedScene" uid="uid://c5kqkmnbegw6l" path="res://Scene/UI/ComboSplash.tscn" id="21_splash"]
 [ext_resource type="Resource" uid="uid://chtbpsx4ghmo5" path="res://Data/Upgrades/FirstConcert.tres" id="22_opening"]
 [ext_resource type="Script" uid="uid://boeguycmh7qgi" path="res://Script/Economy/CrowdLevel.cs" id="30_crowdlevel"]
+[ext_resource type="Script" uid="uid://l0ryx83tf8c1" path="res://Script/Economy/ShowGoal.cs" id="31_showgoal"]
+[ext_resource type="PackedScene" uid="uid://dsbom0itqrf0b" path="res://Scene/UI/EndTransition.tscn" id="32_end"]
 
 [node name="Game" type="Node2D" unique_id=818771416]
 
@@ -44,6 +46,10 @@ BandManager = NodePath("../BandManager")
 
 [node name="CrowdLevel" type="Node" parent="." unique_id=1686809769]
 script = ExtResource("30_crowdlevel")
+Tuning = ExtResource("16_tuning")
+
+[node name="ShowGoal" type="Node" parent="." unique_id=1754480001]
+script = ExtResource("31_showgoal")
 Tuning = ExtResource("16_tuning")
 
 [node name="Money" type="Node" parent="." unique_id=1238034997 node_paths=PackedStringArray("Fame")]
@@ -95,3 +101,5 @@ metadata/_custom_type_script = "uid://cd0ldk0ydm6gx"
 script = ExtResource("20_musmgr")
 MusicUpgrade = ExtResource("19_musics")
 metadata/_custom_type_script = "uid://cgvl0ebic6jjv"
+
+[node name="EndTransition" parent="." unique_id=1754480002 instance=ExtResource("32_end")]
