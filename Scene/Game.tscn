@@ -32,9 +32,9 @@
 
 [node name="PublicGoal" parent="." unique_id=1841200310 instance=ExtResource("33_goal")]
 offset_left = 840.0
-offset_top = 27.0
+offset_top = 40.0
 offset_right = 1584.0
-offset_bottom = 127.0
+offset_bottom = 140.0
 
 [node name="LevelUpSplash" parent="." unique_id=1185291623 instance=ExtResource("21_splash")]
 
