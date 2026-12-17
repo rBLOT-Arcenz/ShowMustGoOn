@@ -76,6 +76,7 @@ parameters/Music = 0.0
 [node name="CrowdFmodEmitter" type="FmodEventEmitter2D" parent="." unique_id=676559735]
 event = Vector4i(1975402194, 1316397398, -680671098, 1731118919)
 parameters/Crowdness = 0.0
+parameters/LimitingVoice = 0.0
 
 [node name="SelectDrummer" type="FmodEventEmitter2D" parent="." unique_id=2127929989]
 event = Vector4i(1133646, 1292503383, -2007542898, 1959703781)
@@ -163,5 +164,7 @@ event = Vector4i(-1829550120, 1240538985, 120806053, 2027281712)
 event = Vector4i(-1810283509, 1168110372, -927482730, 453967552)
 
 [node name="MenuHover" type="FmodEventEmitter2D" parent="." unique_id=1754480801]
+event = Vector4i(184068259, 1170416215, 975283863, -1334269301)
 
 [node name="MenuClick" type="FmodEventEmitter2D" parent="." unique_id=1754480802]
+event = Vector4i(-1234839569, 1134219071, 861539483, -546215851)
