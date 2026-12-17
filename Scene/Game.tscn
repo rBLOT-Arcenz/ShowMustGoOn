@@ -73,6 +73,7 @@ OpeningUpgrade = ExtResource("22_opening")
 Upgrades = Array[ExtResource("9_upgrade")]([ExtResource("11_fame"), ExtResource("12_perfect"), ExtResource("13_musicians"), ExtResource("19_musics")])
 
 [node name="DebugEconomyLabel" type="Label" parent="." unique_id=923845387 node_paths=PackedStringArray("Fame", "Money", "Combo", "Inventory")]
+visible = false
 offset_left = 1480.0
 offset_top = 20.0
 offset_right = 1900.0
