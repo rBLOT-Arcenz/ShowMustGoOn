@@ -6,33 +6,33 @@
 
 [sub_resource type="Curve2D" id="Curve2D_guitar"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 305, -257, 0, 0, 0, 0, 38, 6)
+"points": PackedVector2Array(0, 0, 0, 0, 305, -239, 0, 0, 0, 0, 290, 15)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_drums"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 510, -247, 0, 0, 0, 0, 46, 2)
+"points": PackedVector2Array(0, 0, 0, 0, 510, -229, 0, 0, 0, 0, 380, 15)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_bass"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 685, -212, 0, 0, 0, 0, 54, -2)
+"points": PackedVector2Array(0, 0, 0, 0, 685, -194, 0, 0, 0, 0, 470, 15)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_synth"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 870, -137, 0, 0, 0, 0, 62, -6)
+"points": PackedVector2Array(0, 0, 0, 0, 870, -119, 0, 0, 0, 0, 560, 15)
 }
 point_count = 2
 
 [node name="PublicGoal" type="Control" unique_id=1841200320]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 744.0
-offset_bottom = 100.0
+offset_right = 930.0
+offset_bottom = 125.0
 mouse_filter = 2
 
 [node name="PublicGoalBar" parent="." unique_id=1841200321 instance=ExtResource("1_goalbar")]

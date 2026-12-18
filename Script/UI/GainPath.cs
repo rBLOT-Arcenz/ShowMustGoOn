@@ -40,6 +40,7 @@ public partial class GainPath : Path2D
 		GainPopup popup = PopupScene.Instantiate<GainPopup>();
 		AddChild(popup);
 		popup.Arrived += GoalBar.Bump;
-		popup.Fly(amount);
+		popup.ShowAmount(amount);
+		popup.Fly();
 	}
 }
