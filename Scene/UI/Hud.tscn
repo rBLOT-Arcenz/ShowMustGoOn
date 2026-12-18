@@ -14,7 +14,7 @@
 
 [sub_resource type="Curve2D" id="Curve2D_income"]
 _data = {
-"points": PackedVector2Array(0, 0, -15, -70, 550, 815, 55, 0, 0, 0, 455, 690)
+"points": PackedVector2Array(0, 0, -90, -50, 780, 92, 80, -30, 0, 0, 462, 86)
 }
 point_count = 2
 
@@ -41,19 +41,18 @@ mouse_filter = 2
 [node name="CashCounter" parent="Root/StatsBar" unique_id=201502471 instance=ExtResource("2_8kb8o")]
 custom_minimum_size = Vector2(290, 90)
 layout_mode = 0
-offset_left = 147.0
-offset_top = 629.0
-offset_right = 437.0
-offset_bottom = 719.0
-scale = Vector2(1.25, 1.25)
+offset_left = 172.0
+offset_top = 30.0
+offset_right = 462.0
+offset_bottom = 120.0
 Icon = ExtResource("4_fifv7")
 
 [node name="ShopPanel" type="Control" parent="Root" unique_id=1560840109 node_paths=PackedStringArray("StatCards", "GameplayCards")]
 anchors_preset = 0
 offset_left = 114.0
-offset_top = 63.0
+offset_top = 171.0
 offset_right = 587.0
-offset_bottom = 659.0
+offset_bottom = 801.0
 scale = Vector2(0.85, 0.85)
 mouse_filter = 2
 script = ExtResource("4_ry1yr")
@@ -70,9 +69,9 @@ theme_override_constants/separation = 60
 
 [node name="GameplayCards" type="VBoxContainer" parent="Root/ShopPanel" unique_id=1204477312]
 layout_mode = 0
-offset_top = 336.0
+offset_top = 370.0
 offset_right = 473.0
-offset_bottom = 596.0
+offset_bottom = 630.0
 mouse_filter = 2
 theme_override_constants/separation = 60
 
@@ -101,11 +100,11 @@ scale = Vector2(0.85, 0.85)
 [node name="MultiplierTexts" type="Node2D" parent="Root" unique_id=1754480310]
 
 [node name="Fame" parent="Root/MultiplierTexts" unique_id=1754480311 instance=ExtResource("17_multiplier")]
-position = Vector2(156, 118)
+position = Vector2(156, 226)
 Stat = 1
 
 [node name="Music" parent="Root/MultiplierTexts" unique_id=1754480312 instance=ExtResource("17_multiplier")]
-position = Vector2(156, 537)
+position = Vector2(156, 674)
 Stat = 4
 
 [node name="Perfect" parent="Root/MultiplierTexts" unique_id=1754480313 instance=ExtResource("17_multiplier")]

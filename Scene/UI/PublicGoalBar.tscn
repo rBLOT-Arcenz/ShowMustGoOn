@@ -6,8 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://bo1t5lcursgj" path="res://Art/UI/Shop/Counters/UI_Public_Bar_Fill.png" id="4_fill"]
 [ext_resource type="Texture2D" uid="uid://bn4fl02bpy5di" path="res://Art/UI/Shop/Upgrades/UI_Upgrade_Icon_Background.png" id="5_diamond"]
 [ext_resource type="Texture2D" uid="uid://dhsjf537u4ym4" path="res://Art/UI/Shop/Counters/UI_Public_Icon.png" id="6_icon"]
-[ext_resource type="Texture2D" uid="uid://d3iix5nrkfk3s" path="res://Art/UI/Shop/Counters/UI_Cash_Bubble.png" id="7_bubble"]
-[ext_resource type="Script" uid="uid://cwddtdltws7lf" path="res://Script/UI/PublicRateBubble.cs" id="8_rate"]
 [ext_resource type="Script" uid="uid://cpuufe30u000e" path="res://Script/UI/BarTrail.cs" id="9_trail"]
 
 [sub_resource type="Animation" id="Animation_reset"]
@@ -124,30 +122,6 @@ theme_override_colors/font_outline_color = Color(0.0627451, 0.07058824, 0.086274
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 32
 text = "500 / 100 000"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="RateBubble" type="TextureRect" parent="." unique_id=1841200343 node_paths=PackedStringArray("RateLabel")]
-layout_mode = 0
-offset_left = 52.0
-offset_top = -54.0
-offset_right = 173.0
-offset_bottom = 10.0
-mouse_filter = 2
-texture = ExtResource("7_bubble")
-expand_mode = 1
-script = ExtResource("8_rate")
-RateLabel = NodePath("RateLabel")
-
-[node name="RateLabel" type="Label" parent="RateBubble" unique_id=1841200344]
-layout_mode = 0
-offset_left = 3.0
-offset_top = 8.0
-offset_right = 117.0
-offset_bottom = 32.0
-theme_type_variation = &"CounterRate"
-theme_override_font_sizes/font_size = 16
-text = "+0/s"
 horizontal_alignment = 1
 vertical_alignment = 1
 

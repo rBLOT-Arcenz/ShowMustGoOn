@@ -64,7 +64,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(520, 759)]
+"values": [Vector2(746, 28)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -140,7 +140,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 1.4, 2.1),
 "transitions": PackedFloat32Array(-3, -3, -3),
 "update": 0,
-"values": [Vector2(402, 465), Vector2(402, 465), Vector2(520, 759)]
+"values": [Vector2(402, 465), Vector2(402, 465), Vector2(746, 28)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -216,7 +216,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 1.8, 2.6),
 "transitions": PackedFloat32Array(-3, -3, -3),
 "update": 0,
-"values": [Vector2(520, 759), Vector2(520, 759), Vector2(402, 465)]
+"values": [Vector2(746, 28), Vector2(746, 28), Vector2(402, 465)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -255,10 +255,10 @@ color = Color(0, 0, 0, 0)
 
 [node name="PublicGoalBar" parent="." unique_id=1841200330 instance=ExtResource("3_goalbar")]
 visible = false
-offset_left = 520.0
-offset_top = 759.0
-offset_right = 1450.0
-offset_bottom = 884.0
+offset_left = 746.0
+offset_top = 28.0
+offset_right = 1676.0
+offset_bottom = 153.0
 
 [node name="Animations" type="AnimationPlayer" parent="." unique_id=1754480103]
 libraries/ = SubResource("AnimationLibrary_transition")

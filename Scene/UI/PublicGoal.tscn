@@ -6,25 +6,25 @@
 
 [sub_resource type="Curve2D" id="Curve2D_guitar"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 305, -239, 0, 0, 0, 0, 290, 15)
+"points": PackedVector2Array(0, 0, 0, 0, 79, 492, 0, 0, 0, 0, 50, 141)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_drums"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 510, -229, 0, 0, 0, 0, 380, 15)
+"points": PackedVector2Array(0, 0, 0, 0, 284, 502, 0, 0, 0, 0, 65, 136)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_bass"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 685, -194, 0, 0, 0, 0, 470, 15)
+"points": PackedVector2Array(0, 0, 0, 0, 459, 537, 0, 0, 0, 0, 75, 131)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_synth"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 870, -119, 0, 0, 0, 0, 560, 15)
+"points": PackedVector2Array(0, 0, 0, 0, 644, 612, 0, 0, 0, 0, 85, 126)
 }
 point_count = 2
 
