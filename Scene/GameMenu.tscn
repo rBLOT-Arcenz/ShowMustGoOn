@@ -122,7 +122,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0000]
+"values": [0.0]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -171,6 +171,107 @@ tracks/8/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(1106, 829)]
+}
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Root/White:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-16, 0), Vector2(0, 0), Vector2(-16, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Root/Yellow:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, 1),
+"update": 0,
+"values": [Vector2(119, 0), Vector2(135, 0), Vector2(119, 0), Vector2(135, 0), Vector2(119, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/Root/TextureRect:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasLayer/Root/TextureRect:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, 1),
+"update": 0,
+"values": [0.0, -0.018, 0.0, 0.018, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/Root/Play:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.8, 1.25, 4),
+"transitions": PackedFloat32Array(1, -2, -2, 1, 1),
+"update": 0,
+"values": [Vector2(1124.32, 68.096), Vector2(1124.32, 68.096), Vector2(1138.32, 68.096), Vector2(1124.32, 68.096), Vector2(1124.32, 68.096)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CanvasLayer/Root/Settings:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.66, 0.96, 1.41, 4),
+"transitions": PackedFloat32Array(1, -2, -2, 1, 1),
+"update": 0,
+"values": [Vector2(1126, 305), Vector2(1126, 305), Vector2(1140, 305), Vector2(1126, 305), Vector2(1126, 305)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CanvasLayer/Root/CreditsButton:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.82, 1.12, 1.57, 4),
+"transitions": PackedFloat32Array(1, -2, -2, 1, 1),
+"update": 0,
+"values": [Vector2(1113.63, 562.258), Vector2(1113.63, 562.258), Vector2(1127.63, 562.258), Vector2(1113.63, 562.258), Vector2(1113.63, 562.258)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/Root/Quit:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.98, 1.28, 1.73, 4),
+"transitions": PackedFloat32Array(1, -2, -2, 1, 1),
+"update": 0,
+"values": [Vector2(1106, 829), Vector2(1106, 829), Vector2(1120, 829), Vector2(1106, 829), Vector2(1106, 829)]
 }
 
 [sub_resource type="Animation" id="Animation_intro"]
@@ -234,7 +335,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.4, 0.75),
 "transitions": PackedFloat32Array(1, 0.3, 1),
 "update": 0,
-"values": [-0.1200, -0.1200, 0.0000]
+"values": [-0.12, -0.12, 0.0]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -285,107 +386,6 @@ tracks/8/keys = {
 "values": [Vector2(1960, 829), Vector2(1960, 829), Vector2(1084, 829), Vector2(1106, 829)]
 }
 
-[sub_resource type="Animation" id="Animation_idle"]
-resource_name = "idle"
-length = 4
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("CanvasLayer/Root/White:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 2, 3, 4),
-"transitions": PackedFloat32Array(-2, -2, -2, -2, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(-16, 0), Vector2(0, 0), Vector2(-16, 0), Vector2(0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("CanvasLayer/Root/Yellow:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1, 2, 3, 4),
-"transitions": PackedFloat32Array(-2, -2, -2, -2, 1),
-"update": 0,
-"values": [Vector2(119, 0), Vector2(135, 0), Vector2(119, 0), Vector2(135, 0), Vector2(119, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("CanvasLayer/Root/TextureRect:scale")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 1, 2, 3, 4),
-"transitions": PackedFloat32Array(-2, -2, -2, -2, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("CanvasLayer/Root/TextureRect:rotation")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 1, 2, 3, 4),
-"transitions": PackedFloat32Array(-2, -2, -2, -2, 1),
-"update": 0,
-"values": [0.0000, -0.0180, 0.0000, 0.0180, 0.0000]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("CanvasLayer/Root/Play:position")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.5, 0.8, 1.25, 4),
-"transitions": PackedFloat32Array(1, -2, -2, 1, 1),
-"update": 0,
-"values": [Vector2(1124.32, 68.096), Vector2(1124.32, 68.096), Vector2(1138.32, 68.096), Vector2(1124.32, 68.096), Vector2(1124.32, 68.096)]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("CanvasLayer/Root/Settings:position")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.66, 0.96, 1.41, 4),
-"transitions": PackedFloat32Array(1, -2, -2, 1, 1),
-"update": 0,
-"values": [Vector2(1126, 305), Vector2(1126, 305), Vector2(1140, 305), Vector2(1126, 305), Vector2(1126, 305)]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("CanvasLayer/Root/CreditsButton:position")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.82, 1.12, 1.57, 4),
-"transitions": PackedFloat32Array(1, -2, -2, 1, 1),
-"update": 0,
-"values": [Vector2(1113.63, 562.258), Vector2(1113.63, 562.258), Vector2(1127.63, 562.258), Vector2(1113.63, 562.258), Vector2(1113.63, 562.258)]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("CanvasLayer/Root/Quit:position")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.98, 1.28, 1.73, 4),
-"transitions": PackedFloat32Array(1, -2, -2, 1, 1),
-"update": 0,
-"values": [Vector2(1106, 829), Vector2(1106, 829), Vector2(1120, 829), Vector2(1106, 829), Vector2(1106, 829)]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_menu"]
 _data = {
 &"RESET": SubResource("Animation_reset"),
@@ -419,39 +419,51 @@ grow_vertical = 2
 texture = ExtResource("2_psmp7")
 expand_mode = 2
 
-[node name="CreditsButton" parent="CanvasLayer/Root" unique_id=1339057263 instance=ExtResource("3_h5klw")]
+[node name="CreditsButton" parent="CanvasLayer/Root" unique_id=1339057263 node_paths=PackedStringArray("text") instance=ExtResource("3_h5klw")]
 layout_mode = 1
-offset_left = 153.62646
-offset_top = 22.2583
-offset_right = 664.40063
-offset_bottom = 195.09094
+offset_left = 153.63
+offset_top = 22.257996
+offset_right = 664.4042
+offset_bottom = 195.09064
 rotation = 0.0861841
-textToShow = "CREDITS"
+text = Object(Label,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":2,"auto_translate_mode":0,"editor_description":"","visible":true,"modulate":Color(1, 1, 1, 1),"self_modulate":Color(1, 1, 1, 1),"show_behind_parent":false,"top_level":false,"clip_children":0,"oversampling_with_scale":0,"light_mask":1,"visibility_layer":1,"z_index":0,"z_as_relative":true,"y_sort_enabled":false,"texture_filter":0,"texture_repeat":0,"material":null,"use_parent_material":false,"custom_minimum_size":Vector2(0, 0),"custom_maximum_size":Vector2(-1, -1),"propagate_maximum_size":false,"clip_contents":false,"layout_mode":2,"size_flags_horizontal":1,"size_flags_vertical":4,"size_flags_stretch_ratio":1.0,"offset_transform_enabled":false,"offset_transform_position":Vector2(0, 0),"offset_transform_position_ratio":Vector2(0, 0),"offset_transform_scale":Vector2(1, 1),"offset_transform_rotation":0.0,"offset_transform_pivot":Vector2(0, 0),"offset_transform_pivot_ratio":Vector2(0.5, 0.5),"offset_transform_visual_only":true,"localize_numeral_system":true,"layout_direction":0,"translation_context":&"","tooltip_text":"","tooltip_auto_translate_mode":0,"focus_neighbor_left":NodePath(""),"focus_neighbor_top":NodePath(""),"focus_neighbor_right":NodePath(""),"focus_neighbor_bottom":NodePath(""),"focus_next":NodePath(""),"focus_previous":NodePath(""),"focus_mode":0,"focus_behavior_recursive":0,"mouse_filter":1,"mouse_behavior_recursive":0,"mouse_force_pass_scroll_events":true,"mouse_default_cursor_shape":0,"shortcut_context":null,"accessibility_name":"","accessibility_description":"","accessibility_live":0,"accessibility_controls_nodes":Array[NodePath]([]),"accessibility_described_by_nodes":Array[NodePath]([]),"accessibility_labeled_by_nodes":Array[NodePath]([]),"accessibility_flow_to_nodes":Array[NodePath]([]),"theme":null,"theme_type_variation":&"","theme_override_colors/font_color":Color(0, 0, 0, 1),"theme_override_fonts/font":ExtResource("7_qaly5"),"theme_override_font_sizes/font_size":64,"text":"TEXT","label_settings":null,"horizontal_alignment":0,"vertical_alignment":0,"autowrap_mode":0,"autowrap_trim_flags":192,"justification_flags":163,"paragraph_separator":"\\n","clip_text":false,"text_overrun_behavior":0,"ellipsis_char":"…","uppercase":false,"tab_stops":PackedFloat32Array(),"lines_skipped":0,"max_lines_visible":-1,"visible_characters":-1,"visible_characters_behavior":0,"visible_ratio":1.0,"text_direction":0,"language":"","structured_text_bidi_override":0,"structured_text_bidi_override_options":[],"script":null)
 
-[node name="Play" parent="CanvasLayer/Root" unique_id=2130117443 instance=ExtResource("3_h5klw")]
+textToShow = "CREDITS"
+text = NodePath("Control/HSplitContainer/Label")
+
+[node name="Play" parent="CanvasLayer/Root" unique_id=2130117443 node_paths=PackedStringArray("text") instance=ExtResource("3_h5klw")]
 layout_mode = 1
-offset_left = 164.31506
+offset_left = 164.31995
 offset_top = -471.904
-offset_right = 786.68506
+offset_right = 786.68994
 offset_bottom = -266.09607
 rotation = -0.10450964
+text = Object(Label,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":2,"auto_translate_mode":0,"editor_description":"","visible":true,"modulate":Color(1, 1, 1, 1),"self_modulate":Color(1, 1, 1, 1),"show_behind_parent":false,"top_level":false,"clip_children":0,"oversampling_with_scale":0,"light_mask":1,"visibility_layer":1,"z_index":0,"z_as_relative":true,"y_sort_enabled":false,"texture_filter":0,"texture_repeat":0,"material":null,"use_parent_material":false,"custom_minimum_size":Vector2(0, 0),"custom_maximum_size":Vector2(-1, -1),"propagate_maximum_size":false,"clip_contents":false,"layout_mode":2,"size_flags_horizontal":1,"size_flags_vertical":4,"size_flags_stretch_ratio":1.0,"offset_transform_enabled":false,"offset_transform_position":Vector2(0, 0),"offset_transform_position_ratio":Vector2(0, 0),"offset_transform_scale":Vector2(1, 1),"offset_transform_rotation":0.0,"offset_transform_pivot":Vector2(0, 0),"offset_transform_pivot_ratio":Vector2(0.5, 0.5),"offset_transform_visual_only":true,"localize_numeral_system":true,"layout_direction":0,"translation_context":&"","tooltip_text":"","tooltip_auto_translate_mode":0,"focus_neighbor_left":NodePath(""),"focus_neighbor_top":NodePath(""),"focus_neighbor_right":NodePath(""),"focus_neighbor_bottom":NodePath(""),"focus_next":NodePath(""),"focus_previous":NodePath(""),"focus_mode":0,"focus_behavior_recursive":0,"mouse_filter":1,"mouse_behavior_recursive":0,"mouse_force_pass_scroll_events":true,"mouse_default_cursor_shape":0,"shortcut_context":null,"accessibility_name":"","accessibility_description":"","accessibility_live":0,"accessibility_controls_nodes":Array[NodePath]([]),"accessibility_described_by_nodes":Array[NodePath]([]),"accessibility_labeled_by_nodes":Array[NodePath]([]),"accessibility_flow_to_nodes":Array[NodePath]([]),"theme":null,"theme_type_variation":&"","theme_override_colors/font_color":Color(0, 0, 0, 1),"theme_override_fonts/font":ExtResource("7_qaly5"),"theme_override_font_sizes/font_size":64,"text":"TEXT","label_settings":null,"horizontal_alignment":0,"vertical_alignment":0,"autowrap_mode":0,"autowrap_trim_flags":192,"justification_flags":163,"paragraph_separator":"\\n","clip_text":false,"text_overrun_behavior":0,"ellipsis_char":"…","uppercase":false,"tab_stops":PackedFloat32Array(),"lines_skipped":0,"max_lines_visible":-1,"visible_characters":-1,"visible_characters_behavior":0,"visible_ratio":1.0,"text_direction":0,"language":"","structured_text_bidi_override":0,"structured_text_bidi_override_options":[],"script":null)
 
-[node name="Settings" parent="CanvasLayer/Root" unique_id=1293671236 instance=ExtResource("3_h5klw")]
+text = NodePath("Control/HSplitContainer/Label")
+
+[node name="Settings" parent="CanvasLayer/Root" unique_id=1293671236 node_paths=PackedStringArray("text") instance=ExtResource("3_h5klw")]
 layout_mode = 1
 offset_left = 166.0
 offset_top = -235.0
 offset_right = 744.0
 offset_bottom = -24.0
-textToShow = "SETTINGS"
+text = Object(Label,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":2,"auto_translate_mode":0,"editor_description":"","visible":true,"modulate":Color(1, 1, 1, 1),"self_modulate":Color(1, 1, 1, 1),"show_behind_parent":false,"top_level":false,"clip_children":0,"oversampling_with_scale":0,"light_mask":1,"visibility_layer":1,"z_index":0,"z_as_relative":true,"y_sort_enabled":false,"texture_filter":0,"texture_repeat":0,"material":null,"use_parent_material":false,"custom_minimum_size":Vector2(0, 0),"custom_maximum_size":Vector2(-1, -1),"propagate_maximum_size":false,"clip_contents":false,"layout_mode":2,"size_flags_horizontal":1,"size_flags_vertical":4,"size_flags_stretch_ratio":1.0,"offset_transform_enabled":false,"offset_transform_position":Vector2(0, 0),"offset_transform_position_ratio":Vector2(0, 0),"offset_transform_scale":Vector2(1, 1),"offset_transform_rotation":0.0,"offset_transform_pivot":Vector2(0, 0),"offset_transform_pivot_ratio":Vector2(0.5, 0.5),"offset_transform_visual_only":true,"localize_numeral_system":true,"layout_direction":0,"translation_context":&"","tooltip_text":"","tooltip_auto_translate_mode":0,"focus_neighbor_left":NodePath(""),"focus_neighbor_top":NodePath(""),"focus_neighbor_right":NodePath(""),"focus_neighbor_bottom":NodePath(""),"focus_next":NodePath(""),"focus_previous":NodePath(""),"focus_mode":0,"focus_behavior_recursive":0,"mouse_filter":1,"mouse_behavior_recursive":0,"mouse_force_pass_scroll_events":true,"mouse_default_cursor_shape":0,"shortcut_context":null,"accessibility_name":"","accessibility_description":"","accessibility_live":0,"accessibility_controls_nodes":Array[NodePath]([]),"accessibility_described_by_nodes":Array[NodePath]([]),"accessibility_labeled_by_nodes":Array[NodePath]([]),"accessibility_flow_to_nodes":Array[NodePath]([]),"theme":null,"theme_type_variation":&"","theme_override_colors/font_color":Color(0, 0, 0, 1),"theme_override_fonts/font":ExtResource("7_qaly5"),"theme_override_font_sizes/font_size":64,"text":"TEXT","label_settings":null,"horizontal_alignment":0,"vertical_alignment":0,"autowrap_mode":0,"autowrap_trim_flags":192,"justification_flags":163,"paragraph_separator":"\\n","clip_text":false,"text_overrun_behavior":0,"ellipsis_char":"…","uppercase":false,"tab_stops":PackedFloat32Array(),"lines_skipped":0,"max_lines_visible":-1,"visible_characters":-1,"visible_characters_behavior":0,"visible_ratio":1.0,"text_direction":0,"language":"","structured_text_bidi_override":0,"structured_text_bidi_override_options":[],"script":null)
 
-[node name="Quit" parent="CanvasLayer/Root" unique_id=1754480931 instance=ExtResource("3_h5klw")]
+textToShow = "SETTINGS"
+text = NodePath("Control/HSplitContainer/Label")
+
+[node name="Quit" parent="CanvasLayer/Root" unique_id=1754480931 node_paths=PackedStringArray("text") instance=ExtResource("3_h5klw")]
 layout_mode = 1
 offset_left = 146.0
 offset_top = 289.0
 offset_right = 586.0
 offset_bottom = 438.0
-rotation = 0.1483530
+rotation = 0.148353
+text = Object(Label,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":2,"auto_translate_mode":0,"editor_description":"","visible":true,"modulate":Color(1, 1, 1, 1),"self_modulate":Color(1, 1, 1, 1),"show_behind_parent":false,"top_level":false,"clip_children":0,"oversampling_with_scale":0,"light_mask":1,"visibility_layer":1,"z_index":0,"z_as_relative":true,"y_sort_enabled":false,"texture_filter":0,"texture_repeat":0,"material":null,"use_parent_material":false,"custom_minimum_size":Vector2(0, 0),"custom_maximum_size":Vector2(-1, -1),"propagate_maximum_size":false,"clip_contents":false,"layout_mode":2,"size_flags_horizontal":1,"size_flags_vertical":4,"size_flags_stretch_ratio":1.0,"offset_transform_enabled":false,"offset_transform_position":Vector2(0, 0),"offset_transform_position_ratio":Vector2(0, 0),"offset_transform_scale":Vector2(1, 1),"offset_transform_rotation":0.0,"offset_transform_pivot":Vector2(0, 0),"offset_transform_pivot_ratio":Vector2(0.5, 0.5),"offset_transform_visual_only":true,"localize_numeral_system":true,"layout_direction":0,"translation_context":&"","tooltip_text":"","tooltip_auto_translate_mode":0,"focus_neighbor_left":NodePath(""),"focus_neighbor_top":NodePath(""),"focus_neighbor_right":NodePath(""),"focus_neighbor_bottom":NodePath(""),"focus_next":NodePath(""),"focus_previous":NodePath(""),"focus_mode":0,"focus_behavior_recursive":0,"mouse_filter":1,"mouse_behavior_recursive":0,"mouse_force_pass_scroll_events":true,"mouse_default_cursor_shape":0,"shortcut_context":null,"accessibility_name":"","accessibility_description":"","accessibility_live":0,"accessibility_controls_nodes":Array[NodePath]([]),"accessibility_described_by_nodes":Array[NodePath]([]),"accessibility_labeled_by_nodes":Array[NodePath]([]),"accessibility_flow_to_nodes":Array[NodePath]([]),"theme":null,"theme_type_variation":&"","theme_override_colors/font_color":Color(0, 0, 0, 1),"theme_override_fonts/font":ExtResource("7_qaly5"),"theme_override_font_sizes/font_size":64,"text":"TEXT","label_settings":null,"horizontal_alignment":0,"vertical_alignment":0,"autowrap_mode":0,"autowrap_trim_flags":192,"justification_flags":163,"paragraph_separator":"\\n","clip_text":false,"text_overrun_behavior":0,"ellipsis_char":"…","uppercase":false,"tab_stops":PackedFloat32Array(),"lines_skipped":0,"max_lines_visible":-1,"visible_characters":-1,"visible_characters_behavior":0,"visible_ratio":1.0,"text_direction":0,"language":"","structured_text_bidi_override":0,"structured_text_bidi_override_options":[],"script":null)
+
 textToShow = "QUIT"
+text = NodePath("Control/HSplitContainer/Label")
 
 [node name="Yellow" type="TextureRect" parent="CanvasLayer/Root" unique_id=1328303009]
 layout_mode = 0
@@ -470,8 +482,8 @@ texture = ExtResource("4_qaly5")
 
 [node name="Pink" type="TextureRect" parent="CanvasLayer/Root" unique_id=1685044827]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 3978.0
+offset_bottom = 4320.0
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("5_pvmhy")
 
@@ -485,7 +497,6 @@ pivot_offset = Vector2(362, 162)
 texture = ExtResource("7_kv58a")
 
 [node name="Credits" type="Panel" parent="CanvasLayer" unique_id=1163306871]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -560,7 +571,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 42
 text = "Voix :
-Bassiste: Godéré Roxane
+Batterie: Godéré Roxane
 Guitariste: Bouillaud Alexane
 Bassiste: Sanches Sara
 Synthé: M'haouch Nadia
