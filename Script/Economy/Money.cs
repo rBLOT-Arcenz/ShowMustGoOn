@@ -1,4 +1,5 @@
 using Godot;
+using ShowMustGoOn.Core;
 
 namespace ShowMustGoOn.Economy;
 
@@ -8,12 +9,16 @@ public partial class Money : Node
 	[Export] public Fame Fame { get; private set; }
 
 	private Stat _balance;
+	private bool increaseBalancePaused = false;
 
 	public IReadOnlyStat Balance { get { return _balance; } }
 
 	public override void _Ready()
 	{
-		if (Tuning == null)
+		GameEvents.Instance.MusicTransitionStarted += PauseBalanceIncrease;
+		GameEvents.Instance.NoteScored += ResumeBalanceIncrease;
+
+        if (Tuning == null)
 		{
 			GD.PushError("Money: Tuning is null, creating one...");
 			Tuning = new EconomyTuning();
@@ -26,9 +31,15 @@ public partial class Money : Node
 		}
 	}
 
+    public override void _ExitTree()
+    {
+        GameEvents.Instance.MusicTransitionStarted -= PauseBalanceIncrease;
+        GameEvents.Instance.NoteScored -= ResumeBalanceIncrease;
+    }
+
 	public override void _Process(double delta)
 	{
-		if (Fame == null)
+		if (Fame == null || increaseBalancePaused)
 		{
 			return;
 		}
@@ -54,11 +65,24 @@ public partial class Money : Node
 
 	public float GetIncomePerSecond()
 	{
-		if (Fame == null)
+		if (Fame == null ||increaseBalancePaused)
 		{
 			return 0f;
 		}
 
 		return Fame.Spectators.Value * Tuning.IncomePerSpectatorPerSecond;
-	}
+    }
+
+    void PauseBalanceIncrease()
+    {
+		increaseBalancePaused = true;
+    }
+
+    void ResumeBalanceIncrease(Judgement judgement, Instruments musician, float comboMultiplier)
+    {
+		if (increaseBalancePaused) 
+		{
+			increaseBalancePaused = false;
+		}
+    }
 }
