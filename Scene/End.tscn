@@ -2,12 +2,28 @@
 
 [ext_resource type="Texture2D" uid="uid://b64fstbyj1x8h" path="res://Art/Sprites/SP_endScreen.png" id="1_hkhen"]
 [ext_resource type="FontFile" uid="uid://dbbbiedxoravu" path="res://Art/UI/Fonts/Phonk_Regular_DEMO.otf" id="2_phonk"]
-[ext_resource type="Script" uid="uid://du1axdw1j705w" path="res://Script/UI/ChangeSceneButton.cs" id="3_button"]
-[ext_resource type="Script" uid="uid://dkn18sjnkqp1j" path="res://Script/UI/ButtonSound.cs" id="20_btnsound"]
+[ext_resource type="Texture2D" uid="uid://5ca5gb5b7po" path="res://Art/UI/GameMenu/UI_GameMenu_BackIcon_Yellow.png" id="4_yellow"]
+[ext_resource type="Texture2D" uid="uid://c5t1cures5o18" path="res://Art/UI/GameMenu/UI_GameMenu_BackIcon_White.png" id="5_white"]
+[ext_resource type="Texture2D" uid="uid://cf8gm83emq3i2" path="res://Art/UI/GameMenu/UI_GameMenu_BackIcon_Pink.png" id="6_pink"]
+[ext_resource type="PackedScene" uid="uid://b6fpq7n6ofp52" path="res://Scene/UI/GameMenuButton.tscn" id="7_button"]
+[ext_resource type="Script" uid="uid://cjuqaw84m7ng7" path="res://Script/UI/ButtonSceneChange.cs" id="8_change"]
 
-[sub_resource type="Animation" id="Animation_fade_in"]
-resource_name = "fade_in"
-length = 2.0
+[sub_resource type="LabelSettings" id="LabelSettings_white"]
+font = ExtResource("2_phonk")
+font_size = 190
+outline_size = 48
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yellow"]
+font = ExtResource("2_phonk")
+font_size = 190
+font_color = Color(0.9372549, 0.90588236, 0.12156863, 1)
+outline_size = 48
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_reset"]
+resource_name = "RESET"
+length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -15,15 +31,314 @@ tracks/0/path = NodePath("Black:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 2),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Picture:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Picture:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Title:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Title:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.0600]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MenuButton:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(120, 846)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("White:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-330, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Yellow:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-211, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Pink:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-330, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_intro"]
+resource_name = "intro"
+length = 4.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Black:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Picture:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5, 2.5, 3.4),
+"transitions": PackedFloat32Array(1, -2, -2, 1),
+"update": 0,
+"values": [Vector2(-864, -972), Vector2(-1728, -972), Vector2(-864, -11), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Picture:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5, 2.5, 3.4),
+"transitions": PackedFloat32Array(1, -2, -2, 1),
+"update": 0,
+"values": [Vector2(1.9, 1.9), Vector2(1.9, 1.9), Vector2(1.45, 1.45), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("White:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.9, 3.3),
+"transitions": PackedFloat32Array(1, 0.3, 1),
+"update": 0,
+"values": [Vector2(-1180, 0), Vector2(-1180, 0), Vector2(-330, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Yellow:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 2.98, 3.38),
+"transitions": PackedFloat32Array(1, 0.3, 1),
+"update": 0,
+"values": [Vector2(-1440, 0), Vector2(-1440, 0), Vector2(-211, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Pink:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3.06, 3.46),
+"transitions": PackedFloat32Array(1, 0.3, 1),
+"update": 0,
+"values": [Vector2(-1330, 0), Vector2(-1330, 0), Vector2(-330, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Title:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 3.35, 3.55, 3.75),
+"transitions": PackedFloat32Array(1, 0.3, -2, 1),
+"update": 0,
+"values": [Vector2(0.01, 0.01), Vector2(0.01, 0.01), Vector2(1.15, 1.15), Vector2(1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Title:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 3.35, 3.75),
+"transitions": PackedFloat32Array(1, 0.3, 1),
+"update": 0,
+"values": [-0.2000, -0.2000, -0.0600]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("MenuButton:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 3.75, 4, 4.15),
+"transitions": PackedFloat32Array(1, 0.3, -2, 1),
+"update": 0,
+"values": [Vector2(-520, 846), Vector2(-520, 846), Vector2(146, 846), Vector2(120, 846)]
+}
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Picture:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(-2, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-96, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Picture:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(-2, -2, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("White:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(-330, 0), Vector2(-346, 0), Vector2(-330, 0), Vector2(-346, 0), Vector2(-330, 0), Vector2(-346, 0), Vector2(-330, 0), Vector2(-346, 0), Vector2(-330, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Yellow:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(-211, 0), Vector2(-195, 0), Vector2(-211, 0), Vector2(-195, 0), Vector2(-211, 0), Vector2(-195, 0), Vector2(-211, 0), Vector2(-195, 0), Vector2(-211, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Title:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Title:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [-0.0600, -0.0780, -0.0600, -0.0420, -0.0600, -0.0780, -0.0600, -0.0420, -0.0600]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("MenuButton:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1, 1.3, 1.75, 5, 5.3, 5.75, 8),
+"transitions": PackedFloat32Array(1, -2, -2, 1, -2, -2, 1, 1),
+"update": 0,
+"values": [Vector2(120, 846), Vector2(120, 846), Vector2(136, 846), Vector2(120, 846), Vector2(120, 846), Vector2(136, 846), Vector2(120, 846), Vector2(120, 846)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_end"]
 _data = {
-&"fade_in": SubResource("Animation_fade_in")
+&"RESET": SubResource("Animation_reset"),
+&"idle": SubResource("Animation_idle"),
+&"intro": SubResource("Animation_intro")
 }
 
 [node name="End" type="Control" unique_id=1754480201]
@@ -35,52 +350,93 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Picture" type="TextureRect" parent="." unique_id=1754480202]
-modulate = Color(0.35, 0.35, 0.35, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("1_hkhen")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="EndLavel" type="Label" parent="." unique_id=1754480203]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_phonk")
-theme_override_font_sizes/font_size = 160
-text = "FIN"
-horizontal_alignment = 1
+[node name="Yellow" type="TextureRect" parent="." unique_id=1754480951]
+layout_mode = 0
+offset_left = -211.0
+offset_right = -171.0
+offset_bottom = 40.0
+scale = Vector2(0.25, 0.25)
+mouse_filter = 2
+texture = ExtResource("4_yellow")
+
+[node name="White" type="TextureRect" parent="." unique_id=1754480952]
+layout_mode = 0
+offset_left = -330.0
+offset_right = -290.0
+offset_bottom = 40.0
+scale = Vector2(0.25, 0.25)
+mouse_filter = 2
+texture = ExtResource("5_white")
+
+[node name="Pink" type="TextureRect" parent="." unique_id=1754480953]
+layout_mode = 0
+offset_left = -330.0
+offset_right = -290.0
+offset_bottom = 40.0
+scale = Vector2(0.25, 0.25)
+mouse_filter = 2
+texture = ExtResource("6_pink")
+
+[node name="Title" type="Control" parent="." unique_id=1754480954]
+anchors_preset = 0
+offset_left = 60.0
+offset_top = 330.0
+offset_right = 760.0
+offset_bottom = 700.0
+rotation = -0.06
+pivot_offset = Vector2(350, 185)
+mouse_filter = 2
+
+[node name="Sold" type="Label" parent="Title" unique_id=1754480955]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 0.0
+offset_right = 720.0
+offset_bottom = 200.0
+text = "SOLD"
+label_settings = SubResource("LabelSettings_white")
 vertical_alignment = 1
 
-[node name="MenuButton" type="Button" parent="." unique_id=1754480206]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -150.0
-offset_top = -260.0
-offset_right = 150.0
-offset_bottom = -180.0
-grow_horizontal = 2
-grow_vertical = 0
-focus_mode = 0
-theme_override_font_sizes/font_size = 32
-text = "Menu"
-script = ExtResource("3_button")
-ScenePath = "res://Scene/GameMenu.tscn"
+[node name="Out" type="Label" parent="Title" unique_id=1754480956]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 165.0
+offset_right = 850.0
+offset_bottom = 365.0
+text = "OUT"
+label_settings = SubResource("LabelSettings_yellow")
+vertical_alignment = 1
 
-[node name="ButtonSound" type="Node" parent="MenuButton" unique_id=1754480811 node_paths=PackedStringArray("Button")]
-script = ExtResource("20_btnsound")
+[node name="MenuButton" parent="." unique_id=1754480206 instance=ExtResource("7_button")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 120.0
+offset_top = 846.0
+offset_right = 560.0
+offset_bottom = 995.0
+rotation = 0.05
+focus_mode = 0
+textToShow = "MENU"
+
+[node name="SceneChange" type="Node" parent="MenuButton" unique_id=1754480957 node_paths=PackedStringArray("Button")]
+script = ExtResource("8_change")
 Button = NodePath("..")
+ScenePath = "res://Scene/GameMenu.tscn"
 
 [node name="Black" type="ColorRect" parent="." unique_id=1754480204]
 layout_mode = 1
@@ -94,4 +450,5 @@ color = Color(0, 0, 0, 1)
 
 [node name="Animations" type="AnimationPlayer" parent="." unique_id=1754480205]
 libraries/ = SubResource("AnimationLibrary_end")
-autoplay = &"fade_in"
+autoplay = &"intro"
+next/intro = &"idle"
