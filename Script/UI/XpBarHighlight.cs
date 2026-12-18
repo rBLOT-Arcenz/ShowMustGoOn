@@ -1,6 +1,7 @@
 using Godot;
 using ShowMustGoOn.Band;
 using ShowMustGoOn.Core;
+using System.Drawing;
 
 namespace ShowMustGoOn.UI;
 
@@ -41,8 +42,9 @@ public partial class XpBarHighlight : Node
 
 		MusicianLook look = Look.Get(Musician.Instrument);
 		if (look != null)
-		{
-			Bar.SetColor(look.Color);
+        {
+            GD.Print("color = " + look.Color);
+            Bar.SetColor(look.Color);
 		}
 	}
 

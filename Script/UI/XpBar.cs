@@ -1,4 +1,5 @@
 using Godot;
+using ShowMustGoOn.Band;
 
 namespace ShowMustGoOn.UI;
 
@@ -11,6 +12,7 @@ public partial class XpBar : Control
 	[Export] public TextureRect Outline { get; private set; }
 	[Export] public Label GainLabel { get; private set; }
 	[Export] public AnimationPlayer Animations { get; private set; }
+	[Export] public Label MultiplicatorLevel { get; private set; }
 
 	public override void _Ready()
 	{
@@ -71,6 +73,10 @@ public partial class XpBar : Control
 		{
 			Outline.SelfModulate = color;
 		}
+		if (MultiplicatorLevel != null)
+		{
+			MultiplicatorLevel.AddThemeColorOverride("font_shadow_color", color);
+		}
 	}
 
 	public void SetOutlined(bool isOutlined)
@@ -84,6 +90,7 @@ public partial class XpBar : Control
 	public void SetProgress(int level, int xpInLevel, int xpToNextLevel)
 	{
 		bool isMax = xpToNextLevel == 0;
+		MultiplicatorLevel.Text = "x" + level;
 
 		if (Bar != null)
 		{
