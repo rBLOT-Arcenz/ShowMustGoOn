@@ -50,8 +50,8 @@ _data = {
 [node name="PublicGoalBar" type="Control" unique_id=1841200301 node_paths=PackedStringArray("Bar", "ValueLabel", "Animations")]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 744.0
-offset_bottom = 100.0
+offset_right = 930.0
+offset_bottom = 125.0
 mouse_filter = 2
 script = ExtResource("1_goalbar")
 Tuning = ExtResource("2_tuning")
@@ -62,10 +62,10 @@ Animations = NodePath("AnimationPlayer")
 [node name="Background" type="TextureRect" parent="." unique_id=1841200302]
 texture_filter = 4
 layout_mode = 0
-offset_left = 48.0
-offset_top = 6.0
-offset_right = 748.0
-offset_bottom = 76.0
+offset_left = 60.0
+offset_top = 8.0
+offset_right = 935.0
+offset_bottom = 95.0
 mouse_filter = 2
 texture = ExtResource("3_background")
 expand_mode = 1
@@ -73,10 +73,10 @@ expand_mode = 1
 [node name="Trail" type="TextureProgressBar" parent="." unique_id=1841200341 node_paths=PackedStringArray("Source")]
 self_modulate = Color(1, 0.25, 0.3, 1)
 layout_mode = 0
-offset_left = 100.0
-offset_top = 40.0
-offset_right = 731.0
-offset_bottom = 60.0
+offset_left = 125.0
+offset_top = 50.0
+offset_right = 914.0
+offset_bottom = 75.0
 mouse_filter = 2
 step = 0.0
 nine_patch_stretch = true
@@ -86,53 +86,53 @@ Source = NodePath("../Bar")
 
 [node name="Bar" type="TextureProgressBar" parent="." unique_id=1841200303]
 layout_mode = 0
-offset_left = 100.0
-offset_top = 40.0
-offset_right = 731.0
-offset_bottom = 60.0
+offset_left = 125.0
+offset_top = 50.0
+offset_right = 914.0
+offset_bottom = 75.0
 mouse_filter = 2
 nine_patch_stretch = true
 texture_progress = ExtResource("4_fill")
 
 [node name="Diamond" type="TextureRect" parent="." unique_id=1841200304]
 layout_mode = 0
-offset_right = 100.0
-offset_bottom = 100.0
+offset_right = 125.0
+offset_bottom = 125.0
 mouse_filter = 2
 texture = ExtResource("5_diamond")
 expand_mode = 1
 
 [node name="IconRect" type="TextureRect" parent="." unique_id=1841200305]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 12.0
-offset_right = 93.0
-offset_bottom = 95.0
-pivot_offset = Vector2(40, 37)
+offset_left = 12.0
+offset_top = 15.0
+offset_right = 116.0
+offset_bottom = 119.0
+pivot_offset = Vector2(50, 46)
 mouse_filter = 2
 texture = ExtResource("6_icon")
 expand_mode = 1
 
 [node name="ValueLabel" type="Label" parent="." unique_id=1841200306]
 layout_mode = 0
-offset_left = 100.0
-offset_top = 34.0
-offset_right = 731.0
-offset_bottom = 66.0
+offset_left = 125.0
+offset_top = 42.0
+offset_right = 914.0
+offset_bottom = 83.0
 theme_type_variation = &"CounterValue"
 theme_override_colors/font_outline_color = Color(0.0627451, 0.07058824, 0.08627451, 1)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 32
 text = "500 / 100 000"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="RateBubble" type="TextureRect" parent="." unique_id=1841200343 node_paths=PackedStringArray("RateLabel")]
 layout_mode = 0
-offset_left = 42.0
-offset_top = -43.0
-offset_right = 139.0
-offset_bottom = 8.0
+offset_left = 52.0
+offset_top = -54.0
+offset_right = 173.0
+offset_bottom = 10.0
 mouse_filter = 2
 texture = ExtResource("7_bubble")
 expand_mode = 1
@@ -141,11 +141,12 @@ RateLabel = NodePath("RateLabel")
 
 [node name="RateLabel" type="Label" parent="RateBubble" unique_id=1841200344]
 layout_mode = 0
-offset_left = 2.0
-offset_top = 6.0
-offset_right = 94.0
-offset_bottom = 26.0
+offset_left = 3.0
+offset_top = 8.0
+offset_right = 117.0
+offset_bottom = 32.0
 theme_type_variation = &"CounterRate"
+theme_override_font_sizes/font_size = 16
 text = "+0/s"
 horizontal_alignment = 1
 vertical_alignment = 1

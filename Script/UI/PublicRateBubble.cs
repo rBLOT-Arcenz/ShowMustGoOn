@@ -70,14 +70,14 @@ public partial class PublicRateBubble : TextureRect
 
 	private void ShowRate()
 	{
-		if (_rate < 0f)
+		if (_rate <= -1f)
 		{
 			RateLabel.Text = "-" + NumberFormat.FormatCompact(-_rate) + "/s";
 			Modulate = LossColor;
 			return;
 		}
 
-		RateLabel.Text = "+" + NumberFormat.FormatCompact(_rate) + "/s";
+		RateLabel.Text = "+" + NumberFormat.FormatCompact(Mathf.Max(_rate, 0f)) + "/s";
 		Modulate = Colors.White;
 	}
 }

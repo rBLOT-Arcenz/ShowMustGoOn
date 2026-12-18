@@ -7,9 +7,11 @@ public partial class Money : Node
 {
 	[Export] public EconomyTuning Tuning { get; private set; }
 	[Export] public Fame Fame { get; private set; }
+	[Export] public float EarningInterval { get; private set; } = 1f;
 
 	private Stat _balance;
 	private bool increaseBalancePaused = false;
+	private float _sinceEarning;
 
 	public IReadOnlyStat Balance { get { return _balance; } }
 
@@ -45,6 +47,24 @@ public partial class Money : Node
 		}
 
 		_balance.Add(GetIncomePerSecond() * (float)delta);
+		AnnounceEarning((float)delta);
+	}
+
+	private void AnnounceEarning(float delta)
+	{
+		if (GetIncomePerSecond() < 1f)
+		{
+			return;
+		}
+
+		_sinceEarning += delta;
+		if (_sinceEarning < EarningInterval)
+		{
+			return;
+		}
+
+		_sinceEarning = 0f;
+		GameEvents.Instance.EmitMoneyEarned();
 	}
 
 	public bool TrySpend(float amount)

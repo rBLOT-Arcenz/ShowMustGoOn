@@ -92,9 +92,9 @@ position = Vector2(0, 10)
 
 [node name="PublicGoal" parent="." unique_id=1841200310 instance=ExtResource("33_goal")]
 offset_left = 520.0
-offset_top = 777.0
-offset_right = 1264.0
-offset_bottom = 877.0
+offset_top = 759.0
+offset_right = 1450.0
+offset_bottom = 884.0
 
 [node name="BandManager" type="Node" parent="." unique_id=897611329 node_paths=PackedStringArray("Inventory")]
 script = ExtResource("17_ilbig")
