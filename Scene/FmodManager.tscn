@@ -76,7 +76,6 @@ parameters/Music = 0.0
 [node name="CrowdFmodEmitter" type="FmodEventEmitter2D" parent="." unique_id=676559735]
 event = Vector4i(1975402194, 1316397398, -680671098, 1731118919)
 parameters/Crowdness = 0.0
-parameters/LimitingVoice = 0.0
 
 [node name="SelectDrummer" type="FmodEventEmitter2D" parent="." unique_id=2127929989]
 event = Vector4i(1133646, 1292503383, -2007542898, 1959703781)
@@ -131,13 +130,13 @@ event = Vector4i(174049981, 1089682461, 2125772160, -946659997)
 event = Vector4i(-1118589682, 1178801552, 737624723, -983123313)
 
 [node name="NameDrummer" type="FmodEventEmitter2D" parent="." unique_id=677662261]
-event = Vector4i(-1250173280, 1138690465, -1326109824, 756052047)
-
-[node name="NameBassist" type="FmodEventEmitter2D" parent="." unique_id=1511911446]
 event = Vector4i(-894578256, 1118212520, 725462432, 346665407)
 
-[node name="NameSynth" type="FmodEventEmitter2D" parent="." unique_id=1236299686]
+[node name="NameBassist" type="FmodEventEmitter2D" parent="." unique_id=1511911446]
 event = Vector4i(-648855333, 1287489564, 1378770855, -1652219769)
+
+[node name="NameSynth" type="FmodEventEmitter2D" parent="." unique_id=1236299686]
+event = Vector4i(-1250173280, 1138690465, -1326109824, 756052047)
 
 [node name="KillingIt" type="FmodEventEmitter2D" parent="." unique_id=1531105596]
 event = Vector4i(722863291, 1105349045, -1703739723, 35280982)
