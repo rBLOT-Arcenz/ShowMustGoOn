@@ -90,27 +90,36 @@ expand_mode = 2
 [node name="CreditsButton" parent="CanvasLayer/Root" unique_id=1339057263 instance=ExtResource("3_h5klw")]
 layout_mode = 1
 offset_left = 153.62646
-offset_top = 171.2583
+offset_top = 22.2583
 offset_right = 664.40063
-offset_bottom = 344.09094
+offset_bottom = 195.09094
 rotation = 0.0861841
 textToShow = "CREDITS"
 
 [node name="Play" parent="CanvasLayer/Root" unique_id=2130117443 instance=ExtResource("3_h5klw")]
 layout_mode = 1
 offset_left = 164.31506
-offset_top = -394.904
+offset_top = -471.904
 offset_right = 786.68506
-offset_bottom = -189.09607
+offset_bottom = -266.09607
 rotation = -0.10450964
 
 [node name="Settings" parent="CanvasLayer/Root" unique_id=1293671236 instance=ExtResource("3_h5klw")]
 layout_mode = 1
 offset_left = 166.0
-offset_top = -110.0
+offset_top = -235.0
 offset_right = 744.0
-offset_bottom = 101.0
+offset_bottom = -24.0
 textToShow = "SETTINGS"
+
+[node name="Quit" parent="CanvasLayer/Root" unique_id=1754480931 instance=ExtResource("3_h5klw")]
+layout_mode = 1
+offset_left = 146.0
+offset_top = 289.0
+offset_right = 586.0
+offset_bottom = 438.0
+rotation = 0.1483530
+textToShow = "QUIT"
 
 [node name="Yellow" type="TextureRect" parent="CanvasLayer/Root" unique_id=1328303009]
 layout_mode = 0
@@ -250,6 +259,7 @@ script = ExtResource("20_btnsound")
 Button = NodePath("..")
 
 [node name="Settings" type="Panel" parent="CanvasLayer" unique_id=1528889552]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -400,6 +410,7 @@ value = 1.0
 [connection signal="pressed" from="CanvasLayer/Root/CreditsButton" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="CanvasLayer/Root/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="CanvasLayer/Root/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="CanvasLayer/Root/Quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="CanvasLayer/Credits/Button" to="CanvasLayer/Credits" method="_on_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Settings/Button" to="CanvasLayer/Settings" method="_on_button_pressed"]
 [connection signal="value_changed" from="CanvasLayer/Settings/MarginContainer/VSplitContainer/HSplitContainer/MusicSlider" to="CanvasLayer/Settings" method="_on_music_slider_value_changed"]
