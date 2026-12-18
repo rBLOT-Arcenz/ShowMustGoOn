@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="Show Must Go On"
+config/name="Queens of Noise"
 run/main_scene="uid://dab3cwagud4p7"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://Art/UI/Icon/UI_Game_Icon.png"
 
 [audio]
 
