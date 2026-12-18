@@ -30,12 +30,6 @@
 
 [node name="Scene" parent="." unique_id=1959257404 instance=ExtResource("1_ilbig")]
 
-[node name="PublicGoal" parent="." unique_id=1841200310 instance=ExtResource("33_goal")]
-offset_left = 840.0
-offset_top = 40.0
-offset_right = 1584.0
-offset_bottom = 140.0
-
 [node name="LevelUpSplash" parent="." unique_id=1185291623 instance=ExtResource("21_splash")]
 
 [node name="Combo" type="Node" parent="." unique_id=350403554]
@@ -95,6 +89,12 @@ Inventory = NodePath("../UpgradeInventory")
 
 [node name="RythmBar" parent="." unique_id=1587697778 instance=ExtResource("16_13sni")]
 position = Vector2(0, 10)
+
+[node name="PublicGoal" parent="." unique_id=1841200310 instance=ExtResource("33_goal")]
+offset_left = 520.0
+offset_top = 777.0
+offset_right = 1264.0
+offset_bottom = 877.0
 
 [node name="BandManager" type="Node" parent="." unique_id=897611329 node_paths=PackedStringArray("Inventory")]
 script = ExtResource("17_ilbig")
